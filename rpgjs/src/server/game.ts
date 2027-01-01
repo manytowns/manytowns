@@ -52,7 +52,7 @@ import type { SoundMap } from "../shared/sound-paths";
 import { doors } from "./doors";
 import { isCopy } from "./forget-rooms";
 import { mindFallen } from "./fallen";
-import type { Figure, Figures } from "./figures";
+import { placedIdentity, type Figure, type Figures } from "./figures";
 import { holding, type HoldNote } from "./holds";
 import type { Stage } from "./npc-line";
 import type { RoomMap } from "../../../packages/spatial-bot/src/room-map.ts";
@@ -64,7 +64,7 @@ import { keepUp } from "./keep-up";
 import { keepLobbyQuiet, leaveLobby } from "./lobby";
 import { presence } from "./presence";
 import { seating } from "./seats";
-import { asSeenBy, hidings, UNSEEN, type Viewer } from "./unseen";
+import { hidings, keepUnseen, UNSEEN, type Viewer } from "./unseen";
 import { playedVisibility } from "./played-visibility.ts";
 import { quietSource } from "./npc-sources.ts";
 import {
@@ -433,20 +433,6 @@ function hiddenFrom(map: any, player: RpgPlayer) {
   }
   return { hidden, hiddenUuids };
 }
-/** Everything a room says goes through here, once for each browser. */
-function keepUnseen(map: any): void {
-  const send = map.interceptorPacket.bind(map);
-  map.interceptorPacket = (player: RpgPlayer | undefined, packet: any, conn: unknown) => {
-    if (!player) return send(player, packet, conn);
-    // The map may add a full sprite snapshot while it prepares a patch. Filter after that.
-    const prepared = send(player, packet, conn);
-    if (!prepared) return prepared;
-    const seen = asSeenBy({ ...hiddenFrom(map, player), knows: knows.get(player) }, prepared);
-    if (seen?.type === "room")
-      knows.set(player, new Set(seen.value.people.map(({ id }: { id: string }) => id)));
-    return seen;
-  };
-}
 /** Who was hidden just now goes from the screens of the others, and who no longer is comes back. */
 function lookWhoIsSeen(map: any): void {
   const inside = map.getPlayers().filter((one: RpgPlayer) => isPlayer(one) && knows.has(one));
@@ -644,7 +630,15 @@ export function figureRouteMap(room: string): RoomMap | undefined {
   };
 }
 let placedMetadata = (_uuid: string): PlacedFigure | undefined => undefined;
-export const placedMetadataWith = (read: typeof placedMetadata) => void (placedMetadata = read);
+let placedPlayedBy = (_uuid: string): PlacedFigure | undefined => undefined;
+/** What is known of a placed figure by its own uuid, and by that of whoever plays it. */
+export function placedMetadataWith(
+  read: typeof placedMetadata,
+  playedBy: typeof placedPlayedBy,
+): void {
+  placedMetadata = read;
+  placedPlayedBy = playedBy;
+}
 export function stageOf(room: string, address: string): Stage {
   const { map, cast } = open.get(room)!;
   let height = 0;
@@ -764,6 +758,7 @@ function figureOf(room: string, player: RpgPlayer): Figure {
   const seat = sitters.seatOf(room, player.id);
   return {
     ...{ uuid, name, isNpc: false },
+    ...placedIdentity(placedPlayedBy(uuid)),
     at: toMiddle(placeOf(player)),
     faces: seat?.faces ?? LOOKS[player.direction() as keyof typeof LOOKS] ?? "down",
     isSitting: !!seat || shown.get(player.id)?.[SITS] === true || hasWheels(picture),
@@ -825,8 +820,7 @@ export const figures: Figures = {
         .filter(({ uuid }) => !isPlacedSource(uuid))
         .map(({ uuid, name, at, facing, picture }) => ({
           ...{ uuid, name, isNpc: true, at },
-          id: placedMetadata(uuid)?.id ?? uuid,
-          placedBy: placedMetadata(uuid)?.placedBy ?? "server",
+          ...(placedIdentity(placedMetadata(uuid)) ?? { id: uuid, placedBy: "server" }),
           faces: facing.toLowerCase() as Facing,
           isSitting: hasWheels(picture),
           ...{ heldUntil: null, isUnseen: unseen.isHidden(room, uuid) },
@@ -984,7 +978,11 @@ const map = {
   onStart(map: any) {
     // RPG-JS writes its own number over ours right after this, and reads it later.
     Object.defineProperty(map, "throttleSync", { get: () => TELL_MS, set() {} });
-    keepUnseen(map);
+    keepUnseen<RpgPlayer>(
+      map,
+      (player) => ({ ...hiddenFrom(map, player), knows: knows.get(player) }),
+      (player, ids) => void knows.set(player, ids),
+    );
   },
   onTick(map: any) {
     open.get(nameOf(map))?.cast.tick();

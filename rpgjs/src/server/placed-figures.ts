@@ -332,6 +332,8 @@ export function placedFigures(
     people: readonly Pick<Standing, "id" | "at">[],
     room: string,
     keepChosenPoint = false,
+    /** Kept free for others of the same order. */
+    taken: readonly Point[] = [],
   ): Point[] | null {
     const map = stage.routeMap?.();
     if (!map) return null;
@@ -340,6 +342,7 @@ export function placedFigures(
         .filter((one) => one.room === room && !people.some(({ id }) => one.id === id))
         .map((one) => cellOf(map, one.target ?? one.at)),
     );
+    for (const at of taken) occupied.add(cellOf(map, at));
     const selected = new Set<number>();
     const positions: Point[] = [];
     const limit = 3;
@@ -373,6 +376,42 @@ export function placedFigures(
       positions.push(found);
     }
     return positions;
+  }
+  /** Before these change hands: stands a body where each one is being played, or none. Says why not. */
+  async function standAll(figures: readonly Standing[]): Promise<string | null> {
+    const played = figures.filter((one) => one.steppedInBy);
+    const spots: Point[] = [];
+    for (const one of played) {
+      const at = one.stage.playerAt?.(one.ownerUuid) ?? one.at;
+      const slots = destinations(one.stage, at, [one], one.room, false, spots);
+      if (!slots) return "There is no clear space to leave the figure.";
+      spots.push(slots[0]!);
+    }
+    const before = played.map(({ at }) => at);
+    const isHere = (one: Standing) => inside.get(one.id) === one;
+    function undo(): void {
+      played.forEach((one, i) => {
+        // Whoever was taken out meanwhile has left already.
+        if (!isHere(one)) return;
+        one.part?.leave();
+        delete one.part;
+        one.at = before[i]!;
+      });
+    }
+    try {
+      for (const [i, one] of played.entries()) {
+        one.at = spots[i]!;
+        await enter(one);
+        // Taken out while it came in: nobody else tells this body to go.
+        if (!isHere(one)) one.part?.leave();
+      }
+    } catch (error) {
+      undo();
+      throw error;
+    }
+    if (figures.every(isHere)) return null;
+    undo();
+    return "A figure is no longer here. Check your selection.";
   }
   async function execute(
     room: string,
@@ -542,6 +581,11 @@ export function placedFigures(
       });
       return result(true);
     }
+    if (command.do === "take") {
+      // All of them change hands, or none does.
+      const why = await standAll(figures);
+      if (why) return result(false, why);
+    }
     for (const one of figures) {
       switch (command.do) {
         case "stop":
@@ -562,13 +606,8 @@ export function placedFigures(
         case "take": {
           stop(one);
           if (one.steppedInBy) {
-            const at = one.stage.playerAt?.(one.ownerUuid) ?? one.at;
-            const slots = destinations(one.stage, at, [one], one.room);
-            if (!slots) return result(false, "There is no clear space to leave the figure.");
-            one.at = slots[0]!;
             one.stage.playingVisibility?.(one.uuid, one.ownerUuid, false);
             one.steppedInBy = null;
-            await enter(one);
           }
           one.ownerId = actor.id;
           one.ownerUuid = actor.uuid;
@@ -633,6 +672,14 @@ export function placedFigures(
     sourceUuids: () => [...sourceOwners.keys()],
     metadata: (uuid: string) => {
       const one = inside.get(uuid);
+      return one && snapshot(one);
+    },
+    /** The figure this person plays now, in whichever room they are. */
+    playedBy(uuid: string): PlacedFigure | undefined {
+      const own = (one: string) => one.replace(/^npc:/u, "");
+      const one = [...inside.values()].find(
+        ({ steppedInBy, ownerUuid }) => steppedInBy && own(ownerUuid) === own(uuid),
+      );
       return one && snapshot(one);
     },
     command(room: string, actor: FigureActor, command: PlacedCommand): Promise<PlacedAnswer> {

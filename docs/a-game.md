@@ -584,7 +584,18 @@ open({ figures, sessionOf, app }) {
   they are drawn, and has a `z` above 0. Two people with a different `z` aren't next to each other.
 - `figures.canSee(roomUrl, one, other)` says whether two people standing there could see each other: no wall and no
   shut door between them, with the room as it is now. Tables, fences and trees don't count. How far it is, how dark,
-  and who looks which way is up to your game.
+  and who looks which way is up to your game. Instead of a place, either one may be an `id` from `figures.in()` or a
+  `playerId`: then it counts from where they stand at that moment.
+
+To find one figure again, keep its `id`, not its place:
+
+```ts
+const cook = (await figures.in(roomUrl)).find(({ id }) => id === cookId);
+const isSeen = await figures.canSee(roomUrl, cookId, session.player.id);
+```
+
+An `id` is never given to somebody else. Once its figure has left the room, or was never there, `figures.in()` no
+longer lists it and `canSee` answers `false`. So `canSee` alone doesn't tell a wall from somebody who is gone.
 
 All of these throw when the game server doesn't answer. This is a server-only list: filter it for the player
 before returning any part of it from a page of your own.
@@ -623,6 +634,12 @@ if (placed.ok && placed.createdIds) {
   placed figures. A successful `place` also gives `createdIds`, exactly the ids this call added. Each figure has its stable `id`, `at`, `faces`, `placedBy`, current `ownerId`, last `movedBy`,
   `revision`, `steppedInBy`, `isWalking` and `why`. `turn` also accepts a placed id and keeps its existing
   boolean answer. A failed order says why in short words and leaves the figures where they stand.
+- A placed figure keeps its `id` for as long as it is there, also when other staff take it over: `ownerId` changes, and
+  `id`, `placedBy` and `characterId` don't. While somebody plays it, `figures.in()` lists that person under the same
+  `id`, with their `playerId` and `isNpc` false, in whichever room they are. Taken out, by staff, by your
+  game or because its owner went, its `id` is gone for good: lookups no longer find it, and orders for it answer
+  `ok: false`. So does every order after a restart. The same NPC placed again gets a new `id`.
+- Taking over several figures works for all of them or for none.
 - Walking uses the townsfolk's route finder. A group spreads into separate nearby tiles. Each step
   checks the room again, so a door shut along the way stops a figure when no clear route remains.
   A walking order starts a journey; look at `isWalking` and `why` to learn how it ended.

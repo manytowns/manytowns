@@ -149,6 +149,18 @@ it("says where everybody stands, by the ids a game knows them by", async () => {
   expect(all[3]).toMatchObject({ characterId: null, name: "Tom" });
 });
 
+it("lists a placed figure as the same one, also while somebody plays it", async () => {
+  const sam = await person("Sam", { isStaff: true });
+  const [id, characterId] = ["placed:one", crypto.randomUUID()];
+  const placed = { id, placedBy: sam.id, characterId };
+  answer = () => [{ ...stands, ...placed, uuid: id, name: "Cook", isNpc: true }];
+  expect(await figures.in(roomUrl)).toMatchObject([{ ...placed, playerId: null }]);
+  answer = () => [{ ...stands, ...placed, uuid: sam.gameUserUuid, name: "Cook" }];
+  expect(await figures.in(roomUrl)).toMatchObject([{ ...placed, playerId: sam.id }]);
+  answer = () => [{ ...stands, ...placed, characterId: null, uuid: id, name: "Cook" }];
+  expect(await figures.in(roomUrl)).toMatchObject([{ id, characterId: null }]);
+});
+
 it("asks for what a game wants done, within bounds", async () => {
   const [ada, bo] = [await person("Ada"), await person("Bo")];
   answer = () => true;
@@ -170,6 +182,12 @@ it("asks for what a game wants done, within bounds", async () => {
     ...{ room: roomUrl, ask: "sight" },
     ...{ from: { x: 1, y: 2 }, to: { x: 3, y: 4 } },
   });
+  await figures.canSee(roomUrl, ada.id, "placed:one");
+  expect(last(), "by either id of a player").toEqual({
+    ...{ room: roomUrl, ask: "sight", from: ada.gameUserUuid, to: "placed:one" },
+  });
+  await figures.canSee(roomUrl, bo.gameUserUuid, { x: 3, y: 4 });
+  expect(last()).toMatchObject({ from: bo.gameUserUuid, to: { x: 3, y: 4 } });
   await expect(figures.hold(roomUrl, ada.id, { forMs: NaN })).rejects.toThrow(TypeError);
   const before = asked.length;
   expect(await figures.sit(roomUrl, crypto.randomUUID())).toBe(false);
@@ -511,4 +529,89 @@ it("omits a stopped source's stale presence for staff and players while staff st
   expect((await who.view(null, now)).people.map(({ id }) => id).sort()).toEqual(
     [player.id, hidden.id].sort(),
   );
+});
+
+async function playing(name: string) {
+  const sam = await person(name, { isStaff: true });
+  const spot = { x: 96, y: 80 };
+  await db.insert(schema.npcPlays).values({
+    ...{ playerId: sam.id, characterId: sam.characterId, name: "Cook" },
+    ...{ roomPath: new URL(roomUrl).pathname, ownX: 32, ownY: 48, arriveX: 96, arriveY: 80 },
+  });
+  return { ...sam, spot };
+}
+const openPlays = async () =>
+  (await db.query.npcPlays.findMany()).filter(({ endedAt }) => !endedAt).map((one) => one.playerId);
+const send = (who: { authentikSub: string }, url: string, payload: object = {}) =>
+  town.inject({ method: "POST", url, headers: reportHeaders(who.authentikSub), payload });
+
+it.each([
+  ["refuses", 200],
+  ["is down", 503],
+])("keeps staff going when the game server %s", async (_how, code) => {
+  const sam = await playing("Sam");
+  status = code;
+  answer = ({ ask }) =>
+    ask === "placed" ? { ok: false, why: "You are no longer in this room.", figures: [] } : [];
+  const here = await send(sam, "/chat/npc/here");
+  expect(here.statusCode).toBe(200);
+  expect(here.json(), "the spot is given, not lost").toMatchObject({
+    playing: { name: "Cook" },
+    playingPlaced: null,
+    arrive: sam.spot,
+  });
+  const out = await send(sam, "/chat/npc/out");
+  expect(out.statusCode).toBe(200);
+  expect(out.json().go).toContain("back=1");
+  expect(await openPlays()).toEqual([]);
+});
+
+it("leaves a figure standing once the game server answers again", async () => {
+  const sam = await playing("Sam");
+  status = 503;
+  expect((await send(sam, "/chat/npc/out")).statusCode).toBe(200);
+  status = 200;
+  const figure = { id: "placed:one", steppedInBy: sam.id, revision: 3, at: { x: 64, y: 80 } };
+  const list = { ok: true, figures: [figure] };
+  // They are not back in the room yet: the next word tries again, and this one still gets through.
+  answer = ({ ask }) => (ask === "who" ? [] : list);
+  expect((await send(sam, "/chat/npc/here", { shown: null })).statusCode).toBe(200);
+  expect(asked.some(({ command }) => command?.do === "step out")).toBe(false);
+  answer = ({ ask }) => (ask === "who" ? [{ ...stands, uuid: sam.gameUserUuid }] : list);
+  expect((await send(sam, "/chat/npc/here", { shown: null })).statusCode).toBe(200);
+  expect(asked.findLast(({ ask }) => ask === "placed").command).toMatchObject({
+    ...{ do: "step out", ids: [figure.id], leave: true, at: { x: 100, y: 64 } },
+  });
+});
+
+it("does not end a placed figure's play while the choice to leave it can't be kept", async () => {
+  const sam = await playing("Sam");
+  status = 503;
+  expect((await send(sam, "/chat/npc/out", { leavePlaced: true })).statusCode).toBe(500);
+  expect(await openPlays()).toEqual([sam.id]);
+});
+
+it("ends the plays of a group that is taken over together, or none of them", async () => {
+  const [ada, bo] = [await playing("Ada"), await playing("Bo")];
+  const sam = await person("Sam", { isStaff: true });
+  const all = [ada, bo].map(({ id }, i) => ({ id: `placed:${i}`, steppedInBy: id, revision: 1 }));
+  let why: string | null = "There is no clear space to leave the figure.";
+  answer = ({ command }) =>
+    command?.do === "take" && why ? { ok: false, why, figures: all } : { ok: true, figures: all };
+  const take = () =>
+    send(sam, "/chat/npc/figures", {
+      do: "take",
+      ids: all.map(({ id }) => id),
+      revisions: Object.fromEntries(all.map(({ id, revision }) => [id, revision])),
+    });
+  const refused = await take();
+  expect([refused.statusCode, refused.json().message]).toEqual([409, why]);
+  expect((await openPlays()).sort()).toEqual([ada.id, bo.id].sort());
+  status = 503;
+  expect((await take()).statusCode).toBe(500);
+  expect(await openPlays()).toHaveLength(2);
+  status = 200;
+  why = null;
+  expect((await take()).statusCode).toBe(200);
+  expect(await openPlays()).toEqual([]);
 });

@@ -128,7 +128,7 @@ async function openStage(address: string) {
 }
 npcLine(settings.npcAddress, settings.npcToken, openStage);
 const placed = placedFigures(openStage, { sourcesChanged: npcSourcesChanged });
-placedMetadataWith(placed.metadata);
+placedMetadataWith(placed.metadata, placed.playedBy);
 placedSourcesWith(placed.isSource, placed.sourceUuids);
 setInterval(() => placed.sweep(), 10_000).unref();
 

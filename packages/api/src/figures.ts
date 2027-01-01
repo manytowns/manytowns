@@ -9,6 +9,7 @@ import { npcSourceUuid } from "./npc-source.ts";
 import { peopleInRoom } from "./room-characters.ts";
 import type { UnseenBy } from "./unseen-people.ts";
 
+const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu;
 const DEADLINE_MS = 5_000;
 const LONGEST_HOLD_MS = 60_000;
 const LONGEST_HIDING_MS = 60 * 60_000;
@@ -18,6 +19,8 @@ const LONGEST_WORDS = 120;
 interface InRoom {
   id?: string;
   placedBy?: string | null;
+  /** Of a placed figure: who it was placed as. */
+  characterId?: string | null;
   uuid: string;
   name: string;
   isNpc: boolean;
@@ -120,6 +123,11 @@ export function createFigures(
     });
     return rows.map(idForOthers);
   }
+  /** A place, or what the room knows this figure by. A game may have either id of a player. */
+  async function standingAs(end: Place | string): Promise<Place | string> {
+    if (typeof end !== "string" || !UUID.test(end)) return end;
+    return (await uuidsOf([end]))[0] ?? end;
+  }
   /** And the other way round. */
   async function playersCalled(uuids: string[]): Promise<Map<string, string>> {
     if (uuids.length === 0) return new Map();
@@ -144,7 +152,7 @@ export function createFigures(
         peopleInRoom(db, roomUrl),
       ]);
       const characters = new Map(seen.map((one) => [one.playerId, one.characterId]));
-      return all.map(({ uuid, id, placedBy, at, heldUntil, ...figure }) => {
+      return all.map(({ uuid, id, placedBy, characterId, at, heldUntil, ...figure }) => {
         const playerId = ids.get(playerUuidInRoom(uuid)) ?? null;
         return {
           ...figure,
@@ -152,7 +160,8 @@ export function createFigures(
           id: id ?? uuid,
           placedBy: placedBy ?? null,
           playerId,
-          characterId: (playerId && characters.get(playerId)) ?? null,
+          // Somebody playing a ready-made kind may wear a copy: the figure stays who it was placed as.
+          characterId: characterId ?? (playerId && characters.get(playerId)) ?? null,
           heldUntil: heldUntil === null ? null : new Date(heldUntil),
         };
       });
@@ -165,7 +174,10 @@ export function createFigures(
     stop: (room, ids) => placed(room, { do: "stop", ids }),
     say: (room, ids, text) => placed(room, { do: "say", ids, text }),
     remove: (room, ids) => placed(room, { do: "remove", ids }),
-    canSee: (roomUrl, from, to) => ask(roomUrl, { ask: "sight", from, to }),
+    async canSee(roomUrl, one, other) {
+      const [from, to] = await Promise.all([one, other].map(standingAs));
+      return ask(roomUrl, { ask: "sight", from, to });
+    },
     async turn(roomUrl, playerId, to) {
       if (playerId.startsWith("placed:")) {
         return (await placed(roomUrl, { do: "turn", ids: [playerId], to })).ok;

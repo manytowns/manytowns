@@ -129,6 +129,53 @@ const DOES = ["said", "emoted", "shows", "call"];
 const without = <T>(all: Record<string, T>, gone: ReadonlySet<string>): Record<string, T> =>
   Object.fromEntries(Object.entries(all).filter(([id]) => !gone.has(id)));
 
+/** What RPG-JS adds to every sync packet, whatever it is about. */
+const ALWAYS_THERE = ["timestamp", "ack"];
+/** What RPG-JS made of a sync packet, without anything about somebody hidden but that they are gone. */
+function stillSeen(hidden: ReadonlySet<string>, asked: Packet, made: Packet): Packet | null {
+  if (!made.value || typeof made.value !== "object") return made;
+  const value = { ...made.value };
+  for (const kind of ["players", "events"]) {
+    if (!value[kind]) continue;
+    value[kind] = Object.fromEntries(
+      Object.entries(value[kind]).filter(([id, one]) => one === "$delete" || !hidden.has(id)),
+    );
+    if (!Object.keys(value[kind]).length) delete value[kind];
+  }
+  // A packet with nothing left in it, each time somebody hidden moves or goes, would give them away too.
+  const wasAboutSomebody = [asked.value?.players, asked.value?.events, asked.events].some(
+    (all) => Object.keys(all ?? {}).length > 0,
+  );
+  const isEmpty = !made.events && Object.keys(value).every((key) => ALWAYS_THERE.includes(key));
+  return wasAboutSomebody && isEmpty ? null : { ...made, value };
+}
+
+/**
+ * Everything a room says goes through here, once for each browser.
+ *
+ * RPG-JS keeps who each browser has, and only passes on that somebody is gone to one that had them.
+ * So it has to hear who is hidden first: told afterwards, a browser would hear of the leaving of
+ * somebody it never knew.
+ */
+export function keepUnseen<Person>(
+  map: { interceptorPacket(person: Person | undefined, packet: any, conn: unknown): any },
+  seesOf: (person: Person) => Sees,
+  /** This browser was now told who is in the room. */
+  knowsNow: (person: Person, ids: Set<string>) => void,
+): void {
+  const send = map.interceptorPacket.bind(map);
+  map.interceptorPacket = (person, packet, conn) => {
+    if (!person) return send(person, packet, conn);
+    const sees = seesOf(person);
+    const seen = asSeenBy(sees, packet);
+    if (!seen) return null;
+    if (seen.type === "room")
+      knowsNow(person, new Set(seen.value.people.map(({ id }: { id: string }) => id)));
+    const made = send(person, seen, conn);
+    return made && seen.type === "sync" ? stillSeen(sees.hidden, packet, made) : made;
+  };
+}
+
 /** The same packet as this browser may have it, or nothing. */
 export function asSeenBy({ hidden, hiddenUuids, knows }: Sees, packet: Packet): Packet | null {
   const { type, value } = packet;
@@ -153,14 +200,16 @@ export function asSeenBy({ hidden, hiddenUuids, knows }: Sees, packet: Packet): 
           ([path]) => !path.split(".").some((part) => hidden.has(part)),
         ),
       );
+    const { events: _effects, ...rest } = packet;
     return {
-      ...packet,
+      ...rest,
       value: {
         ...value,
         players: { ...value.players, ...gone },
         ...(value.events && { events: { ...without(value.events, hidden), ...gone } }),
       },
-      ...(events && { events }),
+      // An empty list would say that something happened to somebody.
+      ...(events && Object.keys(events).length > 0 && { events }),
     };
   }
   if (type === "user_disconnected") return hidden.has(value?.publicId) ? null : packet;

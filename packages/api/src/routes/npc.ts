@@ -182,10 +182,27 @@ export function registerNpcRoutes(
     return here ? { x: here.x, y: here.y } : null;
   }
 
-  async function leavePlaced(session: Session, leave = true): Promise<PlacedFigure | null> {
+  /**
+   * The placed figures, for what has to go on without them. Null while the game server is away or
+   * refuses. A figure nobody plays any more is left standing at the next word that gets through.
+   */
+  async function placedIfKnown(session: Session): Promise<PlacedFigure[] | null> {
+    try {
+      return (await placed(session, { do: "list" })).figures;
+    } catch (error) {
+      app.log.warn({ err: error }, "The game server did not list the placed figures");
+      return null;
+    }
+  }
+
+  async function leavePlaced(
+    session: Session,
+    leave = true,
+    known?: PlacedFigure[],
+  ): Promise<PlacedFigure | null> {
     if (!config.gameAdmin || !runsGames(session.player)) return null;
-    const result = await placed(session, { do: "list" });
-    const figure = result.figures.find(({ steppedInBy }) => steppedInBy === session.player.id);
+    const figures = known ?? (await placed(session, { do: "list" })).figures;
+    const figure = figures.find(({ steppedInBy }) => steppedInBy === session.player.id);
     if (!figure) return null;
     const at = await stands(session);
     if (leave && !at) throw new NpcError("Wait for your figure to arrive, then try again.");
@@ -241,10 +258,17 @@ export function registerNpcRoutes(
       const { more, told, arrive, turn } = (await game.stillHere?.(session, said)) ?? {};
       let playingPlaced: string | null = null;
       if (config.gameAdmin && runsGames(session.player)) {
-        const list = await placed(session, { do: "list" });
-        const held = list.figures.find(({ steppedInBy }) => steppedInBy === session.player.id);
+        // `npcHere` gave away the spot to arrive at, so nothing here may keep the answer back.
+        const list = await placedIfKnown(session);
+        const held = list?.find(({ steppedInBy }) => steppedInBy === session.player.id);
         playingPlaced = held?.id ?? null;
-        if (held && !here.playing) await leavePlaced(session);
+        if (held && !here.playing) {
+          try {
+            await leavePlaced(session, true, list!);
+          } catch (error) {
+            app.log.warn({ err: error, figureId: held.id }, "A figure could not be left yet");
+          }
+        }
       }
       return reply.send({
         face: NO_FACE,
@@ -387,14 +411,16 @@ export function registerNpcRoutes(
       throw new NpcError("Choose what to do.");
     const before =
       action === "remove" || action === "take" ? await placed(session, { do: "list" }) : null;
-    await placed(session, command);
-    for (const figure of before?.figures ?? []) {
-      if (selected.ids.includes(figure.id) && figure.steppedInBy) {
-        await playTransaction(db, (tx) =>
-          endPlays(tx, [figure.steppedInBy!], "staff", game.npcs?.played),
-        );
-      }
-    }
+    const players = (before?.figures ?? []).flatMap(({ id, steppedInBy }) =>
+      steppedInBy && selected.ids.includes(id) ? [steppedInBy] : [],
+    );
+    if (players.length) {
+      // A refusal leaves every play as it was.
+      await playTransaction(db, async (tx) => {
+        await endPlays(tx, players, "staff", game.npcs?.played);
+        await placed(session, command);
+      });
+    } else await placed(session, command);
     const done: Record<string, string> = {
       walk: "Walking to the spot.",
       stop: "Stopped.",
@@ -485,9 +511,13 @@ export function registerNpcRoutes(
     }
     let restored: PlacedFigure | null = null;
     let turn;
+    // The page names a choice only for a placed figure. Anybody else can always step out.
+    const isPlaced = body.leavePlaced !== undefined;
     try {
       turn = await stepOut(db, player.id, game, async () => {
-        restored = await leavePlaced(session, body.leavePlaced !== false);
+        if (!config.gameAdmin || !runsGames(player)) return;
+        const known = isPlaced ? undefined : await placedIfKnown(session);
+        if (known !== null) restored = await leavePlaced(session, true, known);
       });
     } catch (error) {
       const undone = restored as PlacedFigure | null;

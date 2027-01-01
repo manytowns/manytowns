@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readAsked } from "../src/server/figures.ts";
+import { once } from "node:events";
+import express from "express";
+import {
+  answerFigures,
+  placedIdentity,
+  readAsked,
+  type Figure,
+  type Figures,
+} from "../src/server/figures.ts";
 import { FREE_MS, holding } from "../src/server/holds.ts";
 import { asSeenBy, hidings, SOMEBODY } from "../src/server/unseen.ts";
 import { canSee, withShut } from "../src/world/reach.ts";
@@ -195,4 +203,65 @@ test("hidden placed sprites are removed from event snapshots and event effects",
     value: { players: { p2: "$delete" }, events: { p2: "$delete", p3: { name: "Miller" } } },
     events: { "events.p3.flash": [2] },
   });
+});
+
+test("who could see whom is asked by id as well as by place", async () => {
+  const stands = (uuid: string, x: number, more: object = {}): Figure => ({
+    ...{ uuid, name: uuid, isNpc: false, at: { x, y: 0 }, faces: "down", isSitting: false },
+    ...{ heldUntil: null, isUnseen: false, ...more },
+  });
+  const all = [
+    stands("ada", 10),
+    stands("npc:miller", 20, { isNpc: true }),
+    stands("placed:one", 30, { id: "placed:one", isNpc: true }),
+    stands("bo", 900, { id: "placed:two" }),
+  ];
+  // A wall at 100.
+  const figures = {
+    who: () => all,
+    canSee: (_room: string, one: { x: number }, other: { x: number }) =>
+      one.x < 100 === other.x < 100,
+  } as unknown as Figures;
+  const app = express();
+  answerFigures(app, { apiToken: "test-token" }, () => "mill", figures);
+  const server = app.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const { port } = server.address() as { port: number };
+  const sees = async (from: unknown, to: unknown) => {
+    const reply = await fetch(`http://127.0.0.1:${port}/figures`, {
+      method: "POST",
+      headers: { Authorization: "test-token", "Content-Type": "application/json" },
+      body: JSON.stringify({ room, ask: "sight", from, to }),
+    });
+    return reply.ok ? ((await reply.json()) as { answer: boolean }).answer : reply.status;
+  };
+  try {
+    assert.equal(await sees({ x: 1, y: 0 }, { x: 2, y: 0 }), true, "two places, as before");
+    assert.equal(await sees({ x: 1, y: 0 }, { x: 200, y: 0 }), false);
+    assert.equal(await sees("ada", "placed:one"), true);
+    assert.equal(await sees("placed:one", { x: 200, y: 0 }), false);
+    assert.equal(await sees("miller", "ada"), true, "an NPC by its player's id");
+    assert.equal(await sees("placed:two", "ada"), false, "from where whoever plays it stands");
+    assert.equal(await sees("placed:two", { x: 200, y: 0 }), true);
+    all.splice(2, 1);
+    assert.equal(await sees("ada", "placed:one"), false, "taken out");
+    for (const odd of ["", "a".repeat(301), null, 3, { x: 1 }])
+      assert.equal(await sees("ada", odd), 400);
+  } finally {
+    server.close();
+  }
+});
+
+test("a placed figure is listed as the same one, whoever moves it", () => {
+  const one = {
+    id: "placed:one",
+    placedBy: "ada",
+    characterId: "cook",
+    ownerId: "bo",
+    name: "Cook",
+  };
+  assert.deepEqual(placedIdentity(one as never), {
+    ...{ id: "placed:one", placedBy: "ada", characterId: "cook" },
+  });
+  assert.equal(placedIdentity(undefined), undefined);
 });

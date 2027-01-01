@@ -17,13 +17,20 @@ export interface Place {
 export type Faces = "up" | "down" | "left" | "right";
 
 export interface Figure extends Place {
-  /** Stable until this figure leaves. Players use their room id; placed figures and walk-ons have one too. */
+  /**
+   * Stable until this figure leaves, and never given to another. Players use their room id; placed
+   * figures and walk-ons have one too. A placed figure keeps its id when other staff take it over and
+   * while somebody plays it: whoever plays it is listed under it, with their own `playerId`.
+   */
   id: string;
   /** The player who placed them, `server` for a walk-on, or null for an ordinary player. */
   placedBy: string | null;
   /** Null for whoever the game sent in itself for a moment (walk-ons). */
   playerId: string | null;
-  /** Who they are seen as, null when we have never seen them in this room. */
+  /**
+   * Who they are seen as, null when we have never seen them in this room. For a placed figure, who it
+   * was placed as, also while it is played. Null when it was placed without one.
+   */
   characterId: string | null;
   name: string;
   isNpc: boolean;
@@ -115,8 +122,11 @@ export interface Figures {
    * Whether two people standing there could see each other: no wall and no shut door between them, as
    * the room is now. Tables, fences and trees are not in the way, nor is it asked how far it is, how
    * dark, or which way anybody looks. False while nobody is in the room.
+   *
+   * Instead of a place, either may be somebody's `id` from `in`, or a `playerId`: where they stand
+   * at that moment. False when nobody in that room has it, such as a figure that was taken out.
    */
-  canSee(roomUrl: string, one: Place, other: Place): Promise<boolean>;
+  canSee(roomUrl: string, one: Place | string, other: Place | string): Promise<boolean>;
   /** On the spot. False for somebody on a chair, which has its own way to look. */
   turn(roomUrl: string, playerId: string, to: Faces): Promise<boolean>;
   /**

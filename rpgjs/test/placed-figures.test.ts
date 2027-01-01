@@ -338,6 +338,107 @@ test("other staff can take over a figure that somebody is playing", async () => 
   s.cast.close();
 });
 
+/** Two staff each play a figure, and a third takes over both. */
+async function twoPlayed() {
+  const s = scene();
+  const third: FigureActor = { id: "third", uuid: "third-uuid", isStaff: true };
+  const ended: string[] = [];
+  s.stage.playingVisibility = (_source, owner, isIn) => void (isIn || ended.push(owner));
+  for (const actor of [staff, other]) {
+    const { createdIds } = await s.place(1, actor);
+    const one = s.cast.list(room).find(({ id }) => id === createdIds![0])!;
+    await s.doIt({ do: "step in", ids: [one.id], revisions: { [one.id]: one.revision } }, actor);
+  }
+  const at: Record<string, { x: number; y: number }> = {
+    [staff.uuid]: { x: 208, y: 128 },
+    [other.uuid]: { x: 112, y: 128 },
+  };
+  s.stage.playerAt = (uuid) => at[uuid];
+  return { ...s, at, ended, takeBoth: () => s.doIt(s.selected("take", third), third) };
+}
+
+test("taking over a group leaves every figure as it was when one has no space", async () => {
+  const s = await twoPlayed();
+  const before = s.cast.list(room);
+  s.at[other.uuid] = { x: 5000, y: 5000 };
+  const counts = s.counts();
+  const answer = await s.takeBoth();
+  assert.equal(answer.ok, false);
+  assert.match(answer.why!, /clear space/u);
+  assert.deepEqual(s.cast.list(room), before);
+  assert.deepEqual(s.counts(), counts, "nobody was stood in the room");
+  assert.deepEqual(s.ended, []);
+  s.cast.close();
+});
+
+test("taking over a group leaves every figure as it was when one cannot come in", async () => {
+  const s = await twoPlayed();
+  const before = s.cast.list(room);
+  const enter = s.stage.enter;
+  let asked = 0;
+  s.stage.enter = async (...who) => {
+    if (++asked === 2) throw new Error("No picture");
+    return enter(...who);
+  };
+  const { entered, left } = s.counts();
+  await assert.rejects(s.takeBoth(), /No picture/u);
+  assert.deepEqual(s.cast.list(room), before);
+  assert.deepEqual(s.counts(), { entered: entered + 1, left: left + 1 }, "the first went again");
+  assert.deepEqual(s.ended, []);
+
+  s.stage.enter = enter;
+  assert.equal((await s.takeBoth()).ok, true);
+  assert.ok(s.cast.list(room).every((one) => one.ownerId === "third" && !one.steppedInBy));
+  assert.deepEqual(s.ended.sort(), [other.uuid, staff.uuid]);
+  s.cast.close();
+});
+
+test("taking over a group stops when one of them is taken out meanwhile", async () => {
+  const s = await twoPlayed();
+  const [first, second] = s.cast.list(room);
+  const enter = s.stage.enter;
+  let asked = 0;
+  s.stage.enter = async (who, removed) => {
+    const part = await enter(who, removed);
+    if (++asked === 2) removed();
+    return part;
+  };
+  const { entered, left } = s.counts();
+  assert.equal((await s.takeBoth()).ok, false);
+  assert.deepEqual(s.cast.list(room), [first]);
+  assert.ok(!s.cast.metadata(second!.id));
+  assert.deepEqual(s.counts(), { entered: entered + 2, left: left + 2 }, "no body stays behind");
+  s.cast.close();
+});
+
+test("two figures played in one spot are left in two", async () => {
+  const s = await twoPlayed();
+  s.at[other.uuid] = s.at[staff.uuid]!;
+  assert.equal((await s.takeBoth()).ok, true);
+  assert.equal(new Set(s.cast.list(room).map(({ at }) => cellOf(s.map, at))).size, 2);
+  s.cast.close();
+});
+
+test("a figure is known by its id from who plays it, until it is taken over or out", async () => {
+  const s = scene();
+  await s.place();
+  const [{ id }] = s.cast.list(room) as [{ id: string }];
+  assert.equal(s.cast.playedBy(staff.uuid), undefined);
+  await s.doIt(s.selected("step in"));
+  assert.equal(s.cast.playedBy(staff.uuid)?.id, id);
+  assert.equal(s.cast.playedBy(`npc:${staff.uuid}`)?.id, id, "also in the NPC's body");
+  assert.equal(s.cast.playedBy(other.uuid), undefined);
+  await s.doIt(s.selected("take", other), other);
+  assert.equal(s.cast.playedBy(staff.uuid), undefined);
+  assert.equal(s.cast.metadata(id)?.ownerId, other.id, "the same id, somebody else's");
+  await s.doIt(s.selected("step in", other), other);
+  assert.equal(s.cast.playedBy(other.uuid)?.id, id);
+  await s.doIt(s.selected("remove", other), other);
+  assert.equal(s.cast.playedBy(other.uuid), undefined);
+  assert.equal(s.cast.metadata(id), undefined);
+  s.cast.close();
+});
+
 test("placed handoffs keep the visibility source until the worn body retires", async () => {
   const s = scene();
   const changes: boolean[] = [];
