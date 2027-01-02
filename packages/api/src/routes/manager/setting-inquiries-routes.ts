@@ -1,6 +1,5 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { Db } from "@manytowns/db";
-import type { ApiConfig } from "../../config.ts";
 import {
   createSettingInquiryService,
   type SettingInquiryPurpose,
@@ -8,7 +7,7 @@ import {
   type SettingInquiryStatus,
 } from "../../setting-inquiries.ts";
 import { esc } from "../_layout.ts";
-import { managerLayout, managerPageMessage } from "./pages.ts";
+import { managerLayout, managerPageMessage, type ManagerPageConfig } from "./pages.ts";
 
 const BASE = "/manager/setting-inquiries";
 const STATUSES: readonly SettingInquiryStatus[] = ["new", "in-progress", "closed"];
@@ -32,7 +31,7 @@ function hasStaff(request: FastifyRequest): boolean {
 /** Register only beneath the manager's verified identity, staff and origin guards. */
 export function registerSettingInquiryManagerRoutes(
   app: FastifyInstance,
-  config: ApiConfig,
+  config: ManagerPageConfig,
   db: Db,
   service: SettingInquiryService = createSettingInquiryService(db),
 ): void {

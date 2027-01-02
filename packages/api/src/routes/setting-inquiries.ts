@@ -10,7 +10,7 @@ import {
   type SettingInquiryPurpose,
   type SettingInquiryService,
 } from "../setting-inquiries.ts";
-import { sendPublicPage, type PublicPage } from "./public-page.ts";
+import { sendPublicPage, type PublicPage, type DirectoryConfig } from "./public-page.ts";
 import { listSettings, type Setting } from "./world-lists.ts";
 
 export interface SettingInquiryFormValues {
@@ -107,7 +107,7 @@ function unavailable(reply: FastifyReply) {
 /** Public forms are registered in their own Fastify scope, without player identity. */
 export function registerSettingInquiryRoutes(
   app: FastifyInstance,
-  config: ApiConfig,
+  config: DirectoryConfig & Pick<ApiConfig, "proxyAssertionToken">,
   db: Db,
   dependencies: SettingInquiryRouteDependencies,
 ): void {
