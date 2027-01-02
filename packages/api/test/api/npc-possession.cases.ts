@@ -233,6 +233,82 @@ function row(key: string) {
 
 export function registerNpcPossessionCases() {
   describe("NPC possession", () => {
+    it.each<{ label: string; override: Partial<AuthentikUser>; kind: string }>([
+      {
+        label: "absent marker",
+        override: { managedNpcMarker: "absent" },
+        kind: "npc-marker-missing",
+      },
+      {
+        label: "invalid marker",
+        override: { managedNpcMarker: "invalid" },
+        kind: "npc-marker-missing",
+      },
+      {
+        label: "unknown marker",
+        override: { managedNpcMarker: undefined },
+        kind: "npc-marker-missing",
+      },
+      { label: "human account", override: { type: "internal" }, kind: "not-npc" },
+      { label: "inactive account", override: { isActive: false }, kind: "not-npc" },
+      { label: "superuser", override: { isSuperuser: true }, kind: "not-npc" },
+      { label: "wrong username", override: { username: "npc-another-account" }, kind: "not-npc" },
+    ])(
+      "refuses $label without claiming or revoking (identity fixture)",
+      async ({ override, kind }) => {
+        const npc = await seedRuntime();
+        const director = await seedActor(true);
+        const identity = fakeIdentity({ ...npc.user, ...override }, [session(npc.user.pk)]);
+        const service = createNpcRuntimeAdminService(db, identity.client);
+        expect(
+          (await service.listRuntimes()).find((entry) => entry.key === npc.key)
+            ?.identitySessionState,
+        ).toBe("unavailable");
+        await expect(
+          service.takeStage({
+            key: npc.key,
+            actorPlayerId: director.id,
+            actorIsNpcDirector: true,
+            durationMinutes: 30,
+            reason: "Run the gate scene",
+          }),
+        ).resolves.toEqual({ kind });
+        expect((await row(npc.key))?.possessedByPlayerId).toBeNull();
+        expect(identity.revocations).toEqual([]);
+        expect(identity.deletions).toEqual([]);
+      },
+    );
+
+    it.each(["duplicate subject", "identity unavailable"])(
+      "refuses %s without assigning ownership (identity fixture)",
+      async (failure) => {
+        const npc = await seedRuntime();
+        const director = await seedActor(true);
+        const identity = fakeIdentity(npc.user);
+        identity.client.listUsers = vi.fn(async () => {
+          if (failure === "identity unavailable")
+            throw new Error("injected unavailable identity service");
+          return [npc.user, { ...npc.user, pk: npc.user.pk + 1 }];
+        });
+        const service = createNpcRuntimeAdminService(db, identity.client);
+        expect(
+          (await service.listRuntimes()).find((entry) => entry.key === npc.key)
+            ?.identitySessionState,
+        ).toBe("unavailable");
+        await expect(
+          service.takeStage({
+            key: npc.key,
+            actorPlayerId: director.id,
+            actorIsNpcDirector: true,
+            durationMinutes: 30,
+            reason: "Run the gate scene",
+          }),
+        ).resolves.toEqual({ kind: "identity-unavailable" });
+        expect((await row(npc.key))?.possessedByPlayerId).toBeNull();
+        expect(identity.revocations).toEqual([]);
+      },
+    );
+
     it("refuses a director demoted to plain staff between the gate and the transaction", async () => {
       const npc = await seedRuntime();
       // Staff, not GM: exactly the mid-request demotion the in-transaction
@@ -839,6 +915,26 @@ export function registerNpcPossessionCases() {
       identity.sessions = [session(npc.user.pk)];
       const leased = (await service.listRuntimes()).find((entry) => entry.key === npc.key);
       expect(leased?.identitySessionState).toBe("leased");
+    });
+
+    it("does not count expired sessions or report unavailable observations as an empty seat (session fixture)", async () => {
+      const npc = await seedRuntime();
+      const identity = fakeIdentity(npc.user, [
+        session(npc.user.pk, { expires: "2026-01-01T00:00:00.000Z" }),
+      ]);
+      const service = createNpcRuntimeAdminService(db, identity.client, {
+        now: () => new Date("2026-08-17T16:00:00.000Z"),
+      });
+      const state = async () =>
+        (await service.listRuntimes()).find((entry) => entry.key === npc.key)?.identitySessionState;
+      await expect(state()).resolves.toBe("none");
+      identity.sessions = [session(npc.user.pk, { expires: "invalid" })];
+      await expect(state()).resolves.toBe("unavailable");
+      identity.client.listAllSessions = async () => {
+        throw new Error("injected session read failure");
+      };
+      await expect(state()).resolves.toBe("unavailable");
+      expect((await row(npc.key))?.possessedByPlayerId).toBeNull();
     });
 
     it("holds the lease when identity sessions cannot be confirmed revoked", async () => {
