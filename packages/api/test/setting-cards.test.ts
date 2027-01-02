@@ -84,10 +84,21 @@ describe("setting directory cards", () => {
     );
   });
 
-  it("preserves a long host label between the domain's optional breaks", async () => {
-    const label = "a".repeat(63);
-    const { body } = await read([setting({ site: `https://${label}.example.com/setting` })]);
-    expect(body).toContain(`About the mill valley</a><br>${label}.<wbr>example.com</p>`);
+  it("preserves long host labels around the domain's optional breaks", async () => {
+    const first = "a".repeat(63);
+    const second = "b".repeat(63);
+    for (const [host, shown] of [
+      [`${first}.example.com`, `${first}.<wbr>example.com`],
+      [`${first}.${second}`, `${first}.${second}`],
+      [`${first}.${second}.example.com`, `${first}.<wbr>${second}.<wbr>example.com`],
+    ]) {
+      const site = `https://${host}/setting`;
+      const { statusCode, body } = await read([setting({ site })]);
+      expect(statusCode, host).toBe(200);
+      expect(body).toContain(
+        `<a href="${site}" rel="noopener">About the mill valley</a><br>${shown}</p>`,
+      );
+    }
   });
 
   it("escapes card text and website links while retaining complete art credits", async () => {
