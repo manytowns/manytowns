@@ -75,10 +75,7 @@ export function layout(
 ): string {
   const width = options.width ?? "reading";
   // The game keeps its own note of who is signed in: it drops that, then ends the sign-in itself.
-  const logOutUrl = new URL(
-    config.coordinationOnly ? "/outpost.goauthentik.io/sign_out" : "/log-out",
-    config.playUrl,
-  ).href;
+  const logOutUrl = `${config.playUrl.replace(/\/+$/, "")}${config.coordinationOnly ? "/outpost.goauthentik.io/sign_out" : "/log-out"}`;
   const staffToolsLink = options.showStaffTools
     ? `<a href="/manager/"${options.staffToolsCurrent ? ' aria-current="page"' : ""}>Manage</a>`
     : "";
