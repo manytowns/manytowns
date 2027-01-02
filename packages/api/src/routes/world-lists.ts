@@ -73,7 +73,7 @@ const SETTINGS_STYLE = `<style>
   .setting h3.words{flex:1 1 0;font:400 clamp(2rem,7cqw,3.4rem)/1 var(--font-display);color:var(--do-amber)}
   .setting h3 img{display:block;image-rendering:auto;width:100%;height:auto;max-height:14rem;object-fit:contain;object-position:left}
   .setting h3 a{display:block;color:inherit}
-  .sign{position:relative;flex:0 1 19rem;box-sizing:border-box;padding:1.75rem 1.75rem 1.5rem;text-align:center;font-size:1.0625rem;line-height:1.35;
+  .sign{position:relative;flex:0 1 19rem;min-width:0;box-sizing:border-box;padding:1.75rem 1.75rem 1.5rem;text-align:center;font-size:1.0625rem;line-height:1.35;
     background:color-mix(in srgb,var(--do-black) 90%,transparent);border:1px solid var(--do-line);border-radius:8px}
   .sign p{margin:0 0 .5rem;text-wrap:balance;overflow-wrap:anywhere}
   .sign p+p{font-size:.875rem}
