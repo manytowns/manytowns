@@ -25,8 +25,12 @@ const STYLE = `<style>
   .setting-status{margin:1rem 0 0;font-size:.875rem;color:var(--do-dim)}
   .setting-status strong{color:var(--do-ink)}
   .setting-art{margin:0;border:1px solid var(--do-line);background:var(--do-black);box-shadow:8px 8px 0 var(--do-black)}
+  .setting-art-scene{position:relative}
   .setting-art picture,.setting-art img{display:block;width:100%}
   .setting-art img{height:auto;aspect-ratio:5/4;object-fit:cover;image-rendering:auto}
+  .setting-art-front{position:absolute;inset:0;pointer-events:none}
+  .setting-art-front img{height:100%}
+  .setting-art-front.phone-only{display:none}
   .setting-art figcaption{padding:.7rem 1rem;font-size:.8rem;color:var(--do-dim);background:var(--do-black)}
   .setting-art-blank{display:flex;align-items:center;justify-content:center;min-height:18rem;padding:2rem;text-align:center;background:linear-gradient(145deg,var(--do-panel),var(--do-black));color:var(--do-ink)}
   .setting-art-blank p{max-width:22rem;font-size:1.25rem;font-family:var(--font-display);color:var(--do-amber)}
@@ -106,6 +110,8 @@ const STYLE = `<style>
     .setting-status{margin:.8rem 0 0}
     .setting-art img{aspect-ratio:16/9}
     .setting-art .authored-phone img{aspect-ratio:auto}
+    .setting-art-front.wide-only{display:none}
+    .setting-art-front.phone-only{display:block}
     .setting-art-blank{min-height:11rem;padding:1.5rem}
     .setting-art-blank p{font-size:1.15rem}
     .setting-page .setting-split{grid-template-columns:minmax(0,1fr);gap:1.25rem}
@@ -130,8 +136,10 @@ export function settingPage(setting: Setting): PublicPage {
   const art = settingAppearance(setting);
   const fonts = settingFonts([setting]);
   const hasReference = Boolean(setting.site && setting.siteWords);
+  const foreground = art.front ?? art["phone-front"];
+  const foregroundClass = art.front ? (art["phone-front"] ? "" : " wide-only") : " phone-only";
   const artwork = art.scene
-    ? `<figure class="setting-art"><picture${art.phone ? ' class="authored-phone"' : ""}>${art.phone ? `<source media="(max-width:600px)" srcset="${esc(art.phone)}">` : ""}<img src="${esc(art.scene)}" alt="Artwork for ${esc(name)}" width="960" height="600"></picture><figcaption>Explore the setting. Make a place for your own group.</figcaption></figure>`
+    ? `<figure class="setting-art"><div class="setting-art-scene"><picture${art.phone ? ' class="authored-phone"' : ""}>${art.phone ? `<source media="(max-width:600px)" srcset="${esc(art.phone)}">` : ""}<img src="${esc(art.scene)}" alt="Artwork for ${esc(name)}" width="960" height="600"></picture>${foreground ? `<picture class="setting-art-front${foregroundClass}" aria-hidden="true">${art.phone && art["phone-front"] ? `<source media="(max-width:600px)" srcset="${esc(art["phone-front"])}">` : ""}<img src="${esc(foreground)}" alt="" width="960" height="600"></picture>` : ""}</div><figcaption>Explore the setting. Make a place for your own group.</figcaption></figure>`
     : `<div class="setting-art setting-art-blank"><p>Your group brings the people.<span>Start with the setting’s game, then shape a world for their stories.</span></p></div>`;
   const availability = art.home
     ? `<p class="setting-status">Looking to play? <a href="#players">Find a world.</a></p>`
