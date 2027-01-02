@@ -1,6 +1,9 @@
-import { cellMaskFromPoints, type CellMaskFrameV1 } from "./cell-mask.ts";
-import { parseRoomSpecV1, type RoomSpecV1 } from "./room-spec.ts";
-import type { FurnishingExplicitPlacementIntentV1, TilePointV1 } from "./schema-types.ts";
+import { cellMaskFromPoints, type CellMaskFrameV1 } from "../../../../src/spec/cell-mask.ts";
+import { parseRoomSpecV1, type RoomSpecV1 } from "../../../../src/spec/room-spec.ts";
+import type {
+  FurnishingExplicitPlacementIntentV1,
+  TilePointV1,
+} from "../../../../src/spec/schema-types.ts";
 
 export const SHELTER_V3_CANDIDATE_ROOM_ID = "validation/shelter-v3-production-candidate" as const;
 export const SHELTER_V3_CANDIDATE_WAM_PATH =
@@ -64,13 +67,7 @@ function ironStoveAssemblyPlacements(
   return [
     exactPlacement(`${id}-pipe`, "STOVE_PIPE_STRAIGHT_CLOSED", x, pipeYBase),
     exactPlacement(`${id}-range`, "IRON_STOVETOP", x, pipeYBase + 1),
-    exactPlacement(
-      `${id}-body`,
-      "IRON_STOVE_BURNING_A",
-      x,
-      pipeYBase + 2,
-      `${id}-range`,
-    ),
+    exactPlacement(`${id}-body`, "IRON_STOVE_BURNING_A", x, pipeYBase + 2, `${id}-range`),
   ];
 }
 
@@ -419,9 +416,7 @@ export function createShelterV3ProductionCandidateRoomSpecV1(
       rect: { ...zone.rect },
       function: zone.function,
       density: zone.density,
-      ...("wallProjectionMode" in zone
-        ? { wallProjectionMode: zone.wallProjectionMode }
-        : {}),
+      ...("wallProjectionMode" in zone ? { wallProjectionMode: zone.wallProjectionMode } : {}),
       seed: `shelter-v3:${zone.id}`,
       supports: [
         {

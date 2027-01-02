@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { buildAllRooms } from "../src/build-lib.ts";
+import { buildHub } from "./fixtures/legacy/source/hub.ts";
+import { currentEntityCollections } from "../src/spec/validate-inputs.ts";
 import { assertSemanticSchema } from "../src/spec/json-schema.ts";
 import type { MapgenFixtureManifestV1 } from "../src/spec/schema-types.ts";
 
@@ -34,12 +35,14 @@ const fixture = JSON.parse(fixtureBytes.toString("utf8")) as LegacyBuildFailureV
 
 function executeLegacyFixture(): LegacyBuildFailureV1 {
   try {
-    buildAllRooms({
-      playBaseUrl: "https://play.example.test",
-      mapsBaseUrl: "https://maps.example.test",
+    // The historical failure remains reproducible without a production town factory.
+    buildHub({
       viewerUrl: "https://app.example.test/characters",
-      modules: [],
-      legacy: manifestFixture.rollout.includeLegacyRooms,
+      lobbyUrl: "../lobby/module-lobby.wam",
+      entityCollections: currentEntityCollections(
+        "https://play.example.test",
+        "https://maps.example.test",
+      ),
     });
   } catch (error) {
     return {

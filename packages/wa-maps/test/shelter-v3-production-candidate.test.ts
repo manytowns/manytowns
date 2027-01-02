@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { lowerMapIrToTiled } from "../src/lowering/room-builder-map-ir.ts";
-import { shelterV3CandidateCompatibilityProfileV1 } from "../src/lowering/shelter-v3-candidate-compatibility.ts";
+import { shelterV3CandidateCompatibilityProfileV1 } from "./fixtures/shelter/source/shelter-v3-candidate-compatibility.ts";
 import {
   cellMaskCellCount,
   cellMaskContains,
   cellMaskIntersection,
 } from "../src/spec/cell-mask.ts";
-import { createShelterV3ProductionCandidateRoomSpecV1 } from "../src/spec/current-shelter-v3-production-candidate.ts";
+import { createShelterV3ProductionCandidateRoomSpecV1 } from "./fixtures/shelter/source/current-shelter-v3-production-candidate.ts";
 import { materializeRoomSpecV1 } from "../src/spec/materialize-room-spec.ts";
 import { RECT_ROOM_SHELL_PREFAB_V1 } from "../src/spec/rect-room-shell-prefab.ts";
 import { assertFirstSliceMapIRSemantics } from "../src/spec/validate-map-ir.ts";

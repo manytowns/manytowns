@@ -27,8 +27,9 @@ closure change.
 
 The compatibility test validates the checked-in raw artifacts and digests
 before asking the retained legacy procedural and semantic oracles to reproduce
-them. Production `buildAllRooms` no longer emits these bytes: R78 selects the
-owner-approved four-room Shelter through a separate identity adapter. The
+them. Production `buildAllRooms` no longer owns any Shelter recipe. Historical structural and
+furnished recipes live only in the sibling `source` fixture directory; a game supplies any playable
+copy. The
 golden test still locks the legacy WAM key profile and collection order, proves
 `door-to-lobby` is WAM-only, requires the empty `floorLayer`, and runs one
 independent reachability proof for each of the two one-cell start markers. This

@@ -109,8 +109,17 @@ existing build contracts.
 
 The optional `firstStart` helper in `packages/api/src/first-start/first-start.ts` accepts a game-owned
 `FirstTown` (`slug`, `plan`, optional `greeter`). The game calls it explicitly; the API does not seed
-one by itself. Anytown owns the starter town and street, their six interiors, object placements,
+one by itself. Anytown owns the starter town and street, their interiors, object placements,
 descriptions and copy exits. [The content inventory](engine-content.md) records the extraction boundary.
+
+For a whole compiler build, `GameMaps.rooms` receives the existing `entityCollections`, plus
+`roomBuildings` (saved constructor records keyed without `maps/` and `.wam`) and the caller's
+`legacy` choice. A game that keeps optional legacy rooms consumes those records in its own builders
+and retains the old paths and claim areas. The engine no longer creates the concrete sandbox,
+settlement, outpost or authored Shelter rooms. It keeps historical recipes only as isolated test
+oracles. Generic module/lobby/lounge facilities remain, and diagnostic maps require the explicit
+development call `main(game, { diagnostics: true })`. A normal build emits no proof or gallery maps;
+without a supplied town or rooms it emits no room maps at all.
 
 ### The navigation map
 

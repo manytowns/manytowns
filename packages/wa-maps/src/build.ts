@@ -59,6 +59,8 @@ export interface HydratedBuildInputs {
 
 export interface BuildMainOptions {
   hydratedInputs?: HydratedBuildInputs;
+  /** Include isolated proof rooms and the art gallery in an explicit development build. */
+  diagnostics?: boolean;
 }
 
 // Everything side-effecting (env read, DB fetch, lints, room builds, all fs
@@ -142,10 +144,9 @@ export async function main(game: GameMaps | undefined, options: BuildMainOptions
     ".blockout",
     "blockout-grid.json",
   );
-  const INCLUDE_BLOCKOUT = process.env.BUILD_BLOCKOUT === "1";
+  const INCLUDE_BLOCKOUT = options.diagnostics === true && process.env.BUILD_BLOCKOUT === "1";
   const blockoutSpec = loadBlockoutSpec(blockoutSpecPath, INCLUDE_BLOCKOUT);
-  // Legacy hand-authored rooms (hub/outpost/primitive galleries) are OFF unless
-  // BUILD_LEGACY_ROOMS=1 — they predate the placement lints.
+  // Preserve the old opt-in as game input. The engine owns no legacy town plan.
   const LEGACY = process.env.BUILD_LEGACY_ROOMS === "1";
 
   const { rooms, lobby, galleryLegend } = buildAllRooms({
@@ -154,6 +155,7 @@ export async function main(game: GameMaps | undefined, options: BuildMainOptions
     viewerUrl,
     modules: MODULE_DOORS,
     legacy: LEGACY,
+    diagnostics: options.diagnostics,
     blockoutSpec,
     roomBuildings,
     town,
@@ -167,7 +169,9 @@ export async function main(game: GameMaps | undefined, options: BuildMainOptions
   // module lobby; the WorldSpec shadow audit separately checks the configured
   // Main Street entry and the complete profile inventory without changing this
   // build's enforcement behavior.
-  const traps = roundTripErrors(rooms as { path: string; wam: WamFile }[], "lobby/module-lobby");
+  const traps = rooms.some(({ path }) => path === "lobby/module-lobby")
+    ? roundTripErrors(rooms as { path: string; wam: WamFile }[], "lobby/module-lobby")
+    : [];
   if (traps.length)
     throw new Error(`one-way trap(s) in the room graph:\n  - ${traps.join("\n  - ")}`);
 

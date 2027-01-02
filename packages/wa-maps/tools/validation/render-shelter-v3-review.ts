@@ -22,19 +22,19 @@ import { PROMOTED_PROP_PREFAB_SHEETS } from "../../packs/prop-prefabs.promoted.g
 import type { ProcessedPack } from "../../packs/types.ts";
 import { processAtlases, rewritePackGeometry } from "../../src/build-lib.ts";
 import { lowerMapIrToTiled } from "../../src/lowering/room-builder-map-ir.ts";
-import { shelterV3CandidateCompatibilityProfileV1 } from "../../src/lowering/shelter-v3-candidate-compatibility.ts";
+import { shelterV3CandidateCompatibilityProfileV1 } from "../../test/fixtures/shelter/source/shelter-v3-candidate-compatibility.ts";
 import { writePng } from "../../src/process-assets.ts";
 import {
   createShelterV3ProductionCandidateRoomSpecV1,
   type ShelterV3CandidateFloorMaterial,
   type ShelterV3CandidateWallMaterial,
-} from "../../src/spec/current-shelter-v3-production-candidate.ts";
+} from "../../test/fixtures/shelter/source/current-shelter-v3-production-candidate.ts";
 import { materializeRoomSpecV1 } from "../../src/spec/materialize-room-spec.ts";
 import type { MapIRV1 } from "../../src/spec/map-ir.ts";
 import { RECT_ROOM_SHELL_PREFAB_V1 } from "../../src/spec/rect-room-shell-prefab.ts";
 import type { CellMaskV1 } from "../../src/spec/cell-mask.ts";
 import { SYNTHETIC_PACK, writeSyntheticPng } from "../../src/synthetic-pack.ts";
-import { buildSemanticShelter } from "../../src/rooms/semantic-shelter.ts";
+import { buildSemanticShelter } from "../../test/fixtures/shelter/source/semantic-shelter.ts";
 import type { TmjMap } from "../../src/tmj.ts";
 
 const PACKAGE_ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));

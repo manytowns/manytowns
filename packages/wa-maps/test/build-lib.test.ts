@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { NO_GAME_ROOMS } from "../src/game-rooms.ts";
 import { NPC_MOVEMENT_DRIVER_GLOBAL } from "../client/npc-movement-driver-script.ts";
 import { NPC_DRIVER_GLOBAL } from "../client/npc-driver-script.ts";
@@ -25,6 +25,8 @@ import {
 } from "./runtime-fixture.ts";
 import { blankPlan } from "../src/plan/edit.ts";
 import { setTownSlug } from "../src/plan/map-plan.ts";
+import type { GameMaps } from "../src/game-maps.ts";
+import { buildBuildSandbox } from "./fixtures/legacy/source/sandbox.ts";
 
 /**
  * Regression locks for the pure build steps extracted from build.ts (#39
@@ -196,46 +198,137 @@ function flattenLayerNames(layer: { name: string; type: string; layers?: unknown
 
 describe("buildAllRooms", () => {
   setTownSlug("millbrook");
-  // Any town will do: the lobby and the Lounge lead to it.
   const town = {
     ...blankPlan("Town", 30, 20),
     areas: [{ name: "way-out", x: 4, y: 5, w: 2, h: 1, exit: { url: "./lobby/module-lobby.wam" } }],
   };
-  const built = buildAllRooms({
+  const options = {
     playBaseUrl: TEST_PLAY_BASE_URL,
     mapsBaseUrl: TEST_MAPS_BASE_URL,
-    viewerUrl: "http://x/characters",
+    viewerUrl: "https://app.example.com/characters",
     modules: [],
     legacy: false,
-    town,
-  });
-  const paths = built.rooms.map((r) => r.path);
+  };
+  const production = buildAllRooms({ ...options, town });
+  const built = buildAllRooms({ ...options, town, diagnostics: true });
+  const paths = built.rooms.map(({ path }) => path);
   const graphRooms = built.rooms as { path: string; wam: WamFile }[];
-
-  const graphTestExit = (name: string, url: string): WamArea => ({
-    id: `graph-test-${name}`,
-    name,
-    x: 0,
-    y: 0,
-    width: 1,
-    height: 1,
-    visible: true,
-    properties: [{ id: `graph-test-${name}-exit`, type: "exit", url }],
+  const game = (rooms: GameMaps["rooms"]): GameMaps => ({
+    world: {
+      schemaVersion: "world-spec@1",
+      id: "fixture",
+      name: "Fixture",
+      profiles: [],
+      hubs: [],
+      components: [],
+      rooms: [],
+    },
+    town: () => [],
+    rooms,
+    inEveryRoom: { ...NO_GAME_ROOMS, town: "millbrook" },
+    placedProps: {},
+    overlayOptions: () => ({}),
   });
 
-  it("emits the default shipping surface (no modules, no legacy)", () => {
-    for (const p of [
+  it("emits zero rooms without a game or supplied town, including with the former legacy flag", () => {
+    for (const legacy of [false, true]) {
+      const empty = buildAllRooms({ ...options, legacy });
+      expect(empty.rooms).toEqual([]);
+      expect(empty.galleryLegend).toEqual({});
+    }
+    expect(buildAllRooms({ ...options, game: game(() => []) }).rooms).toEqual([]);
+  });
+
+  it("emits only a supplied town and generic utility rooms in production", () => {
+    expect(production.rooms.map(({ path }) => path)).toEqual([
+      "millbrook",
+      "lobby/module-lobby",
+      "lobby/lounge",
+    ]);
+    expect(production.galleryLegend).toEqual({});
+    for (const legacy of [false, true]) {
+      const normal = buildAllRooms({ ...options, town, legacy });
+      expect(normal.rooms.map(({ path }) => path)).not.toContain("sandbox/build-sandbox");
+      expect(normal.rooms.map(({ path }) => path)).not.toContain("hub/settlement");
+      expect(normal.rooms.map(({ path }) => path)).not.toContain("demo/outpost");
+      expect(normal.rooms.some(({ path }) => /^(test|zoo|demo)\//u.test(path))).toBe(false);
+    }
+  });
+
+  it("emits isolated proof rooms and galleries only for an explicit diagnostic build", () => {
+    for (const path of [
       "test/generator-test",
       "test/spatial-bot",
-      "sandbox/build-sandbox",
-      "millbrook",
       "zoo/lobby",
-      "lobby/module-lobby",
+      "zoo/buildings",
+      "zoo/composition",
+      "zoo/depth",
+      "zoo/elevation",
     ])
-      expect(paths).toContain(p);
-    // one walkable room per hall
-    for (const hall of ["buildings", "composition", "depth", "elevation"])
-      expect(paths).toContain(`zoo/${hall}`);
+      expect(paths).toContain(path);
+    expect(paths).not.toContain("sandbox/build-sandbox");
+    expect(paths).not.toContain("hub/settlement");
+    expect(paths).not.toContain("demo/outpost");
+    expect(Array.isArray(built.lobby.doors)).toBe(true);
+    expect(Object.keys(built.galleryLegend).length).toBeGreaterThan(0);
+  });
+
+  it("passes saved placements and the legacy choice to a game without modifying them", () => {
+    const roomBuildings = {
+      "sandbox/build-sandbox": [
+        {
+          kind: "banded" as const,
+          x: 3,
+          y: 14,
+          width: 5,
+          depth: 2,
+          roofRecipe: "pyramid-hip" as const,
+          roofFamily: "slate-mauve",
+          floors: [{ family: "brick-red" }],
+          storefront: "storefront-cream",
+        },
+      ],
+    };
+    const before = structuredClone(roomBuildings);
+    const rooms = vi.fn(
+      ({ entityCollections, roomBuildings }: Parameters<GameMaps["rooms"]>[0]) => {
+        const room = buildBuildSandbox({
+          lobbyUrl: "../lobby/module-lobby.wam",
+          entityCollections,
+          buildings: roomBuildings["sandbox/build-sandbox"],
+        });
+        return [{ path: "sandbox/build-sandbox", ...room }];
+      },
+    );
+    const supplied = buildAllRooms({
+      ...options,
+      town,
+      game: game(rooms),
+      roomBuildings,
+      legacy: true,
+    });
+    expect(rooms).toHaveBeenCalledWith({
+      entityCollections: TEST_ENTITY_COLLECTIONS,
+      roomBuildings,
+      legacy: true,
+    });
+    expect(roomBuildings).toEqual(before);
+    const sandbox = supplied.rooms.find(({ path }) => path === "sandbox/build-sandbox")!;
+    expect(sandbox).toBeDefined();
+    const wam = sandbox.wam as WamFile;
+    const plots = wam.areas.flatMap(({ properties }) =>
+      properties.filter(({ type }) => type === "personalAreaPropertyData"),
+    );
+    expect(plots).toHaveLength(6);
+    expect(plots).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ ownerId: null, accessClaimMode: "dynamic" }),
+      ]),
+    );
+    const layerNames = (
+      sandbox.tmj as { layers: { name: string; type: string; layers?: unknown[] }[] }
+    ).layers.flatMap(flattenLayerNames);
+    expect(layerNames.some((name) => name.startsWith("structures@"))).toBe(true);
   });
 
   it("emits no staff-owned focus or group-control area properties", () => {
@@ -251,140 +344,51 @@ describe("buildAllRooms", () => {
     ).toEqual([]);
   });
 
-  it("gates legacy + blockout rooms out by default", () => {
-    expect(paths).not.toContain("hub/settlement");
-    expect(paths).not.toContain("demo/outpost");
-    expect(paths).not.toContain("demo/blockout");
-    expect(paths).not.toContain("gallery/buildings");
-  });
-
-  it("emits the build sandbox with six unclaimed personal-area plots + a lobby exit", () => {
-    const sandbox = built.rooms.find((r) => r.path === "sandbox/build-sandbox");
-    expect(sandbox).toBeDefined();
-    const areas = (
-      sandbox!.wam as {
-        areas: {
-          name: string;
-          properties: { type: string; ownerId?: unknown; accessClaimMode?: unknown }[];
-        }[];
-      }
-    ).areas;
-    const plots = areas.filter((a) =>
-      a.properties.some((p) => p.type === "personalAreaPropertyData"),
-    );
-    expect(plots).toHaveLength(6);
-    // Ships unclaimed and player-claimable; merge overlays preserve later ownership.
-    for (const plot of plots) {
-      const prop = plot.properties.find((p) => p.type === "personalAreaPropertyData")!;
-      expect(prop.ownerId).toBeNull();
-      expect(prop.accessClaimMode).toBe("dynamic");
-    }
-    expect(areas.some((a) => a.properties.some((p) => p.type === "exit"))).toBe(true);
-  });
-
-  it("stamps constructor building records into the sandbox", () => {
-    const withBuilding = buildAllRooms({
-      playBaseUrl: TEST_PLAY_BASE_URL,
-      mapsBaseUrl: TEST_MAPS_BASE_URL,
-      viewerUrl: "http://x/characters",
-      modules: [],
-      legacy: false,
-      roomBuildings: {
-        "sandbox/build-sandbox": [
-          {
-            kind: "banded",
-            x: 3,
-            y: 14,
-            width: 5,
-            depth: 2,
-            roofRecipe: "pyramid-hip",
-            roofFamily: "slate-mauve",
-            floors: [{ family: "brick-red" }],
-            storefront: "storefront-cream",
-          },
-        ],
-      },
-    });
-    const plain = built.rooms.find((r) => r.path === "sandbox/build-sandbox")!;
-    const stamped = withBuilding.rooms.find((r) => r.path === "sandbox/build-sandbox")!;
-    const layerNames = (room: RoomOut) =>
-      new Set(
-        (
-          room.tmj as { layers: { name: string; type: string; layers?: unknown[] }[] }
-        ).layers.flatMap((l) => flattenLayerNames(l)),
-      );
-    const plainLayers = layerNames(plain);
-    const stampedLayers = layerNames(stamped);
-    // The building adds the structures + above-props bands the empty sandbox lacks.
-    expect([...stampedLayers].some((n) => n.startsWith("structures@"))).toBe(true);
-    expect([...plainLayers].some((n) => n.startsWith("structures@"))).toBe(false);
-    // A no-building build is unchanged (the golden guards byte-identity).
-    expect(plainLayers.has("ground")).toBe(true);
-  });
-
-  it("returns the gallery legend and the lobby door sensors", () => {
-    expect(Object.keys(built.galleryLegend).sort()).toEqual([
-      "buildings",
-      "composition",
-      "depth",
-      "elevation",
-      "fences",
-      "props",
-      "roads",
-      "semantic",
-      "terrain",
-    ]);
-    expect(Array.isArray(built.lobby.doors)).toBe(true);
-  });
-
-  it("emits no duplicate room paths", () => {
+  it("keeps unique room paths, collection URLs and round-trip exits in the diagnostic fixture", () => {
     expect(new Set(paths).size).toBe(paths.length);
-  });
-
-  it("resolves every default exit and lets every lobby-reachable room return", () => {
+    for (const room of built.rooms)
+      expect((room.wam as WamFile).entityCollections).toEqual(TEST_ENTITY_COLLECTIONS);
     expect(() => assertExitsResolve(graphRooms)).not.toThrow();
     expect(roundTripErrors(graphRooms, "lobby/module-lobby")).toEqual([]);
   });
 
-  it("rejects dangling and one-way mutations of the complete default graph", () => {
-    const danglingRooms = structuredClone(graphRooms);
-    const danglingRoot = danglingRooms.find((room) => room.path === "lobby/module-lobby")!;
-    danglingRoot.wam.areas.push(graphTestExit("dangling", "./missing-room.wam"));
-    expect(() => assertExitsResolve(danglingRooms)).toThrow(
-      /lobby\/module-lobby.*dangling.*lobby\/missing-room\.wam/s,
-    );
-
-    const oneWayRooms = structuredClone(graphRooms);
-    const oneWayRoot = oneWayRooms.find((room) => room.path === "lobby/module-lobby")!;
-    oneWayRoot.wam.areas.push(graphTestExit("one-way", "./graph-test-trap.wam"));
-    const trapWam = structuredClone(oneWayRoot.wam);
-    trapWam.mapUrl = "./graph-test-trap.tmj";
-    trapWam.areas = [];
-    oneWayRooms.push({ path: "lobby/graph-test-trap", wam: trapWam });
-
-    expect(() => assertExitsResolve(oneWayRooms)).not.toThrow();
-    expect(roundTripErrors(oneWayRooms, "lobby/module-lobby")).toEqual([
-      expect.stringMatching(/"lobby\/graph-test-trap".*one-way trap/),
+  it("rejects dangling and one-way mutations of the explicit diagnostic graph", () => {
+    const exit = (name: string, url: string): WamArea => ({
+      id: name,
+      name,
+      x: 0,
+      y: 0,
+      width: 1,
+      height: 1,
+      visible: true,
+      properties: [{ id: `${name}-exit`, type: "exit", url }],
+    });
+    const dangling = structuredClone(graphRooms);
+    dangling
+      .find(({ path }) => path === "lobby/module-lobby")!
+      .wam.areas.push(exit("dangling", "./missing-room.wam"));
+    expect(() => assertExitsResolve(dangling)).toThrow(/missing-room/u);
+    const oneWay = structuredClone(graphRooms);
+    const lobby = oneWay.find(({ path }) => path === "lobby/module-lobby")!;
+    lobby.wam.areas.push(exit("one-way", "./graph-test-trap.wam"));
+    const wam = structuredClone(lobby.wam);
+    wam.mapUrl = "./graph-test-trap.tmj";
+    wam.areas = [];
+    oneWay.push({ path: "lobby/graph-test-trap", wam });
+    expect(() => assertExitsResolve(oneWay)).not.toThrow();
+    expect(roundTripErrors(oneWay, "lobby/module-lobby")).toEqual([
+      expect.stringMatching(/graph-test-trap.*one-way trap/u),
     ]);
   });
 
-  it("ships an isolated room-spatial bot range without ambient audio", () => {
-    const spatialBot = built.rooms.find((room) => room.path === "test/spatial-bot");
-    expect(spatialBot?.wam).toMatchObject({
-      vendor: { manytowns: { voiceMode: "roomSpatial" } },
-    });
-    const properties = (
-      spatialBot?.wam as { areas?: { properties?: { type?: string }[] }[] } | undefined
-    )?.areas?.flatMap((area) => area.properties ?? []);
-    expect(properties?.some((property) => property.type === "extensionModule")).toBe(false);
-  });
-
-  it("binds every emitted room to the captured absolute collection pair", () => {
-    for (const room of built.rooms) {
-      expect((room.wam as { entityCollections: unknown }).entityCollections).toEqual(
-        TEST_ENTITY_COLLECTIONS,
-      );
-    }
+  it("keeps the diagnostic spatial-bot range isolated from ambient audio", () => {
+    const spatial = built.rooms.find(({ path }) => path === "test/spatial-bot")?.wam as WamFile;
+    expect(spatial).toMatchObject({ vendor: { manytowns: { voiceMode: "roomSpatial" } } });
+    expect(
+      spatial.areas
+        .flatMap(({ properties }) => properties)
+        .some(({ type }) => type === "extensionModule"),
+    ).toBe(false);
   });
 });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { flatTileLayers, lowerMapIrToTiled } from "../src/lowering/room-builder-map-ir.ts";
-import { shelterV2CandidateCompatibilityProfileV1 } from "../src/lowering/shelter-v2-candidate-compatibility.ts";
+import { shelterV2CandidateCompatibilityProfileV1 } from "./fixtures/shelter/source/shelter-v2-candidate-compatibility.ts";
 import {
   cellMaskCellCount,
   cellMaskContains,
@@ -8,7 +8,7 @@ import {
   cellMaskFromPoints,
   cellMaskUnion,
 } from "../src/spec/cell-mask.ts";
-import { createShelterV2CandidateRoomSpecV1 } from "../src/spec/current-shelter-v2-candidate.ts";
+import { createShelterV2CandidateRoomSpecV1 } from "./fixtures/shelter/source/current-shelter-v2-candidate.ts";
 import { assertMapIRV1 } from "../src/spec/map-ir.ts";
 import { materializeRoomSpecV1 } from "../src/spec/materialize-room-spec.ts";
 import { RECT_ROOM_SHELL_PREFAB_V1 } from "../src/spec/rect-room-shell-prefab.ts";

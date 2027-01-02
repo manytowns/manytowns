@@ -25,13 +25,38 @@ papers, doors, tables, staff characters and Guide calls.
 
 ## Compiler rooms
 
-`packages/wa-maps/src/build-lib.ts` also assembles developer and system rooms: the generator/spatial
-tests, the art gallery and lobby, the module lobby/antechambers and event lounge. Its sandbox has six
-claimable plots; `legacy` additionally includes the old hub and outpost, and `blockoutSpec` can add a
-walkable concept preview. These are distinct from the removed starter town/street. Their builders,
-fixed placements and emission policy require separate inspection when moving compiler content;
-changing the compiler source closure also requires its two-commit golden update. The template
-contract does not silently rewrite those rooms or any game's `GameMaps` implementation.
+`packages/wa-maps/src/build-lib.ts` emits no rooms when neither a game nor a town plan supplies any.
+An empty game's `town`/`rooms` callbacks also emit none. The former `legacy` flag never installs a
+town, sandbox or outpost by itself.
+
+Normal production builds emit the supplied town, the game's auxiliary rooms, and generic module
+lobby/antechambers and event lounge facilities when there is a town. Generator/spatial proof rooms,
+the art gallery and its lobby, and a supplied concept blockout require explicit `diagnostics: true`.
+`build.ts` exposes that only as a typed development option, `main(game, { diagnostics: true })`;
+ordinary and release builds leave it out. Ignored local files and the old legacy flag cannot enable it.
+
+| Former runtime source                                                                     | Treatment                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/rooms/sandbox.ts`, `hub.ts`, `outpost.ts`                                            | Concrete layouts belong to a game. Exact historical source survives only in `test/fixtures/legacy/source`, for compatibility tests. Anytown receives the source references for optional game-owned copies.         |
+| `src/rooms/shelter.ts`, `semantic-shelter.ts`                                             | Concrete authored room recipes move to `test/fixtures/shelter/source`; neither is a runtime export or default room.                                                                                                |
+| `src/spec/current-shelter*.ts`, `src/lowering/shelter*compatibility.ts`                   | The fixed compositions, text, furnishings and visual bindings move beside their isolated Shelter oracles. Generic RoomSpec/MapIR types, materializers, lowerers, room shells and art packs stay in runtime source. |
+| `src/rooms/{module-lobby,antechamber,lounge}.ts`                                          | Generic engine facilities remain. They never create a town or seed one without a supplied town.                                                                                                                    |
+| `src/rooms/{test-room,test/spatial-bot,zoo/*}.ts`, `src/gallery`, `src/rooms/blockout.ts` | Explicit diagnostic tooling only; no implicit production emissions.                                                                                                                                                |
+
+All paths in this table are under `packages/wa-maps`. The tracked map-file audit found no shipped
+town WAM/TMJ outside test fixtures; seven other TMX files describe art-region extents, not towns.
+
+`GameMaps.rooms` receives `{ entityCollections, roomBuildings, legacy }`. `roomBuildings` retains all
+saved constructor records keyed by paths without `maps/` and `.wam`, such as
+`sandbox/build-sandbox`. A game-owned legacy builder consumes those records and keeps the same
+canonical room paths, claim areas and overlay policy. No row, claim, NPC, overlay or saved map is
+deleted or retired by this source change. Games that used the old rooms must adopt their source and
+retain required room inventory before building a replacement world release. A source move does not
+authorize dropping an existing room from a running world's inventory.
+
+The compiler provenance is regenerated in two commits: source changes first, then compiler,
+Shelter and two-module manifests from that clean source commit. The legacy failure oracle and
+Shelter's raw compatibility map bytes remain unchanged; only their compiler identity is updated.
 
 ## Branch compatibility
 

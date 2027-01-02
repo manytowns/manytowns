@@ -1,11 +1,16 @@
-import { importedColors, PACK_LPCT_BRICKS } from "../../packs/lpc-imported.ts";
-import { PACK_LPCR_BRICK_EDGING } from "../../packs/lpc-revised.ts";
-import { RoomBuilder } from "../builder.ts";
-import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../synthetic-pack.ts";
-import type { TmjMap } from "../tmj.ts";
-import { areaProps, buildWam, type WamEntityCollection, type WamFile } from "../wam.ts";
-import { stampRoom } from "./interior.ts";
-import { brickEdgingKit } from "./wall-kits.ts";
+import { importedColors, PACK_LPCT_BRICKS } from "../../../../packs/lpc-imported.ts";
+import { PACK_LPCR_BRICK_EDGING } from "../../../../packs/lpc-revised.ts";
+import { RoomBuilder } from "../../../../src/builder.ts";
+import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../../../../src/synthetic-pack.ts";
+import type { TmjMap } from "../../../../src/tmj.ts";
+import {
+  areaProps,
+  buildWam,
+  type WamEntityCollection,
+  type WamFile,
+} from "../../../../src/wam.ts";
+import { stampRoom } from "../../../../src/rooms/interior.ts";
+import { brickEdgingKit } from "../../../../src/rooms/wall-kits.ts";
 
 /**
  * The first STRUCTURAL interior: a walled shelter built entirely from

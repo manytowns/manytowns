@@ -1,18 +1,16 @@
-import { lowerMapIrToTiled } from "../lowering/room-builder-map-ir.ts";
-import { shelterCompatibilityProfileV1 } from "../lowering/shelter-compatibility.ts";
-import { shelterV3CandidateCompatibilityProfileV1 } from "../lowering/shelter-v3-candidate-compatibility.ts";
-import { createCurrentShelterProductionRoomSpecV1 } from "../spec/current-shelter-production.ts";
-import { createShelterRoomSpecV1 } from "../spec/current-shelter.ts";
-import { materializeRoomSpecV1 } from "../spec/materialize-room-spec.ts";
-import { RECT_ROOM_SHELL_PREFAB_V1 } from "../spec/rect-room-shell-prefab.ts";
-import type { MapIRV1 } from "../spec/map-ir.ts";
-import type { TmjMap } from "../tmj.ts";
-import type { WamEntityCollection, WamFile } from "../wam.ts";
+import { lowerMapIrToTiled } from "../../../../src/lowering/room-builder-map-ir.ts";
+import { shelterCompatibilityProfileV1 } from "./shelter-compatibility.ts";
+import { shelterV3CandidateCompatibilityProfileV1 } from "./shelter-v3-candidate-compatibility.ts";
+import { createCurrentShelterProductionRoomSpecV1 } from "./current-shelter-production.ts";
+import { createShelterRoomSpecV1 } from "./current-shelter.ts";
+import { materializeRoomSpecV1 } from "../../../../src/spec/materialize-room-spec.ts";
+import { RECT_ROOM_SHELL_PREFAB_V1 } from "../../../../src/spec/rect-room-shell-prefab.ts";
+import type { MapIRV1 } from "../../../../src/spec/map-ir.ts";
+import type { TmjMap } from "../../../../src/tmj.ts";
+import type { WamEntityCollection, WamFile } from "../../../../src/wam.ts";
 
 type ShelterRoomSpecV1 = ReturnType<typeof createShelterRoomSpecV1>;
-type ShelterProductionRoomSpecV1 = ReturnType<
-  typeof createCurrentShelterProductionRoomSpecV1
->;
+type ShelterProductionRoomSpecV1 = ReturnType<typeof createCurrentShelterProductionRoomSpecV1>;
 
 /**
  * Retained semantic lowering of the original structural Shelter. Together with

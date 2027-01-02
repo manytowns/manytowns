@@ -1,9 +1,16 @@
-import { PACK_LPCT_BRICKS, PACK_LPCT_WALLS, importedColors } from "../../packs/lpc-imported.ts";
-import { PROP_PACKS } from "../../packs/prop-prefabs.ts";
-import type { ProcessedPack } from "../../packs/types.ts";
-import { lpcCompositeBindingFor, lpcWallMaterialById } from "../interiors/lpc-wall-materials.ts";
-import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../synthetic-pack.ts";
-import type { RoomBuilderCompatibilityProfileV1 } from "./room-builder-map-ir.ts";
+import {
+  PACK_LPCT_BRICKS,
+  PACK_LPCT_WALLS,
+  importedColors,
+} from "../../../../packs/lpc-imported.ts";
+import { PROP_PACKS } from "../../../../packs/prop-prefabs.ts";
+import type { ProcessedPack } from "../../../../packs/types.ts";
+import {
+  lpcCompositeBindingFor,
+  lpcWallMaterialById,
+} from "../../../../src/interiors/lpc-wall-materials.ts";
+import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../../../../src/synthetic-pack.ts";
+import type { RoomBuilderCompatibilityProfileV1 } from "../../../../src/lowering/room-builder-map-ir.ts";
 
 // Preserve the reviewed T7 TMJ atlas order. Update deliberately; never derive
 // this snapshot from the global generated pack order.
@@ -32,7 +39,9 @@ export function shelterV2CandidatePropPacksV1(
   return SHELTER_V2_CANDIDATE_PROP_PACK_NAMES_V1.map((packName) => {
     const matches = propPacks.filter((candidate) => candidate.pack.name === packName);
     if (matches.length === 0) {
-      throw new TypeError(`Shelter-v2 cannot resolve required prop pack ${JSON.stringify(packName)}`);
+      throw new TypeError(
+        `Shelter-v2 cannot resolve required prop pack ${JSON.stringify(packName)}`,
+      );
     }
     if (matches.length > 1) {
       throw new TypeError(`Shelter-v2 resolved duplicate prop pack ${JSON.stringify(packName)}`);

@@ -347,7 +347,18 @@ export function registerMapMakerCases() {
 
     it("keeps a building for every map until somebody takes it away", async () => {
       const [player] = await db.select({ id: schema.players.id }).from(schema.players).limit(1);
-      staffPlayer = player!;
+      const [made] = player
+        ? []
+        : await db
+            .insert(schema.players)
+            .values({
+              authentikSub: "map-maker-staff",
+              email: "map-maker@example.com",
+              displayName: "Staff",
+              isStaff: true,
+            })
+            .returning({ id: schema.players.id });
+      staffPlayer = (player ?? made)!;
       const [tower] = READY_SHAPES;
       const building = readyBuilding(tower!, {
         ...{ wall: "brick-red", base: "brick-slate", roofFamily: "flat-tar" },

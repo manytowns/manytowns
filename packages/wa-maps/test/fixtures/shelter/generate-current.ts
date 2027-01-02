@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { PACK_LPCT_BRICKS } from "../../../packs/lpc-imported.ts";
 import { PACK_LPCR_BRICK_EDGING } from "../../../packs/lpc-revised.ts";
 import { rewritePackGeometry } from "../../../src/build-lib.ts";
-import { buildShelter } from "../../../src/rooms/shelter.ts";
+import { buildShelter } from "./source/shelter.ts";
 import { currentEntityCollections } from "../../../src/spec/validate-inputs.ts";
 
 const OUTPUT_DIR = join(dirname(fileURLToPath(import.meta.url)), "current");
