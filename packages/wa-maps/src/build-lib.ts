@@ -213,7 +213,7 @@ export function buildAllRooms(opts: {
     ? compileMap(opts.town, { slug: townSlug(), entityCollections })
     : opts.game?.town({ entityCollections, buildings: roomBuildings[townSlug()] ?? [] });
   town?.forEach(addRoom);
-  opts.game?.rooms({ entityCollections, roomBuildings, legacy }).forEach(addRoom);
+  opts.game?.rooms({ entityCollections, viewerUrl, roomBuildings, legacy }).forEach(addRoom);
   // The Test Gallery: a zoo LOBBY with a door per hall, and one walkable
   // room per hall of composition cases (bays); assertions live in the tests.
   if (diagnostics) {

@@ -16,6 +16,8 @@ What changed for people who play or run a game, newest first.
   recipes keep their own copies and canonical room paths; saved claims and placements must stay.
 - Normal compiler builds no longer emit proof rooms or the art gallery. Those require an explicit
   diagnostic build. A build without a game-owned town or rooms emits no room maps.
+- Existing towns keep absent or retired greeters absent on restart. Fresh setup records a retryable
+  receipt with its first map. API images check game imports before they can run database startup.
 - **To update:** the database stays as it is, and no map has to be built again. A game with Anytown's `start.sh` and
   `docker-compose.blank.yml`, or with the light world, has nothing to do for sign-in.
 - **A game that leaves `docker-compose.blank.yml` out** makes its sign-in containers anew, so that they read the new list

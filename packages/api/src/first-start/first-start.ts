@@ -2,7 +2,8 @@
  * What a new site needs before anybody can walk in: the map pictures, its first town, and somebody
  * there to talk to. Each step is left out when it was done before, so it can run on every start.
  */
-import { eq, schema, type Db } from "@manytowns/db";
+import { and, eq, schema, type Db } from "@manytowns/db";
+import { drizzle } from "drizzle-orm/node-postgres";
 import { NO_GAME_ROOMS, type GameRooms } from "@manytowns/wa-maps/src/game-rooms.ts";
 import { builtMapPath } from "@manytowns/wa-maps/src/plan/built-paths.ts";
 import type { MapPlan } from "@manytowns/wa-maps/src/plan/map-plan.ts";
@@ -42,6 +43,8 @@ export interface Greeter {
 
 const HEARS_WITHIN = 3;
 const SECONDS_BETWEEN_LINES = 8;
+const SETUP_ACTION = "engine.first-start";
+type FirstStaff = Pick<typeof schema.players.$inferSelect, "id" | "authentikSub">;
 
 export interface FirstStart {
   config: ApiConfig;
@@ -58,11 +61,28 @@ export interface FirstStart {
 }
 
 export async function firstStart(asked: FirstStart): Promise<void> {
+  const [email] = asked.config.platformAdminEmails;
+  if (!email) throw new Error("PLATFORM_ADMIN_EMAILS has to name the first member of staff.");
+  const client = await asked.db.$client.connect();
+  const lock = [SETUP_ACTION, asked.town.slug];
+  try {
+    // A session lock serializes fresh retries without holding a database transaction across
+    // uploads or sign-in calls. Use this same client for every query, even with a one-client pool.
+    await client.query("select pg_advisory_lock(hashtext($1), hashtext($2))", lock);
+    await initialize({ ...asked, db: drizzle(client, { schema }) as unknown as Db }, email);
+  } finally {
+    try {
+      await client.query("select pg_advisory_unlock(hashtext($1), hashtext($2))", lock);
+    } finally {
+      client.release();
+    }
+  }
+}
+
+async function initialize(asked: FirstStart, email: string): Promise<void> {
   const { config, db, town, say = console.log } = asked;
   // Everything here is done in the name of the first member of staff. Their row waits for them:
   // they get it when they sign in with this address.
-  const [email] = config.platformAdminEmails;
-  if (!email) throw new Error("PLATFORM_ADMIN_EMAILS has to name the first member of staff.");
   const staff = await findOrCreatePlayerByIdentifier(db, email, config);
 
   const target: BuildTarget = config;
@@ -81,20 +101,72 @@ export async function firstStart(asked: FirstStart): Promise<void> {
   ) {
     say("Put the props people can place in their homes in place.");
   }
-  await buildTown(asked, staff.id, say);
+  const mapId = await buildTown(asked, staff, say);
+  const setup = await db
+    .select({ outcome: schema.playerAdminAudit.outcome })
+    .from(schema.playerAdminAudit)
+    .where(
+      and(
+        eq(schema.playerAdminAudit.action, SETUP_ACTION),
+        eq(schema.playerAdminAudit.correlationId, mapId),
+      ),
+    );
+  if (
+    !setup.some(({ outcome }) => outcome === "requested") ||
+    setup.some(({ outcome }) => outcome === "succeeded")
+  ) {
+    // An existing town without a receipt is not a fresh install. Absence may be staff's choice.
+    say("The town is already set up. Its people stay as they are.");
+    return;
+  }
   if (town.greeter) await addGreeter(asked, town.greeter, staff.id, say);
+  await recordSetup(db, staff, mapId, town.slug, "succeeded");
+}
+
+async function recordSetup(
+  db: Db,
+  staff: FirstStaff,
+  mapId: string,
+  slug: string,
+  outcome: "requested" | "succeeded",
+) {
+  await db.insert(schema.playerAdminAudit).values({
+    correlationId: mapId,
+    actorPlayerId: staff.id,
+    targetAuthentikSub: staff.authentikSub,
+    action: SETUP_ACTION,
+    outcome,
+    after: { mapId, slug },
+    reason: "Set up a new town once.",
+  });
 }
 
 async function buildTown(
   { config, db, town: { slug, plan }, inEveryRoom = NO_GAME_ROOMS, build }: FirstStart,
-  staffId: string,
+  staff: FirstStaff,
   say: (line: string) => void,
-): Promise<void> {
+): Promise<string> {
   const maps = createMapPlansService(db, config.startRoomUrl, {});
   const before = (await maps.list()).find((map) => map.slug === slug);
-  if (before?.builtVersion) return say(`${before.name} is built.`);
+  if (before?.builtVersion) {
+    say(`${before.name} is built.`);
+    return before.id;
+  }
   say(`Building ${plan.name}. This takes a minute.`);
-  const id = before?.id ?? (await maps.create(slug, plan, staffId));
+  const id =
+    before?.id ??
+    (await db.transaction(async (tx) => {
+      const creating = tx as unknown as Db;
+      const id = await createMapPlansService(creating, config.startRoomUrl, {}).create(
+        slug,
+        plan,
+        staff.id,
+      );
+      // The pending receipt and first plan are atomic. A failed build/greeter can retry, while
+      // an old town never gains a new setup claim merely because its greeter is absent.
+      await recordSetup(creating, staff, id, slug, "requested");
+      return id;
+    }));
   const map = (await maps.load(id))!;
   const built = await (build ?? buildMapInWorker)({
     internalMapStorageUrl: config.internalMapStorageUrl,
@@ -106,9 +178,10 @@ async function buildTown(
     plan: map.plan,
     game: inEveryRoom,
   });
-  await maps.recordBuilt(map, built, staffId);
-  await maps.open(slug, staffId);
+  await maps.recordBuilt(map, built, staff.id);
+  await maps.open(slug, staff.id);
   say(`Built ${plan.name} and opened it to players.`);
+  return id;
 }
 
 async function addGreeter(

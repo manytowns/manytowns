@@ -309,6 +309,7 @@ describe("buildAllRooms", () => {
     });
     expect(rooms).toHaveBeenCalledWith({
       entityCollections: TEST_ENTITY_COLLECTIONS,
+      viewerUrl: options.viewerUrl,
       roomBuildings,
       legacy: true,
     });

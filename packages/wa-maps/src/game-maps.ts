@@ -29,6 +29,8 @@ export interface GameMaps {
   /** Its rooms that are there whatever town is built. */
   rooms(options: {
     entityCollections: readonly WamEntityCollection[];
+    /** The engine's character page URL, for optional game-owned legacy facilities. */
+    viewerUrl: string;
     /** Saved constructor placements keyed by path without "maps/" or ".wam". Never discarded. */
     roomBuildings: Readonly<Record<string, readonly BuildingRecord[]>>;
     /** The caller's former legacy-room opt-in. The game decides what it means. */

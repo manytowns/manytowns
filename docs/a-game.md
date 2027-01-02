@@ -112,7 +112,18 @@ The optional `firstStart` helper in `packages/api/src/first-start/first-start.ts
 one by itself. Anytown owns the starter town and street, their interiors, object placements,
 descriptions and copy exits. [The content inventory](engine-content.md) records the extraction boundary.
 
-For a whole compiler build, `GameMaps.rooms` receives the existing `entityCollections`, plus
+Only a newly created first map gets a setup receipt, recorded atomically with that map in the existing
+staff audit log. A pending fresh setup can retry after a failed build or confirmed sign-in rejection.
+An ambiguous identity creation stays blocked by the existing account safeguards. A completed
+setup, or an older saved map without a receipt, never adds a missing or retired greeter on restart.
+Concurrent starts for the same map are serialized. Existing people and identity markers are unchanged.
+
+The API image statically resolves each game's production sources and its workspace packages during
+the build. Missing imports, including removed engine-owned templates, fail there before database
+startup. The check never runs the game's entrypoint. Copy those templates into the game and update
+their imports before building an upgraded image.
+
+For a whole compiler build, `GameMaps.rooms` receives the existing `entityCollections`, plus `viewerUrl`,
 `roomBuildings` (saved constructor records keyed without `maps/` and `.wam`) and the caller's
 `legacy` choice. A game that keeps optional legacy rooms consumes those records in its own builders
 and retains the old paths and claim areas. The engine no longer creates the concrete sandbox,
