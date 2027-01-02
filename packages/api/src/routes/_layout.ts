@@ -25,6 +25,11 @@ const headerFont = stack(fonts.heading!);
 
 export type LayoutWidth = "reading" | "roster" | "sheet" | "creator" | "admin" | "login";
 
+export type PageConfig = Pick<ApiConfig, "brandName" | "playUrl" | "showPoweredBy"> & {
+  /** A directory with no playable town or character pages. */
+  coordinationOnly?: boolean;
+};
+
 export interface LayoutOptions {
   width?: LayoutWidth;
   showHeader?: boolean;
@@ -57,31 +62,42 @@ export function setFootNote(note: string | undefined): void {
 }
 
 /** The game's own logo, on the pages where people log in. */
-export function loginLogo(config: ApiConfig): string {
+export function loginLogo(config: PageConfig): string {
   const poweredBy = config.showPoweredBy ? `<p class="powered-by">Powered by Manytowns</p>` : "";
   return `<div><img class="login-logo" src="${THEME_URL}/logo.webp" alt="${esc(config.brandName)}" width="264">${poweredBy}</div>`;
 }
 
 export function layout(
-  config: ApiConfig,
+  config: PageConfig,
   title: string,
   body: string,
   options: LayoutOptions = {},
 ): string {
   const width = options.width ?? "reading";
   // The game keeps its own note of who is signed in: it drops that, then ends the sign-in itself.
-  const logOutUrl = `${config.playUrl.replace(/\/+$/, "")}/log-out`;
+  const logOutUrl = new URL(
+    config.coordinationOnly ? "/outpost.goauthentik.io/sign_out" : "/log-out",
+    config.playUrl,
+  ).href;
   const staffToolsLink = options.showStaffTools
     ? `<a href="/manager/"${options.staffToolsCurrent ? ' aria-current="page"' : ""}>Manage</a>`
     : "";
-  const pageLinks = (options.links ?? links)
+  const pageLinks = (
+    options.links ??
+    (config.coordinationOnly
+      ? [
+          { href: "/settings", label: "Settings" },
+          { href: "/worlds", label: "Towns" },
+        ]
+      : links)
+  )
     .map(({ href, label }) => `<a href="${esc(href)}">${esc(label)}</a>`)
     .join("");
   const header =
     options.showHeader === false
       ? ""
       : `<header>
-  <a class="brand" href="/characters"><img src="${THEME_URL}/icon.png" alt="" width="22" height="22"><span>${esc(config.brandName)}</span></a>
+  <a class="brand" href="${config.coordinationOnly ? "/settings" : "/characters"}"><img src="${THEME_URL}/icon.png" alt="" width="22" height="22"><span>${esc(config.brandName)}</span></a>
   <nav class="primary-nav" aria-label="Primary">${pageLinks}${staffToolsLink}<a class="logout-link" href="${esc(logOutUrl)}">Log out</a></nav>
 </header>`;
   const heading = options.showTitle === false ? "" : `<h1>${esc(title)}</h1>`;

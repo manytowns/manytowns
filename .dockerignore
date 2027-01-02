@@ -25,6 +25,7 @@ games/*
 
 # Whose software the game is made with, which it serves.
 !THIRD-PARTY-NOTICES.txt
+!ART-CREDITS.md
 
 # The game world and what a player's browser runs.
 !rpgjs/
