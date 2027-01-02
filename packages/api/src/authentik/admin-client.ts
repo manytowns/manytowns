@@ -18,6 +18,7 @@ export const AUTHENTIK_NPC_MARKER_ATTRIBUTE = "manytowns_npc";
 const CANONICAL_SESSION_UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 const NPC_SERVICE_ACCOUNT_PATH = "goauthentik.io/service-accounts";
+const NPC_TOKEN_EXPIRING_ATTRIBUTE = "goauthentik.io/user/token-expires";
 const NPC_RUNTIME_KEY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
 export type AuthentikUserType =
@@ -577,7 +578,21 @@ export function createAuthentikAdminClient(
 
   // Only a verified service-account creation receipt grants marking authority,
   // and only while that creation is in progress. Never recover it by username.
-  const freshNpcIdentities = new Map<number, AuthentikUser>();
+  const freshNpcIdentities = new Map<
+    number,
+    {
+      user: AuthentikUser;
+      attributes: Record<string, unknown>;
+    }
+  >();
+  const sameAttributes = (
+    actual: Record<string, unknown>,
+    expected: Record<string, unknown>,
+  ): boolean =>
+    Object.keys(actual).length === Object.keys(expected).length &&
+    Object.keys(expected).every(
+      (key) => Object.hasOwn(actual, key) && actual[key] === expected[key],
+    );
   const sameNpcIdentity = (user: AuthentikUser, created: AuthentikUser): boolean =>
     user.pk === created.pk &&
     user.uid === created.uid &&
@@ -666,15 +681,26 @@ export function createAuthentikAdminClient(
         }
 
         let user: AuthentikUser;
+        let attributes: Record<string, unknown>;
         try {
-          user = parseUser(
-            await request(
-              "verify created NPC identity",
-              `/core/users/${userPk}/`,
-              { method: "GET", signal },
-              200,
-            ),
+          const userValue = await request(
+            "verify created NPC identity",
+            `/core/users/${userPk}/`,
+            { method: "GET", signal },
+            200,
           );
+          user = parseUser(userValue);
+          if (!isRecord(userValue)) throw new Error("invalid created user");
+          attributes = userAttributes(userValue);
+          // Authentik's service-account serializer stores the requested
+          // expiring:false as this Boolean attribute. Legacy empty maps are
+          // also valid; no other attributes grant fresh marking authority.
+          if (
+            !Object.entries(attributes).every(
+              ([key, value]) => key === NPC_TOKEN_EXPIRING_ATTRIBUTE && value === false,
+            )
+          )
+            throw new Error("unexpected created NPC attributes");
         } catch {
           throw new AuthentikAdminError(
             "create NPC identity",
@@ -696,7 +722,7 @@ export function createAuthentikAdminClient(
             "Authentik accepted the NPC identity mutation but returned a different user.",
           );
         }
-        freshNpcIdentities.set(userPk, user);
+        freshNpcIdentities.set(userPk, { user, attributes: { ...attributes } });
         try {
           return await client.markNewManagedNpc(userPk, signal);
         } catch {
@@ -814,8 +840,8 @@ export function createAuthentikAdminClient(
 
     /**
      * Marks only the exact account this client has just created and verified.
-     * Recheck its identity and empty attributes before writing, then verify the
-     * same identity and marker rather than trusting the mutation's status code.
+     * Recheck its identity and attribute snapshot before writing, then verify
+     * that the same identity retained its defaults and received the marker.
      */
     async markNewManagedNpc(userPk, signal) {
       const pk = positiveInteger(userPk, "User id");
@@ -835,30 +861,34 @@ export function createAuthentikAdminClient(
         }
         const current = parseUser(currentValue);
         if (
-          !sameNpcIdentity(current, created) ||
-          Object.keys(userAttributes(currentValue)).length !== 0
+          !sameNpcIdentity(current, created.user) ||
+          !sameAttributes(userAttributes(currentValue), created.attributes)
         ) {
           throw new AuthentikAdminError(
             "mark managed NPC",
             "The new managed NPC changed before its marker could be set.",
           );
         }
-        const updated = parseMutationUser(
-          "update user",
-          await request(
-            "mark managed NPC",
-            `/core/users/${pk}/`,
-            {
-              method: "PATCH",
-              body: JSON.stringify({
-                attributes: { [AUTHENTIK_NPC_MARKER_ATTRIBUTE]: true },
-              }),
-              signal,
-            },
-            200,
-          ),
+        const markedAttributes = { ...created.attributes, [AUTHENTIK_NPC_MARKER_ATTRIBUTE]: true };
+        const updatedValue = await request(
+          "mark managed NPC",
+          `/core/users/${pk}/`,
+          {
+            method: "PATCH",
+            body: JSON.stringify({
+              attributes: markedAttributes,
+            }),
+            signal,
+          },
+          200,
         );
-        if (!sameNpcIdentity(updated, created) || updated.managedNpcMarker !== "present") {
+        const updated = parseMutationUser("update user", updatedValue);
+        if (
+          !sameNpcIdentity(updated, created.user) ||
+          updated.managedNpcMarker !== "present" ||
+          !isRecord(updatedValue) ||
+          !sameAttributes(userAttributes(updatedValue), markedAttributes)
+        ) {
           throw new AuthentikAdminError(
             "mark managed NPC",
             "Authentik accepted the NPC marker mutation but did not return the marked user.",
