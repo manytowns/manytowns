@@ -9,6 +9,9 @@ A file in it names the version of the engine it is made for. Its scripts fetch t
 game in the engine's `games` folder to build the two together. So your game never holds a copy of the
 engine, and a new version changes nothing until you name it. [versions.md](versions.md) says what the numbers mean.
 
+For an optional package declaration that can be inspected before code loads, see
+[Setting package manifest](setting-package.md). This contract adds no loader or startup requirement.
+
 ## The three rules
 
 1. **The engine never names a game's things.** It shows what a game answers, or hands it back, as it

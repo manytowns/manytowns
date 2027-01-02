@@ -78,6 +78,10 @@ jobs:
       - name: Check types, and that the engine names no game
         run: pnpm lint
 
+      # Standalone tools stay outside package.json, which the recorded maps depend on.
+      - name: Test setting package declarations
+        run: node --test tools/setting-package/*.test.mjs
+
       # Not in package.json, which the recorded maps depend on.
       - name: Test what publishes a version
         run: node --test tools/versions/check.test.mjs tools/versions/due.test.mjs

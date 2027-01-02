@@ -1,0 +1,4 @@
+These original neutral test fixture files are dedicated to the public domain under CC0 1.0.
+Source: https://example.com/fixtures/license
+Attribution: Town fixture authors
+Changes: Original fixture files.

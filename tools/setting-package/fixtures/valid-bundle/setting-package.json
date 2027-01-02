@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "setting-package@1",
+  "package": {
+    "id": "example.rules",
+    "version": "1.0.0",
+    "publisher": {
+      "id": "example.town-makers",
+      "label": "Town makers"
+    },
+    "licenseId": "package"
+  },
+  "compatibility": {
+    "engine": {
+      "builds": [
+        {
+          "version": "0.4.3",
+          "revision": "d101661dae8c2b494b63240ddf498e5b6aaae445"
+        }
+      ]
+    },
+    "apis": [
+      {
+        "id": "manytowns.theme",
+        "versions": [1]
+      },
+      {
+        "id": "manytowns.game",
+        "versions": [1]
+      },
+      {
+        "id": "manytowns.node-buffer",
+        "versions": [1]
+      }
+    ]
+  },
+  "entryPoints": [
+    {
+      "id": "look",
+      "kind": "data",
+      "role": "theme",
+      "path": "theme/theme.json",
+      "exportName": null,
+      "api": "manytowns.theme",
+      "required": true
+    },
+    {
+      "id": "rules",
+      "kind": "module",
+      "role": "api-game",
+      "path": "server/game.mjs",
+      "exportName": "game",
+      "api": "manytowns.game",
+      "required": true
+    }
+  ],
+  "capabilities": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": {
+    "mode": "reviewed-bundles",
+    "bundles": [
+      {
+        "entryPointId": "rules",
+        "path": "server/game.mjs",
+        "format": "esm",
+        "reviewPath": "review/bundle.json",
+        "hostImports": [
+          {
+            "specifier": "node:buffer",
+            "api": "manytowns.node-buffer",
+            "version": 1
+          }
+        ],
+        "unresolved": [],
+        "dynamicImports": false,
+        "nativeAddons": false
+      }
+    ]
+  },
+  "schemas": {
+    "owned": [],
+    "engineExtensions": [],
+    "migrations": []
+  },
+  "auth": {
+    "mode": "host",
+    "visitorMode": "off",
+    "staffPreview": false
+  },
+  "services": [],
+  "assets": [
+    {
+      "id": "look",
+      "kind": "theme",
+      "path": "theme/theme.json",
+      "schemaVersion": null,
+      "licenseId": "package",
+      "scope": "package",
+      "pack": null
+    }
+  ],
+  "licenses": [
+    {
+      "id": "package",
+      "expression": "CC0-1.0",
+      "noticePaths": ["notices/license.txt"],
+      "redistribution": "allowed",
+      "source": "https://example.com/fixtures/license",
+      "attribution": "Town fixture authors",
+      "changes": "Original fixture files.",
+      "evidencePaths": ["notices/license.txt"]
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "files": [
+      {
+        "path": "notices/license.txt",
+        "bytes": 204,
+        "sha256": "cf5b850371a21f842bff259c916b0ed0062751fb3d91e389a40577ead01e6479"
+      },
+      {
+        "path": "review/bundle.json",
+        "bytes": 308,
+        "sha256": "324f466717d69aceaa4e48b382ced7dc51b19c52377fd28cbfaf176fb41c4513"
+      },
+      {
+        "path": "server/game.mjs",
+        "bytes": 215,
+        "sha256": "b9ed083eac4acc5e4e373551f7b4a51541a61b1e5b7143ca61e35e84ac1194a1"
+      },
+      {
+        "path": "theme/theme.json",
+        "bytes": 3,
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    ]
+  },
+  "extensions": []
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "setting-package@1",
+  "package": {
+    "id": "example.town",
+    "version": "1.0.0",
+    "publisher": {
+      "id": "example.town-makers",
+      "label": "Town makers"
+    },
+    "licenseId": "package"
+  },
+  "compatibility": {
+    "engine": {
+      "builds": [
+        {
+          "version": "0.4.3",
+          "revision": "d101661dae8c2b494b63240ddf498e5b6aaae445"
+        }
+      ]
+    },
+    "apis": [
+      {
+        "id": "manytowns.theme",
+        "versions": [1]
+      }
+    ]
+  },
+  "entryPoints": [
+    {
+      "id": "look",
+      "kind": "data",
+      "role": "theme",
+      "path": "theme/theme.json",
+      "exportName": null,
+      "api": "manytowns.theme",
+      "required": true
+    }
+  ],
+  "capabilities": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": {
+    "mode": "reviewed-bundles",
+    "bundles": []
+  },
+  "schemas": {
+    "owned": [],
+    "engineExtensions": [],
+    "migrations": []
+  },
+  "auth": {
+    "mode": "host",
+    "visitorMode": "off",
+    "staffPreview": false
+  },
+  "services": [],
+  "assets": [
+    {
+      "id": "look",
+      "kind": "theme",
+      "path": "theme/theme.json",
+      "schemaVersion": null,
+      "licenseId": "package",
+      "scope": "package",
+      "pack": null
+    }
+  ],
+  "licenses": [
+    {
+      "id": "package",
+      "expression": "CC0-1.0",
+      "noticePaths": ["notices/license.txt"],
+      "redistribution": "allowed",
+      "source": "https://example.com/fixtures/license",
+      "attribution": "Town fixture authors",
+      "changes": "Original fixture files.",
+      "evidencePaths": ["notices/license.txt"]
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "files": [
+      {
+        "path": "notices/license.txt",
+        "bytes": 204,
+        "sha256": "cf5b850371a21f842bff259c916b0ed0062751fb3d91e389a40577ead01e6479"
+      },
+      {
+        "path": "theme/theme.json",
+        "bytes": 3,
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    ]
+  },
+  "extensions": []
+}

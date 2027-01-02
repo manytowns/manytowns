@@ -1,0 +1,207 @@
+[
+  {
+    "name": "unsupported manifest version",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["schemaVersion"], "value": "setting-package@2" }],
+    "expected": "SCHEMA_VERSION"
+  },
+  {
+    "name": "unknown structural field",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["requiredLoader"], "value": "run-first" }],
+    "expected": "UNKNOWN_FIELD"
+  },
+  {
+    "name": "world identity cannot be supplied by a package",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["world"], "value": { "id": "town" } }],
+    "expected": "UNKNOWN_FIELD"
+  },
+  {
+    "name": "missing publisher claim",
+    "base": "theme",
+    "changes": [{ "op": "delete", "path": ["package", "publisher"] }],
+    "expected": "MISSING_FIELD"
+  },
+  {
+    "name": "null authentication declaration",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["auth"], "value": null }],
+    "expected": "FIELD"
+  },
+  {
+    "name": "boolean cannot be a string",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["entryPoints", 0, "required"], "value": "true" }],
+    "expected": "FIELD"
+  },
+  {
+    "name": "package version cannot be a range",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["package", "version"], "value": "^1.0.0" }],
+    "expected": "FIELD"
+  },
+  {
+    "name": "engine version cannot be a tag",
+    "base": "theme",
+    "changes": [
+      {
+        "op": "set",
+        "path": ["compatibility", "engine", "builds", 0, "version"],
+        "value": "v0.4.3"
+      }
+    ],
+    "expected": "FIELD"
+  },
+  {
+    "name": "prerelease is not an exact release version",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["package", "version"], "value": "1.0.0-dev.1" }],
+    "expected": "FIELD"
+  },
+  {
+    "name": "engine revision must be the complete lowercase commit",
+    "base": "theme",
+    "changes": [
+      {
+        "op": "set",
+        "path": ["compatibility", "engine", "builds", 0, "revision"],
+        "value": "d101661d"
+      }
+    ],
+    "expected": "FIELD"
+  },
+  {
+    "name": "unsupported required extension",
+    "base": "theme",
+    "changes": [
+      {
+        "op": "set",
+        "path": ["extensions"],
+        "value": [{ "id": "example.extra-colors", "version": 1, "required": true, "data": {} }]
+      }
+    ],
+    "expected": "FIELD"
+  },
+  {
+    "name": "secrets cannot be carried in optional metadata",
+    "base": "theme",
+    "changes": [
+      {
+        "op": "set",
+        "path": ["extensions"],
+        "value": [
+          {
+            "id": "example.note",
+            "version": 1,
+            "required": false,
+            "data": { "password": "example-value" }
+          }
+        ]
+      }
+    ],
+    "expected": "SECRET_FIELD"
+  },
+  {
+    "name": "absolute package path",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["entryPoints", 0, "path"], "value": "/theme.json" }],
+    "expected": "PATH"
+  },
+  {
+    "name": "parent traversal path",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["entryPoints", 0, "path"], "value": "../theme.json" }],
+    "expected": "PATH"
+  },
+  {
+    "name": "Windows drive path",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["entryPoints", 0, "path"], "value": "C:\\theme.json" }],
+    "expected": "PATH"
+  },
+  {
+    "name": "encoded traversal path",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["entryPoints", 0, "path"], "value": "%2e%2e/theme.json" }],
+    "expected": "PATH"
+  },
+  {
+    "name": "remote path",
+    "base": "theme",
+    "changes": [
+      { "op": "set", "path": ["entryPoints", 0, "path"], "value": "https://example.com/theme.json" }
+    ],
+    "expected": "PATH"
+  },
+  {
+    "name": "Windows device filename",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["entryPoints", 0, "path"], "value": "theme/CON.json" }],
+    "expected": "PATH"
+  },
+  {
+    "name": "unlisted referenced payload",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["entryPoints", 0, "path"], "value": "theme/other.json" }],
+    "expected": "UNINVENTORIED"
+  },
+  {
+    "name": "digest must use lowercase SHA256 hex",
+    "base": "theme",
+    "changes": [
+      {
+        "op": "set",
+        "path": ["integrity", "files", 0, "sha256"],
+        "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    ],
+    "expected": "FIELD"
+  },
+  {
+    "name": "payload byte count cannot be negative",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["integrity", "files", 0, "bytes"], "value": -1 }],
+    "expected": "FIELD"
+  },
+  {
+    "name": "preserving host auth cannot silently become package auth",
+    "base": "theme",
+    "changes": [{ "op": "set", "path": ["auth", "mode"], "value": "package" }],
+    "expected": "CAPABILITY_REFERENCE"
+  },
+  {
+    "name": "code needs a reviewed bundle declaration",
+    "base": "bundle",
+    "changes": [{ "op": "set", "path": ["dependencies", "bundles"], "value": [] }],
+    "expected": "DEPENDENCIES"
+  },
+  {
+    "name": "unresolved code dependency",
+    "base": "bundle",
+    "changes": [
+      {
+        "op": "set",
+        "path": ["dependencies", "bundles", 0, "unresolved"],
+        "value": ["example-dependency"]
+      }
+    ],
+    "expected": "FIELD"
+  },
+  {
+    "name": "dynamic import declaration",
+    "base": "bundle",
+    "changes": [
+      { "op": "set", "path": ["dependencies", "bundles", 0, "dynamicImports"], "value": true }
+    ],
+    "expected": "FIELD"
+  },
+  {
+    "name": "native component declaration",
+    "base": "bundle",
+    "changes": [
+      { "op": "set", "path": ["dependencies", "bundles", 0, "nativeAddons"], "value": true }
+    ],
+    "expected": "FIELD"
+  }
+]

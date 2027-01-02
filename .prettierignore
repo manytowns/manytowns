@@ -79,3 +79,9 @@ pnpm-lock.yaml
 
 # Written by tools/engine-wall/check.mjs --update
 tools/engine-wall/known.json
+
+# Manifest examples pin the exact payload bytes. Only the manifests may be reformatted.
+tools/setting-package/fixtures/valid-*/**
+!tools/setting-package/fixtures/valid-*/setting-package.json
+# Raw invalid JSON preserves an escaped duplicate member for parser rejection.
+tools/setting-package/fixtures/invalid/duplicate-members.json
