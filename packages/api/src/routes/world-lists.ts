@@ -79,7 +79,7 @@ const SETTINGS_STYLE = `<style>
   .sign p+p{font-size:.875rem}
   .sign .coming{display:inline-block;margin-top:.35rem;font-size:1.25rem;line-height:1;color:var(--do-amber)}
   .sign .stamp{padding:.5rem .7rem .3rem;text-transform:uppercase;letter-spacing:.06em;border:3px double currentColor;rotate:-3deg}
-  .sign .site{margin:.9rem 0 0;font-size:.875rem}
+  .sign .site{margin:.9rem 0 0;font-size:.875rem;overflow-wrap:break-word}
   .sign .btn{margin:.35rem 0 .75rem}
   .sign.own{color:var(--ink);background:none;border:0 solid transparent;border-radius:0;border-image:var(--panel) 33.3334% fill/32px/0 stretch}
   .sign.own .coming{color:var(--mark)}
@@ -94,6 +94,10 @@ const SETTINGS_STYLE = `<style>
   /* The panel covers the middle here, so the picture moves over: its middle shows beside the panel. */
   @container setting (min-width:640px) and (max-width:899px){
     .setting:not(.plain){background-position:0 0,63% 50%,63% 50%}
+  }
+  /* Keep a supplied foreground beside the panel on wider cards too. */
+  @container setting (min-width:900px){
+    .setting.layered{background-position:0 0,63% 50%,63% 50%}
   }
   @container setting (max-width:639px){
     .setting{flex-direction:column;gap:0;min-height:0;padding:1rem 1rem 2.5rem;
@@ -114,7 +118,7 @@ const SETTINGS_STYLE = `<style>
  */
 const settingCard = (setting: Setting): string => {
   const { name, about, site, siteWords, notice, look } = setting;
-  const { home, scene, logo, panel, post, style, fontName } = settingAppearance(setting);
+  const { home, scene, front, logo, panel, post, style, fontName } = settingAppearance(setting);
   const detail = `/settings/${setting.setting}`;
   const font = fontName ? ` style="font-family:'${fontName}',var(--font-body)"` : "";
   const sign = `<div class="sign${panel ? " own" : ""}${panel && post ? " posts" : ""}"${look.isFontForMark ? "" : font}>
@@ -131,10 +135,10 @@ const settingCard = (setting: Setting): string => {
       }${
         // It names the website, so that nobody takes it for a way into the game.
         site && siteWords
-          ? `<p class="site"><a href="${esc(site)}" rel="noopener">${esc(siteWords)}</a><br>${esc(new URL(site).host.replace(/^www\./u, ""))}</p>`
+          ? `<p class="site"><a href="${esc(site)}" rel="noopener">${esc(siteWords)}</a><br>${esc(new URL(site).host.replace(/^www\./u, "")).replace(/\.(?=[^.]+\.)/gu, ".<wbr>")}</p>`
           : ""
       }</div>`;
-  return `<li><section id="setting-${esc(setting.setting)}" class="setting${scene ? "" : " plain"}" style="${style}">
+  return `<li><section id="setting-${esc(setting.setting)}" class="setting${scene ? "" : " plain"}${front ? " layered" : ""}" style="${style}">
     ${logo ? `<h3><a href="${detail}"><img src="${esc(logo)}" alt="${esc(name)}" width="352"></a></h3>` : `<h3 class="words"><a href="${detail}">${esc(name)}</a></h3>`}
     ${sign}</section>${settingNotice(notice, name)}</li>`;
 };
