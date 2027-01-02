@@ -127,6 +127,55 @@ test("four figures keep different destination tiles", async () => {
   s.cast.close();
 });
 
+test("a group can be sent to its nearby spot again without trading occupied tiles", async () => {
+  for (const reverse of [false, true]) {
+    const s = scene(24, 18);
+    for (const at of [
+      { x: 520, y: 168 },
+      { x: 584, y: 168 },
+      { x: 552, y: 168 },
+      { x: 552, y: 200 },
+    ])
+      await s.doIt({ do: "place", name: "Cook", picture: "/cook.png", at });
+    for (const at of [
+      { x: 552, y: 200 },
+      { x: 560, y: 210 },
+      { x: 552, y: 200 },
+    ]) {
+      const command = s.selected("walk");
+      if (reverse) command.ids!.reverse();
+      assert.equal((await s.doIt({ ...command, at })).ok, true);
+      await settled();
+      const figures = s.cast.list(room);
+      assert.ok(figures.every(({ isWalking, why }) => !isWalking && why === null));
+      assert.equal(new Set(figures.map(({ at }) => cellOf(s.map, at))).size, 4);
+    }
+    s.cast.close();
+  }
+});
+
+test("four or eight figures can finish repeated group walks in a different selection order", async () => {
+  for (const count of [4, FIGURE_LIMITS.owner]) {
+    const s = scene(24, 18);
+    await s.place(count);
+    for (const at of [
+      { x: 552, y: 200 },
+      { x: 552, y: 200 },
+      { x: 560, y: 210 },
+      { x: 552, y: 200 },
+    ]) {
+      const command = s.selected("walk");
+      command.ids!.reverse();
+      assert.equal((await s.doIt({ ...command, at })).ok, true);
+      await settled();
+      const figures = s.cast.list(room);
+      assert.ok(figures.every(({ isWalking, why }) => !isWalking && why === null));
+      assert.equal(new Set(figures.map(({ at }) => cellOf(s.map, at))).size, count);
+    }
+    s.cast.close();
+  }
+});
+
 /** A passage one tile wide, with a figure on each of these tiles. */
 async function passage(columns: number[], width = 12, height = 1) {
   const s = scene(width, height);

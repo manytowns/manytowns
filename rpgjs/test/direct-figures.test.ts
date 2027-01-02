@@ -310,11 +310,14 @@ test("a refused map order explains the server's reason instead of its error code
   assert.ok(f.nodes.some((node) => node.textContent === "There is no clear way to that spot."));
 });
 
-test("losing access ends directing and tells the restored list", async () => {
+test("losing access clears the draft, ends directing and tells the restored list", async () => {
   const f = await started();
+  const line = f.nodes.find((node) => node.id === "direct-line")!;
+  line.value = "An unfinished line.";
   f.poll();
   f.requests.at(-1)!.reply(403, { error: "staff_only" });
   await tick();
+  assert.equal(line.value, "");
   assert.equal(f.director.active(), false);
   assert.equal(f.holds.at(-1), false);
   assert.match(f.notices.at(-1)!.notice!, /no longer direct/);

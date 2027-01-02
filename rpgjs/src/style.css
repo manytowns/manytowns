@@ -1163,9 +1163,10 @@ iframe.unreached {
   z-index: 20;
   width: min(600px, calc(100% - 16px));
   max-height: min(60dvh, 540px);
-  overflow: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
   padding: 12px;
   border: 1px solid var(--edge);
@@ -1182,6 +1183,17 @@ iframe.unreached {
 }
 #direct-figures .direct-heading {
   justify-content: space-between;
+}
+#direct-figures > :is(.direct-heading, .direct-actions) {
+  flex: none;
+}
+#direct-figures .direct-content {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
 }
 #direct-figures :is(button, input, select) {
   min-width: 0;
@@ -1267,6 +1279,11 @@ iframe.unreached {
   #direct-figures {
     max-height: 50dvh;
     padding: 10px;
+  }
+}
+@media (max-height: 500px) {
+  #direct-figures {
+    max-height: calc(100dvh - 16px);
   }
 }
 #settings input {

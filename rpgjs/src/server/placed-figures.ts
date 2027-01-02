@@ -347,9 +347,11 @@ export function placedFigures(
     );
     for (const at of taken) occupied.add(cellOf(map, at));
     const selected = new Set<number>();
+    const waiting = new Set(people.map(({ at }) => cellOf(map, at)));
     const positions: Point[] = [];
     const limit = 3;
     for (const one of people) {
+      waiting.delete(cellOf(map, one.at));
       let found: Point | undefined;
       for (let radius = 0; radius <= limit && !found; radius++) {
         for (let dy = -radius; dy <= radius && !found; dy++)
@@ -365,7 +367,9 @@ export function placedFigures(
               column >= map.width ||
               row >= map.height ||
               occupied.has(cell) ||
-              selected.has(cell)
+              selected.has(cell) ||
+              // Keep the places of those not sent on yet: two figures must not exchange tiles.
+              (inOrder && waiting.has(cell))
             )
               continue;
             // The chosen spot itself must be reachable. A group may spread only into nearby cells.

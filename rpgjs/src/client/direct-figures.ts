@@ -108,7 +108,10 @@ export function directFigures(game: {
   const top = make("div");
   top.className = "direct-heading";
   top.append(make("strong", "Direct figures"), count);
-  bar.append(top, actions, status, summary, tools);
+  const content = make("div");
+  content.className = "direct-content";
+  content.append(status, summary, tools);
+  bar.append(top, actions, content);
   document.body.append(bar);
   const overlay = make("div");
   overlay.id = "direct-figure-marks";
@@ -397,7 +400,7 @@ export function directFigures(game: {
               ? "Line sent."
               : doWhat === "walk"
                 ? "Move sent."
-                : (answer.body.done ?? "Done.")
+                : (answer.body.done ?? "Order sent.")
             : refusal(answer.body, "That order was refused."),
         );
     } catch {

@@ -141,7 +141,12 @@ it.each([
   ["POST", "/chat/npc/figures", "x-room-token, content-type"],
 ] as const)("lets only the play origin use %s %s from the map", async (method, url, headers) => {
   const play = "https://play.example.com";
-  for (const origin of [play, "null", "https://other.example.com"]) {
+  for (const origin of [
+    play,
+    "null",
+    "https://other.example.com",
+    "https://play.example.com.evil.example",
+  ]) {
     const preflight = await app.inject({
       method: "OPTIONS",
       url,
@@ -156,8 +161,12 @@ it.each([
       origin === play ? play : undefined,
     );
     if (origin === play) {
+      expect(preflight.headers["access-control-max-age"]).toBe("600");
       expect(preflight.headers["access-control-allow-methods"]).toBe(method);
       expect(preflight.headers["access-control-allow-headers"]).toBe(headers);
+    } else {
+      expect(preflight.headers).not.toHaveProperty("access-control-allow-methods");
+      expect(preflight.headers).not.toHaveProperty("access-control-allow-headers");
     }
     const denied = await app.inject({
       method,
@@ -174,7 +183,14 @@ it.each([
     url,
     headers: { origin: play },
     ...(method === "POST"
-      ? { payload: { do: "stop", ids: ["placed:one"], revisions: { "placed:one": 2 } } }
+      ? {
+          payload: {
+            do: "face",
+            ids: ["placed:one"],
+            revisions: { "placed:one": 1 },
+            at: { x: 96, y: 32 },
+          },
+        }
       : {}),
   });
   expect(allowed.statusCode).toBe(200);

@@ -145,6 +145,34 @@ export function registerNpcRoutes(
     return session;
   }
 
+  // The map runs at the play origin. Both routes still require a staff room token.
+  const playOrigin = new URL(config.playUrl).origin;
+  function forFigures(request: FastifyRequest, reply: FastifyReply): boolean {
+    reply
+      .header("cache-control", "private, no-store")
+      .header("vary", `Origin, ${ROOM_TOKEN_HEADER}`);
+    if (playOrigin === "null" || request.headers.origin !== playOrigin) return false;
+    reply.header("access-control-allow-origin", playOrigin);
+    return true;
+  }
+  for (const [path, method] of [
+    ["/chat/npc/figures.json", "GET"],
+    ["/chat/npc/figures", "POST"],
+  ] as const) {
+    app.options(path, async (request, reply) => {
+      if (forFigures(request, reply)) {
+        reply
+          .header("access-control-allow-methods", method)
+          .header(
+            "access-control-allow-headers",
+            method === "POST" ? `${ROOM_TOKEN_HEADER}, content-type` : ROOM_TOKEN_HEADER,
+          )
+          .header("access-control-max-age", "600");
+      }
+      return reply.code(204).send();
+    });
+  }
+
   app.get("/chat/npc.json", async (request, reply) => {
     const session = await signedIn(request, reply);
     if (!session) return reply;
@@ -158,32 +186,8 @@ export function registerNpcRoutes(
     return result;
   }
 
-  // The map runs at the play origin, outside the NPC page. Only its roster
-  // and orders need cross-origin access. Both still require a staff room token.
-  const playOrigin = new URL(config.playUrl).origin;
-  function forMap(request: FastifyRequest, reply: FastifyReply): void {
-    reply.header("vary", `Origin, ${ROOM_TOKEN_HEADER}`);
-    if (request.headers.origin === playOrigin && playOrigin !== "null")
-      reply.header("access-control-allow-origin", playOrigin);
-  }
-  for (const [path, method] of [
-    ["/chat/npc/figures.json", "GET"],
-    ["/chat/npc/figures", "POST"],
-  ] as const) {
-    app.options(path, async (request, reply) => {
-      forMap(request, reply);
-      return reply
-        .header("access-control-allow-methods", method)
-        .header(
-          "access-control-allow-headers",
-          method === "POST" ? `${ROOM_TOKEN_HEADER}, content-type` : ROOM_TOKEN_HEADER,
-        )
-        .code(204)
-        .send();
-    });
-  }
   app.get("/chat/npc/figures.json", async (request, reply) => {
-    forMap(request, reply);
+    forFigures(request, reply);
     const session = await signedIn(request, reply);
     if (!session) return reply;
     if (!runsGames(session.player)) return reply.code(403).send({ error: "staff_only" });
@@ -317,7 +321,7 @@ export function registerNpcRoutes(
     ) => Promise<{ done?: string; go?: string; offer?: unknown; createdIds?: string[] } | void>,
   ): void {
     app.post<{ Body: Body | null }>(`/chat/npc${path}`, async (request, reply) => {
-      if (path === "/figures") forMap(request, reply);
+      if (path === "/figures") forFigures(request, reply);
       const session = await signedIn(request, reply);
       if (!session) return reply;
       const { player } = session;

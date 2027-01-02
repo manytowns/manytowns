@@ -1137,7 +1137,7 @@ export async function play(
     pan: lookFurther,
     look(at) {
       engine.setCameraFollow(NOBODY, false);
-      lookAt(at, false, scripts.screen.free);
+      showWhole({ ...at, width: 0, height: 0 }, scripts.screen.free(), false);
     },
     back() {
       engine.setCameraFollow(null, { time: LOOK_MS });
