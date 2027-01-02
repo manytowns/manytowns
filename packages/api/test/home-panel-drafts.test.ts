@@ -162,6 +162,9 @@ async function panel() {
   const context = {
     document,
     fetch,
+    setTimeout,
+    clearTimeout,
+    AbortController,
     location: { search: "?place=a-shop" },
     URLSearchParams,
     HTMLInputElement: Input,
