@@ -137,7 +137,13 @@ export function startScripts(world: World) {
   const directing = figureDirectingPage<Frame>({
     start: (ids, restore) => world.directFigures(ids, restore),
     stop: () => world.stopDirecting(),
-    aside: () => screen.pickMap(),
+    aside(owner) {
+      const restore = screen.pickMap();
+      return () => {
+        restore();
+        if (isFigurePage(owner)) fire("figure-list", undefined, [owner]);
+      };
+    },
     valid: isFigurePage,
   });
   let returnToPage: (() => void) | undefined;

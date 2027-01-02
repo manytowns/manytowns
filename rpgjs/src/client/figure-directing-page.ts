@@ -2,7 +2,7 @@
 export function figureDirectingPage<Owner>(controls: {
   start(ids: string[] | undefined, restore: () => void): Promise<boolean>;
   stop(): void;
-  aside(): () => void;
+  aside(owner: Owner): () => void;
   valid(owner: Owner): boolean;
 }) {
   type Entry = { owner: Owner; restore(): void };
@@ -19,7 +19,7 @@ export function figureDirectingPage<Owner>(controls: {
     async start(owner: Owner, ids?: string[]): Promise<boolean> {
       if (!controls.valid(owner)) return false;
       end();
-      const putBack = controls.aside();
+      const putBack = controls.aside(owner);
       let restored = false;
       const one: Entry = {
         owner,

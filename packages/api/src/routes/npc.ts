@@ -44,7 +44,7 @@ import { roomAccessDecisionByPath } from "../registry/db-registry.ts";
 import { classifyMapStorageRoomPathname } from "../registry/room-path.ts";
 import { registerFigureReportPage } from "./figure-report.ts";
 import { gameScreenHtml, SCREEN_LOOK } from "./game-screen.ts";
-import { answerPreflight, forScript } from "./map-script.ts";
+import { answerPreflight, forScript, ROOM_TOKEN_HEADER } from "./map-script.ts";
 
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu;
 
@@ -145,19 +145,30 @@ export function registerNpcRoutes(
     return session;
   }
 
+  // The map runs at the play origin. Both routes still require a staff room token.
   const playOrigin = new URL(config.playUrl).origin;
-  function forFigures(request: FastifyRequest, reply: FastifyReply): void {
-    reply.header("cache-control", "private, no-store").header("vary", "Origin, X-Room-Token");
-    if (request.headers.origin !== playOrigin) return;
+  function forFigures(request: FastifyRequest, reply: FastifyReply): boolean {
     reply
-      .header("access-control-allow-origin", playOrigin)
-      .header("access-control-allow-methods", "GET, POST")
-      .header("access-control-allow-headers", "x-room-token, content-type")
-      .header("access-control-max-age", "600");
+      .header("cache-control", "private, no-store")
+      .header("vary", `Origin, ${ROOM_TOKEN_HEADER}`);
+    if (playOrigin === "null" || request.headers.origin !== playOrigin) return false;
+    reply.header("access-control-allow-origin", playOrigin);
+    return true;
   }
-  for (const path of ["/chat/npc/figures.json", "/chat/npc/figures"]) {
+  for (const [path, method] of [
+    ["/chat/npc/figures.json", "GET"],
+    ["/chat/npc/figures", "POST"],
+  ] as const) {
     app.options(path, async (request, reply) => {
-      forFigures(request, reply);
+      if (forFigures(request, reply)) {
+        reply
+          .header("access-control-allow-methods", method)
+          .header(
+            "access-control-allow-headers",
+            method === "POST" ? `${ROOM_TOKEN_HEADER}, content-type` : ROOM_TOKEN_HEADER,
+          )
+          .header("access-control-max-age", "600");
+      }
       return reply.code(204).send();
     });
   }

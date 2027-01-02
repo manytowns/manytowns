@@ -25,6 +25,8 @@ const figure = (revision: number, isWalking = false) => ({
 });
 
 function fixture() {
+  let focused: Node | undefined;
+  const visible: { id: string; at: { x: number; y: number } }[] = [];
   const nodes: Node[] = [];
   class Node {
     children: Node[] = [];
@@ -56,7 +58,9 @@ function fixture() {
       this.listeners.set(type, [...(this.listeners.get(type) ?? []), listener]);
     }
     setAttribute() {}
-    focus() {}
+    focus() {
+      focused = this;
+    }
     closest() {
       return null;
     }
@@ -94,6 +98,8 @@ function fixture() {
       throw new Error(name);
     },
     document: { body, createElement: (tag: string) => new Node(tag), getElementById: () => ground },
+    innerWidth: 320,
+    innerHeight: 600,
     Element: Node,
     Option: class extends Node {
       constructor(name: string, value: string) {
@@ -125,7 +131,7 @@ function fixture() {
       ),
   });
   const director = exports.directFigures({
-    visible: () => [],
+    visible: () => visible,
     hit: () => undefined,
     blocked: () => false,
     hold: (on: boolean) => holds.push(on),
@@ -152,9 +158,17 @@ function fixture() {
     nodes,
     button: (name: string) =>
       nodes.find((node) => node.tag === "button" && node.textContent === name)!,
-    key: (key: string) => {
+    visible,
+    focused: () => focused,
+    key: (key: string, ctrlKey = false) => {
       for (const listener of events.get("keydown") ?? [])
-        listener({ key, target: ground, preventDefault() {}, stopImmediatePropagation() {} });
+        listener({
+          key,
+          ctrlKey,
+          target: ground,
+          preventDefault() {},
+          stopImmediatePropagation() {},
+        });
     },
     poll: () => polls[0]!(),
   };
@@ -296,11 +310,14 @@ test("a refused map order explains the server's reason instead of its error code
   assert.ok(f.nodes.some((node) => node.textContent === "There is no clear way to that spot."));
 });
 
-test("losing access ends directing and tells the restored list", async () => {
+test("losing access clears the draft, ends directing and tells the restored list", async () => {
   const f = await started();
+  const line = f.nodes.find((node) => node.id === "direct-line")!;
+  line.value = "An unfinished line.";
   f.poll();
   f.requests.at(-1)!.reply(403, { error: "staff_only" });
   await tick();
+  assert.equal(line.value, "");
   assert.equal(f.director.active(), false);
   assert.equal(f.holds.at(-1), false);
   assert.match(f.notices.at(-1)!.notice!, /no longer direct/);
@@ -376,4 +393,24 @@ test("closing while a confirmed line's metadata reloads still clears the deliver
   await tick();
   assert.equal(line.value, "");
   assert.match(f.notices.at(-1)!.notice!, /earlier line was sent/);
+});
+
+test("select all skips figures outside the current viewport", async () => {
+  const f = await started();
+  f.visible.push({ id, at: { x: 320, y: 100 } }, { id: "placed:two", at: { x: 90, y: 100 } });
+  f.poll();
+  f.requests.at(-1)!.reply(200, { figures: [figure(1), { ...figure(1), id: "placed:two" }] });
+  await tick();
+  f.key("a", true);
+  assert.deepEqual(Array.from(f.director.selected()), ["placed:two"]);
+});
+
+test("cancelling a keyboard target returns focus to the action before leaving the map", async () => {
+  const f = await started();
+  f.button("Face here").fire("click");
+  f.key("Escape");
+  assert.equal(f.focused(), f.button("Face here"));
+  assert.equal(f.director.active(), true);
+  f.key("Escape");
+  assert.equal(f.director.active(), false);
 });

@@ -256,12 +256,20 @@ export function directFigures(game: {
       clearTimeout(timer);
     }
   }
+  function clearSpeech(): void {
+    pendingSay = undefined;
+    speechWarning = "";
+    line.value = "";
+    speaker.replaceChildren();
+    speakerKey = "";
+  }
   function invalidateReads(): void {
     readGeneration++;
     refreshing = undefined;
   }
   function loseAccess(notice = "You can no longer direct figures here. Check the list."): void {
     end();
+    clearSpeech();
     loaded = false;
     failed = true;
     roster = [];
@@ -421,6 +429,8 @@ export function directFigures(game: {
       if (current()) {
         busy = false;
         changed(true);
+        if (document.activeElement === ground && (doWhat === "face" || doWhat === "walk"))
+          (doWhat === "face" ? face : move).focus();
       }
     }
     return sent;
@@ -724,14 +734,17 @@ export function directFigures(game: {
         event.target instanceof Element && !!event.target.closest("button, summary, a");
       if (event.key === "Escape") {
         if (gesture || aim) {
+          const action = aim === "face" ? face : aim === "walk" ? move : undefined;
           cancelGesture();
           aim = undefined;
           tell("Cancelled.");
           render();
+          action?.focus();
         } else end();
       } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a")
         select(
           screenFigures()
+            .filter(({ x, y }) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight)
             .filter(mayDirectFigure)
             .map(({ id }) => id),
         );
@@ -837,7 +850,7 @@ export function directFigures(game: {
           ? "No figures here. Go back to the list to add figures."
           : picked().some((figure) => !mayDirectFigure(figure))
             ? "Go back to the list to take over a figure before directing it."
-            : "Pick figures, then choose where they go. Drag a box to pick a group.",
+            : "Tap each figure or drag a box with the mouse. Drag with a finger to pan.",
       );
       render();
       (move.disabled ? list : move).focus();
@@ -851,12 +864,8 @@ export function directFigures(game: {
       end();
       visit++;
       stopping = undefined;
-      pendingSay = undefined;
-      speechWarning = "";
+      clearSpeech();
       room = now;
-      line.value = "";
-      speaker.replaceChildren();
-      speakerKey = "";
       roster = [];
       selected = [];
       loaded = failed = busy = false;
@@ -883,12 +892,8 @@ export function directFigures(game: {
       end();
       visit++;
       stopping = undefined;
-      pendingSay = undefined;
-      speechWarning = "";
+      clearSpeech();
       room = undefined;
-      line.value = "";
-      speaker.replaceChildren();
-      speakerKey = "";
       roster = [];
       selected = [];
       loaded = false;

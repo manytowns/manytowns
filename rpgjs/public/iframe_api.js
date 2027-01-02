@@ -252,6 +252,7 @@
         getSelected: () => ask("selectedFigures"),
         select: (ids) => ask("selectFigures", ids),
         onSelectionChanged: stream("figure-selection"),
+        onReturnToList: stream("figure-list"),
       },
       get id() {
         return room.url;

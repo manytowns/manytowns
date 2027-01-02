@@ -16,6 +16,7 @@ import {
   allLayers,
   exitsOf,
   frontDoors,
+  feetOf,
   fromMiddle,
   gridOf,
   type Box,
@@ -1116,7 +1117,7 @@ export async function play(
       return scripts.people().flatMap(({ id, uuid }) => {
         const one = positions.get(id);
         return one && uuid.startsWith("placed:") && isPersonShown(id)
-          ? [{ id: uuid, at: footOf(one) }]
+          ? [{ id: uuid, at: feetOf(footOf(one)) }]
           : [];
       });
     },
@@ -1142,7 +1143,10 @@ export async function play(
       engine.setCameraFollow(null, { time: LOOK_MS });
       lookAsUsual();
     },
-    me: feet,
+    me: () => {
+      const at = feet();
+      return at && feetOf(at);
+    },
     selected: (ids, notice) => scripts.figuresSelected(ids, notice),
   });
   const homes = homesHere({

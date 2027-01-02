@@ -256,6 +256,9 @@ export function placedFiguresDesk(desk: {
     if (linked || !bridge?.getSelected || !bridge?.select || !bridge?.onSelectionChanged) return;
     linked = true;
     selection.connect(bridge);
+    bridge.onReturnToList?.subscribe(() => {
+      document.getElementById("figure-act-direct-figures")?.focus();
+    });
   }
   function setSelection(ids: Iterable<string>, tellMap = true): void {
     const next = new Set(ids);
@@ -434,6 +437,7 @@ export function placedFiguresDesk(desk: {
       desk.say("Open this page from the town to pick a spot.");
       return null;
     }
+    const returnTo = document.activeElement?.id;
     desk.say(message);
     try {
       picking = choose({ look: "place", within: "room" });
@@ -445,6 +449,7 @@ export function placedFiguresDesk(desk: {
       return null;
     } finally {
       picking = null;
+      if (returnTo) document.getElementById(returnTo)?.focus();
       if (needsSharedRefresh) refreshShared();
     }
   }

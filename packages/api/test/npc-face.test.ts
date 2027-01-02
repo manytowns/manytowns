@@ -32,8 +32,8 @@ beforeEach(async () => {
   state.refused = false;
   const config = loadConfig({
     ...TEST_REQUIRED_SECRETS,
+    PLAY_URL: "https://play.example.com/",
     ADMIN_API_TOKEN: TEST_ADMIN_API_TOKEN,
-    PLAY_URL: "https://play.example.com",
   } as NodeJS.ProcessEnv);
   app = Fastify();
   registerNpcRoutes(
@@ -79,56 +79,6 @@ const order = (action: "face" | "walk", at: unknown, player = false) =>
     },
   });
 const face = (at: unknown, player = false) => order("face", at, player);
-
-it.each(["/chat/npc/figures.json", "/chat/npc/figures"])(
-  "allows only the game origin's preflight for %s",
-  async (url) => {
-    const response = await app.inject({
-      method: "OPTIONS",
-      url,
-      headers: {
-        origin: "https://play.example.com",
-        "access-control-request-headers": "x-room-token, content-type",
-      },
-    });
-    expect(response.statusCode).toBe(204);
-    expect(response.headers["access-control-allow-origin"]).toBe("https://play.example.com");
-    expect(response.headers["access-control-allow-headers"]).toContain("x-room-token");
-    expect(state.calls).toEqual([]);
-    for (const origin of [
-      "null",
-      "https://elsewhere.example.com",
-      "https://play.example.com.evil.example",
-    ]) {
-      const refused = await app.inject({ method: "OPTIONS", url, headers: { origin } });
-      expect(refused.headers).not.toHaveProperty("access-control-allow-origin");
-    }
-  },
-);
-
-it("keeps native refusals readable while retaining staff checks", async () => {
-  const response = await app.inject({
-    method: "GET",
-    url: "/chat/npc/figures.json",
-    headers: { origin: "https://play.example.com", "x-test-player": "player" },
-  });
-  expect(response.statusCode).toBe(403);
-  expect(response.headers["access-control-allow-origin"]).toBe("https://play.example.com");
-  expect(state.calls).toEqual([]);
-  const control = await app.inject({
-    method: "POST",
-    url: "/chat/npc/figures",
-    headers: { origin: "https://play.example.com" },
-    payload: {
-      do: "face",
-      ids: ["placed:one"],
-      revisions: { "placed:one": 1 },
-      at: { x: 96, y: 32 },
-    },
-  });
-  expect(control.statusCode).toBe(200);
-  expect(control.headers["access-control-allow-origin"]).toBe("https://play.example.com");
-});
 
 it("forwards a walk to the room's top edge using the same middle coordinates", async () => {
   const response = await order("walk", { x: 96, y: -16 });
@@ -184,4 +134,65 @@ it("refuses players and preserves the game server's refusal", async () => {
   const response = await face({ x: 96, y: 32 });
   expect(response.statusCode).toBe(409);
   expect(response.json().message).toBe("A figure changed. Check your selection.");
+});
+
+it.each([
+  ["GET", "/chat/npc/figures.json", "x-room-token"],
+  ["POST", "/chat/npc/figures", "x-room-token, content-type"],
+] as const)("lets only the play origin use %s %s from the map", async (method, url, headers) => {
+  const play = "https://play.example.com";
+  for (const origin of [
+    play,
+    "null",
+    "https://other.example.com",
+    "https://play.example.com.evil.example",
+  ]) {
+    const preflight = await app.inject({
+      method: "OPTIONS",
+      url,
+      headers: {
+        origin,
+        "access-control-request-method": method,
+        "access-control-request-headers": headers,
+      },
+    });
+    expect(preflight.statusCode).toBe(204);
+    expect(preflight.headers["access-control-allow-origin"]).toBe(
+      origin === play ? play : undefined,
+    );
+    if (origin === play) {
+      expect(preflight.headers["access-control-max-age"]).toBe("600");
+      expect(preflight.headers["access-control-allow-methods"]).toBe(method);
+      expect(preflight.headers["access-control-allow-headers"]).toBe(headers);
+    } else {
+      expect(preflight.headers).not.toHaveProperty("access-control-allow-methods");
+      expect(preflight.headers).not.toHaveProperty("access-control-allow-headers");
+    }
+    const denied = await app.inject({
+      method,
+      url,
+      headers: { origin, "x-test-player": "player" },
+    });
+    expect(denied.statusCode).toBe(403);
+    expect(denied.headers["access-control-allow-origin"]).toBe(origin === play ? play : undefined);
+    expect(denied.headers["cache-control"]).toBe("private, no-store");
+  }
+  expect(state.calls).toEqual([]);
+  const allowed = await app.inject({
+    method,
+    url,
+    headers: { origin: play },
+    ...(method === "POST"
+      ? {
+          payload: {
+            do: "face",
+            ids: ["placed:one"],
+            revisions: { "placed:one": 1 },
+            at: { x: 96, y: 32 },
+          },
+        }
+      : {}),
+  });
+  expect(allowed.statusCode).toBe(200);
+  expect(allowed.headers["access-control-allow-origin"]).toBe(play);
 });
