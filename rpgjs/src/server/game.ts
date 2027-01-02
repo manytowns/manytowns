@@ -57,6 +57,7 @@ import { holding, type HoldNote } from "./holds";
 import type { Stage } from "./npc-line";
 import type { RoomMap } from "../../../packages/spatial-bot/src/room-map.ts";
 import type { PlacedFigure } from "./placed-figures.ts";
+import { canDirectFigures } from "../shared/placed-figures.ts";
 import type { Room } from "./rooms";
 import { propsSince } from "./rooms";
 import { keepIn } from "./keep";
@@ -649,9 +650,7 @@ export function stageOf(room: string, address: string): Stage {
       map
         .getPlayers()
         .some(
-          (one: RpgPlayer) =>
-            matchingPlayer(one, uuid) &&
-            visitOf.get(one)!.tags.some((tag) => tag === "admin" || tag === "editor"),
+          (one: RpgPlayer) => matchingPlayer(one, uuid) && canDirectFigures(visitOf.get(one)!.tags),
         ),
     visibilityRoom: room,
     copyVisibility(uuid, to) {

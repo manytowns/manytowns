@@ -145,6 +145,23 @@ export function registerNpcRoutes(
     return session;
   }
 
+  const playOrigin = new URL(config.playUrl).origin;
+  function forFigures(request: FastifyRequest, reply: FastifyReply): void {
+    reply.header("cache-control", "private, no-store").header("vary", "Origin, X-Room-Token");
+    if (request.headers.origin !== playOrigin) return;
+    reply
+      .header("access-control-allow-origin", playOrigin)
+      .header("access-control-allow-methods", "GET, POST")
+      .header("access-control-allow-headers", "x-room-token, content-type")
+      .header("access-control-max-age", "600");
+  }
+  for (const path of ["/chat/npc/figures.json", "/chat/npc/figures"]) {
+    app.options(path, async (request, reply) => {
+      forFigures(request, reply);
+      return reply.code(204).send();
+    });
+  }
+
   app.get("/chat/npc.json", async (request, reply) => {
     const session = await signedIn(request, reply);
     if (!session) return reply;
@@ -159,6 +176,7 @@ export function registerNpcRoutes(
   }
 
   app.get("/chat/npc/figures.json", async (request, reply) => {
+    forFigures(request, reply);
     const session = await signedIn(request, reply);
     if (!session) return reply;
     if (!runsGames(session.player)) return reply.code(403).send({ error: "staff_only" });
@@ -292,6 +310,7 @@ export function registerNpcRoutes(
     ) => Promise<{ done?: string; go?: string; offer?: unknown; createdIds?: string[] } | void>,
   ): void {
     app.post<{ Body: Body | null }>(`/chat/npc${path}`, async (request, reply) => {
+      if (path === "/figures") forFigures(request, reply);
       const session = await signedIn(request, reply);
       if (!session) return reply;
       const { player } = session;
@@ -395,10 +414,16 @@ export function registerNpcRoutes(
     const selected = selection(body);
     const action = text(body, "do");
     const command: Record<string, unknown> = { do: action, ...selected };
-    if (action === "walk") {
-      const at = spotFrom(body.at);
+    if (action === "walk" || action === "face") {
+      // A figure's middle may be just above the room's top edge; its feet stay inside.
+      const middle = (body.at ?? {}) as Partial<Spot> & { z?: unknown };
+      if (middle.z !== undefined && middle.z !== 0) throw new NpcError("Pick a spot in this room.");
+      const at = spotFrom({
+        x: middle.x,
+        y: typeof middle.y === "number" ? middle.y + 16 : NaN,
+      });
       if (!at) throw new NpcError("Pick a spot first.");
-      command.at = at;
+      command.at = { x: at.x, y: at.y - 16 };
     } else if (action === "turn") {
       if (!["up", "down", "left", "right"].includes(text(body, "to")))
         throw new NpcError("Choose a way to face.");
@@ -425,6 +450,7 @@ export function registerNpcRoutes(
       walk: "Walking to the spot.",
       stop: "Stopped.",
       turn: "Turned.",
+      face: "Facing the spot.",
       say: "Line sent.",
       take: "You now run these figures.",
       remove: "Figures taken out.",

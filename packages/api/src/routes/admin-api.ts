@@ -1,4 +1,5 @@
 import type { FastifyInstance, FastifyReply } from "fastify";
+import { FIGURE_DIRECTOR_TAG } from "../../../../rpgjs/src/shared/placed-figures.ts";
 import { eq, schema, type Db } from "@manytowns/db";
 import {
   avatarAuthorityTier,
@@ -255,6 +256,7 @@ export function registerAdminApiRoutes(
       if (player.isStaff) tags.push("admin");
       if (player.isGm) tags.push("editor");
       const canEditMap = player.isStaff || player.isGm;
+      if (canEditMap) tags.push(FIGURE_DIRECTOR_TAG);
       // A shared variable in a map can name one tag that may write it, so the two
       // roles share this one (wa-maps src/light/room-light.ts, LIGHT_KEEPER_TAG).
       if (canEditMap) tags.push(LIGHT_KEEPER_TAG);

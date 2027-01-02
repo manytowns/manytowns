@@ -97,6 +97,8 @@ it("lets a game place and order figures by their stable ids", async () => {
   });
   await figures.walk(roomUrl, [id], { x: 96, y: 112 });
   expect(asked.at(-1).command).toEqual({ do: "walk", ids: [id], at: { x: 96, y: 112 } });
+  await figures.face(roomUrl, [id], { x: 32, y: 48 });
+  expect(asked.at(-1).command).toEqual({ do: "face", ids: [id], at: { x: 32, y: 48 } });
   await figures.stop(roomUrl, [id]);
   expect(asked.at(-1).command.do).toBe("stop");
   expect(await figures.turn(roomUrl, id, "left")).toBe(true);

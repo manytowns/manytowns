@@ -20,8 +20,9 @@ What changed for people who play or run a game, newest first.
 
 ### Added
 
-- Staff can place several NPC figures in a room, move them around walls and shut doors, and step in or out where
-  they stand. Games can place and direct figures too; reports name who placed and last moved them.
+- Staff can place several NPC figures in a room, select and direct them on the map, and step in or out where
+  they stand. Walking goes around walls and shut doors. Games can place and direct figures too; reports name
+  who placed and last moved them. Map controls keep phone and keyboard alternatives.
 - A game can ask `figures.canSee` about somebody by their `id`, and a placed figure keeps its `id` while it is played or
   taken over.
 

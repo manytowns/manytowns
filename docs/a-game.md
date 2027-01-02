@@ -607,6 +607,12 @@ room they are in, then pick one, some or all of their figures to walk, stop, tur
 Any staff member may take over another's figures or take them out. An assigned player still plays only
 their assigned NPC; these controls are for staff.
 
+**Direct figures** puts selection and movement on the map. Staff can select figures together, send them
+to a spot, stop them or have them face a speaker. They can move the view around the room without moving
+their own character. The list and spot picker remain available for keyboard and phone use. Dialogue
+names its speaker; speaking as the whole selection is an explicit choice. Taking over another staff
+member's figures still needs a separate action.
+
 A game's server has the same placement and movement calls beside the existing figure calls:
 
 ```ts
@@ -622,6 +628,7 @@ if (placed.ok && placed.createdIds) {
   if (!walking.ok) console.log(walking.why);
   await figures.stop(roomUrl, ids);
   await figures.turn(roomUrl, ids[0]!, "left");
+  await figures.face(roomUrl, ids, { x: 144, y: 128 });
   await figures.say(roomUrl, ids, "The meal is ready.");
   await figures.remove(roomUrl, ids);
 }
@@ -630,7 +637,7 @@ if (placed.ok && placed.createdIds) {
 - `picture` is a full walking sprite sheet, as for `/walk-ons`. Coordinates are the middle of the figure,
   as for the other figure calls. `count` defaults to one. Optional `npcId` and `characterId` identify an
   existing NPC and its look when staff should be able to step in.
-- `place`, `walk`, `stop`, `say` and `remove` return `{ ok, why?, figures }`. The list holds the room's
+- `place`, `walk`, `face`, `stop`, `say` and `remove` return `{ ok, why?, figures }`. The list holds the room's
   placed figures. A successful `place` also gives `createdIds`, exactly the ids this call added. Each figure has its stable `id`, `at`, `faces`, `placedBy`, current `ownerId`, last `movedBy`,
   `revision`, `steppedInBy`, `isWalking` and `why`. `turn` also accepts a placed id and keeps its existing
   boolean answer. A failed order says why in short words and leaves the figures where they stand.
@@ -640,6 +647,8 @@ if (placed.ok && placed.createdIds) {
   game or because its owner went, its `id` is gone for good: lookups no longer find it, and orders for it answer
   `ok: false`. So does every order after a restart. The same NPC placed again gets a new `id`.
 - Taking over several figures works for all of them or for none.
+- `face` turns each selected figure towards a spot in the room, using its current server position.
+  Like `turn`, it stops their walking. A figure already at that spot keeps its direction.
 - Walking uses the townsfolk's route finder. A group spreads into separate nearby tiles. Each step
   checks the room again, so a door shut along the way stops a figure when no clear route remains.
   Figures in each other's way queue or walk around. One that can't get past the others for ten seconds stops.

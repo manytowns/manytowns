@@ -10,6 +10,7 @@ import { verifyRoomToken } from "../../src/room-token.ts";
 import { characterWokaTexture } from "../../src/woka.ts";
 import { createReadyCharacter } from "../support/api-fixtures.ts";
 import { LIGHT_KEEPER_TAG } from "../../../wa-maps/src/light/room-light.ts";
+import { FIGURE_DIRECTOR_TAG } from "../../../../rpgjs/src/shared/placed-figures.ts";
 import { app, config, db, PLAY, TOKEN } from "../support/api-harness.ts";
 
 export function registerAdminRoomCases() {
@@ -391,7 +392,7 @@ export function registerAdminRoomCases() {
         const staffResponse = await accessForPlayer();
         const staffTexture = characterWokaTexture(character.id, urls, staffVersion);
         expect(staffResponse.json()).toMatchObject({
-          tags: ["admin", LIGHT_KEEPER_TAG],
+          tags: ["admin", FIGURE_DIRECTOR_TAG, LIGHT_KEEPER_TAG],
           characterTextures: [staffTexture],
         });
         expect(staffTexture.url).not.toBe(changedPublicTexture.url);
@@ -494,7 +495,22 @@ export function registerAdminRoomCases() {
         playUri: room,
       });
       const body = response.json();
-      expect(body.tags).toEqual(["admin", "editor", LIGHT_KEEPER_TAG]);
+      expect(body.tags).toEqual(["admin", "editor", FIGURE_DIRECTOR_TAG, LIGHT_KEEPER_TAG]);
+    });
+
+    it("allows game moderators to direct figures without making them platform admins", async () => {
+      const [player] = await db
+        .insert(schema.players)
+        .values({
+          authentikSub: "moderator-sub",
+          email: "moderator@example.com",
+          displayName: "Moderator",
+          isGm: true,
+        })
+        .returning();
+      await createReadyCharacter(player!.id, "Moderator Cook");
+      const response = await access({ userIdentifier: "moderator@example.com", playUri: room });
+      expect(response.json().tags).toEqual(["editor", FIGURE_DIRECTOR_TAG, LIGHT_KEEPER_TAG]);
     });
 
     it("should bootstrap configured platform admins and allow editing map-storage rooms", async () => {
@@ -513,7 +529,7 @@ export function registerAdminRoomCases() {
         playUri: `${PLAY}/~/maps/demo/mainstreet.wam`,
       });
       expect(response.json()).toMatchObject({
-        tags: ["admin", "editor", LIGHT_KEEPER_TAG],
+        tags: ["admin", "editor", FIGURE_DIRECTOR_TAG, LIGHT_KEEPER_TAG],
         canEdit: true,
       });
 
