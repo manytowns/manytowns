@@ -3,6 +3,9 @@ import { and, eq, schema, type Db } from "@manytowns/db";
 import { describe, expect, it, vi } from "vitest";
 import {
   AuthentikAdminError,
+  AUTHENTIK_NPC_MARKER_ATTRIBUTE,
+  createAuthentikAdminClient,
+  PLAYER_MANAGEMENT_SERVICE_ACCOUNT,
   type AuthentikAdminClient,
   type AuthentikSourceConnection,
   type AuthentikUser,
@@ -145,6 +148,124 @@ function fakeAuthentik(
   };
 }
 
+/** Synthetic HTTP contract fixture, not genuine-account acceptance evidence. */
+function creationHttpFixture(
+  options: {
+    users?: AuthentikUser[];
+    markerFailure?: "denied" | "response-lost" | "missing-marker";
+    beforeMarker?: (user: AuthentikUser) => Promise<void>;
+  } = {},
+) {
+  type FixtureUser = AuthentikUser & { attributes: Record<string, unknown> };
+  const users = new Map<number, FixtureUser>(
+    (options.users ?? []).map((user) => [user.pk, { ...user, attributes: {} }]),
+  );
+  let nextPk = Math.max(880_000, ...users.keys());
+  const created: FixtureUser[] = [];
+  const json = (value: unknown, status = 200) =>
+    new Response(JSON.stringify(value), {
+      status,
+      headers: { "Content-Type": "application/json" },
+    });
+  const wireUser = (user: FixtureUser) => ({
+    pk: user.pk,
+    username: user.username,
+    name: user.name,
+    email: user.email,
+    uid: user.uid,
+    uuid: user.uuid,
+    type: user.type,
+    path: user.path,
+    is_active: user.isActive,
+    is_superuser: user.isSuperuser,
+    last_login: user.lastLogin,
+    date_joined: user.dateJoined,
+    last_updated: user.lastUpdated,
+    attributes: user.attributes,
+  });
+  const page = (results: unknown[]) =>
+    json({ pagination: { current: 1, total_pages: 1 }, results });
+  const fetchImpl = vi.fn<typeof fetch>(async (input, init) => {
+    const path = new URL(String(input)).pathname;
+    const method = init?.method ?? "GET";
+    if (path === "/api/v3/core/users/me/" && method === "GET") {
+      return json({
+        user: {
+          username: PLAYER_MANAGEMENT_SERVICE_ACCOUNT,
+          type: "service_account",
+          is_superuser: false,
+        },
+        original: null,
+      });
+    }
+    if (path === "/api/v3/core/users/" && method === "GET") {
+      return page([...users.values()].map(wireUser));
+    }
+    if (path === "/api/v3/core/authenticated_sessions/" && method === "GET") {
+      return page([]);
+    }
+    if (path === "/api/v3/core/users/service_account/" && method === "POST") {
+      const body = JSON.parse(String(init?.body)) as { name: string };
+      expect(body).toEqual({ name: body.name, create_group: false, expiring: false });
+      const user: FixtureUser = {
+        ...authentikUser({
+          pk: ++nextPk,
+          username: body.name,
+          uid: `npc-http-${nonce()}`,
+          type: "service_account",
+          path: "goauthentik.io/service-accounts",
+        }),
+        attributes: {},
+      };
+      created.push(user);
+      users.set(user.pk, user);
+      return json({
+        username: user.username,
+        user_pk: user.pk,
+        user_uid: user.uid,
+        token: "synthetic-one-time-key-not-returned",
+      });
+    }
+    const detail = /^\/api\/v3\/core\/users\/(\d+)\/$/u.exec(path);
+    if (detail) {
+      const pk = Number(detail[1]);
+      const user = users.get(pk);
+      if (!user) return json({}, 404);
+      if (method === "GET") return json(wireUser(user));
+      if (method === "PATCH") {
+        await options.beforeMarker?.(user);
+        expect(JSON.parse(String(init?.body))).toEqual({
+          attributes: { [AUTHENTIK_NPC_MARKER_ATTRIBUTE]: true },
+        });
+        if (options.markerFailure === "denied") return json({}, 403);
+        if (options.markerFailure === "missing-marker") return json(wireUser(user));
+        user.attributes = { [AUTHENTIK_NPC_MARKER_ATTRIBUTE]: true };
+        user.managedNpcMarker = "present";
+        if (options.markerFailure === "response-lost") {
+          throw new Error("injected_marker_response_lost_after_apply");
+        }
+        return json(wireUser(user));
+      }
+      if (method === "DELETE") {
+        users.delete(pk);
+        return new Response(null, { status: 204 });
+      }
+    }
+    throw new Error(`Unexpected synthetic Authentik request: ${method} ${path}`);
+  });
+  return {
+    client: createAuthentikAdminClient({
+      apiUrl: "https://auth.example.com",
+      apiToken: "synthetic-api-token",
+      fetchImpl,
+    }),
+    requests: (method: string) =>
+      fetchImpl.mock.calls.filter(([, init]) => init?.method === method),
+    created,
+    users: () => [...users.values()].map((user) => ({ ...user })),
+  };
+}
+
 function failTransactionAfterCallback(): Db {
   let transactionCount = 0;
   return new Proxy(db, {
@@ -272,6 +393,162 @@ async function auditTrailForRequest(action: string, targetAuthentikSub: string) 
 
 export function registerNpcRuntimeCreationCases() {
   describe("NPC runtime one-form creation", () => {
+    it("marks through the real client before committing and creates once across concurrent retries (HTTP fixture)", async () => {
+      const actor = await seedActor(true);
+      const displayName = uniqueDisplayName("Marked Guide");
+      const input = inputFor(displayName);
+      const key = npcRuntimeKeyForDisplayName(displayName)!;
+      let markerObserved = false;
+      const identity = creationHttpFixture({
+        beforeMarker: async (user) => {
+          await expectNoPlatformArtifacts({ uid: user.uid, displayName, runtimeKey: key });
+          markerObserved = true;
+        },
+      });
+      const service = createNpcRuntimeAdminService(db, identity.client);
+
+      const results = await Promise.all([
+        service.createNpc(input, actor.id),
+        service.createNpc(input, actor.id),
+      ]);
+
+      expect(results.filter((result) => result.kind === "created")).toHaveLength(1);
+      expect(
+        results.every((result) =>
+          ["created", "duplicate-key", "rollback-unconfirmed"].includes(result.kind),
+        ),
+      ).toBe(true);
+      expect(markerObserved).toBe(true);
+      expect(identity.created).toHaveLength(1);
+      expect(identity.created[0]).toMatchObject({
+        username: `npc-${key}`,
+        managedNpcMarker: "present",
+        attributes: { [AUTHENTIK_NPC_MARKER_ATTRIBUTE]: true },
+      });
+      expect(identity.requests("POST")).toHaveLength(1);
+      expect(identity.requests("PATCH")).toHaveLength(1);
+      expect(identity.requests("DELETE")).toHaveLength(0);
+      await expect(
+        db.query.npcRuntimes.findFirst({ where: eq(schema.npcRuntimes.key, key) }),
+      ).resolves.toMatchObject({ enabled: false, state: "stopped" });
+      expect((await service.listRuntimes()).find((runtime) => runtime.key === key)).toMatchObject({
+        identitySessionState: "none",
+      });
+
+      await expect(service.createNpc(input, actor.id)).resolves.toEqual({ kind: "duplicate-key" });
+      expect(identity.requests("POST")).toHaveLength(1);
+      expect(identity.requests("PATCH")).toHaveLength(1);
+      expect(identity.requests("DELETE")).toHaveLength(0);
+    });
+
+    it.each(["denied", "response-lost", "missing-marker"] as const)(
+      "does not bind, delete, or retry an identity after marker failure: %s (HTTP fixture)",
+      async (markerFailure) => {
+        const actor = await seedActor(true);
+        const displayName = uniqueDisplayName("Unconfirmed Marker Guide");
+        const input = inputFor(displayName);
+        const key = npcRuntimeKeyForDisplayName(displayName)!;
+        const identity = creationHttpFixture({ markerFailure });
+        const service = createNpcRuntimeAdminService(db, identity.client);
+
+        await expect(service.createNpc(input, actor.id)).resolves.toEqual({
+          kind: "rollback-unconfirmed",
+        });
+
+        expect(identity.created).toHaveLength(1);
+        const created = identity.created[0]!;
+        expect(created.managedNpcMarker).toBe(
+          markerFailure === "response-lost" ? "present" : undefined,
+        );
+        await expectNoPlatformArtifacts({ uid: created.uid, displayName, runtimeKey: key });
+        const audit = await auditTrailForRequest(
+          "authentik.user.create",
+          `pending-user:npc-${key}`,
+        );
+        expect(audit.map((row) => row.outcome)).toEqual(["requested", "failed"]);
+        expect(audit[1]).toMatchObject({
+          after: { appliedSteps: ["authentik-mutation-outcome-unconfirmed"] },
+        });
+
+        await expect(service.createNpc(input, actor.id)).resolves.toEqual({
+          kind: "rollback-unconfirmed",
+        });
+        expect(identity.requests("POST")).toHaveLength(1);
+        expect(identity.requests("PATCH")).toHaveLength(1);
+        expect(identity.requests("DELETE")).toHaveLength(0);
+        expect(identity.users()).toHaveLength(1);
+        await expectNoPlatformArtifacts({ uid: created.uid, displayName, runtimeKey: key });
+      },
+    );
+
+    it("compensates only the marked new account after DB rollback and safely retries (HTTP fixture)", async () => {
+      const actor = await seedActor(true);
+      const human = await seedActor(false);
+      const unrelated = authentikUser({
+        pk: 880_000,
+        uid: human.authentikSub,
+        username: human.email,
+        email: human.email,
+      });
+      const identity = creationHttpFixture({ users: [unrelated] });
+      const displayName = uniqueDisplayName("Marked Rollback Guide");
+      const input = inputFor(displayName);
+      const key = npcRuntimeKeyForDisplayName(displayName)!;
+
+      await expect(
+        createNpcRuntimeAdminService(failTransactionAfterCallback(), identity.client).createNpc(
+          input,
+          actor.id,
+        ),
+      ).resolves.toEqual({ kind: "create-failed" });
+
+      const rolledBack = identity.created[0]!;
+      expect(rolledBack.managedNpcMarker).toBe("present");
+      expect(identity.requests("DELETE").map(([url]) => String(url))).toEqual([
+        `https://auth.example.com/api/v3/core/users/${rolledBack.pk}/`,
+      ]);
+      expect(identity.users()).toEqual([{ ...unrelated, attributes: {} }]);
+      await expectNoPlatformArtifacts({ uid: rolledBack.uid, displayName, runtimeKey: key });
+      await expect(
+        db.query.players.findFirst({ where: eq(schema.players.id, human.id) }),
+      ).resolves.toEqual(human);
+
+      await expect(
+        createNpcRuntimeAdminService(db, identity.client).createNpc(input, actor.id),
+      ).resolves.toMatchObject({ kind: "created", key });
+      expect(identity.created).toHaveLength(2);
+      expect(identity.created[1]!.uid).not.toBe(rolledBack.uid);
+      expect(identity.created[1]!.managedNpcMarker).toBe("present");
+      expect(identity.requests("POST")).toHaveLength(2);
+      expect(identity.requests("PATCH")).toHaveLength(2);
+      expect(identity.requests("DELETE")).toHaveLength(1);
+      expect(identity.users()).toEqual([{ ...unrelated, attributes: {} }, identity.created[1]]);
+    });
+
+    it("never adopts or marks a pre-existing matching account (HTTP fixture)", async () => {
+      const actor = await seedActor(true);
+      const displayName = uniqueDisplayName("Existing Account Guide");
+      const input = inputFor(displayName);
+      const key = npcRuntimeKeyForDisplayName(displayName)!;
+      const existing = authentikUser({
+        pk: 880_000,
+        username: `npc-${key}`,
+        uid: `existing-http-${nonce()}`,
+        type: "service_account",
+        path: "goauthentik.io/service-accounts",
+      });
+      const identity = creationHttpFixture({ users: [existing] });
+
+      await expect(
+        createNpcRuntimeAdminService(db, identity.client).createNpc(input, actor.id),
+      ).resolves.toEqual({ kind: "identity-conflict" });
+      expect(identity.requests("POST")).toHaveLength(0);
+      expect(identity.requests("PATCH")).toHaveLength(0);
+      expect(identity.requests("DELETE")).toHaveLength(0);
+      expect(identity.users()).toEqual([{ ...existing, attributes: {} }]);
+      await expectNoPlatformArtifacts({ uid: existing.uid, displayName, runtimeKey: key });
+    });
+
     it("keeps the configuration revision stable across supervisor status writes", async () => {
       const displayName = uniqueDisplayName("Revision Guide");
       const key = npcRuntimeKeyForDisplayName(displayName)!;

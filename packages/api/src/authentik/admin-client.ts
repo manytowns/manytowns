@@ -575,7 +575,22 @@ export function createAuthentikAdminClient(
     return operation();
   };
 
-  return {
+  // Only a verified service-account creation receipt grants marking authority,
+  // and only while that creation is in progress. Never recover it by username.
+  const freshNpcIdentities = new Map<number, AuthentikUser>();
+  const sameNpcIdentity = (user: AuthentikUser, created: AuthentikUser): boolean =>
+    user.pk === created.pk &&
+    user.uid === created.uid &&
+    user.uuid === created.uuid &&
+    user.username === created.username &&
+    user.name === created.name &&
+    user.email === created.email &&
+    user.type === created.type &&
+    user.path === created.path &&
+    user.isActive &&
+    !user.isSuperuser;
+
+  const client: AuthentikAdminClient = {
     listUsers: (signal) =>
       authorized(signal, () => listAll("list users", "/core/users/", parseUser, signal)),
 
@@ -681,7 +696,19 @@ export function createAuthentikAdminClient(
             "Authentik accepted the NPC identity mutation but returned a different user.",
           );
         }
-        return user;
+        freshNpcIdentities.set(userPk, user);
+        try {
+          return await client.markNewManagedNpc(userPk, signal);
+        } catch {
+          // The account was already created. Even a marker 4xx cannot prove
+          // the whole creation was rejected or authorize a name-based retry.
+          throw new AuthentikAdminError(
+            "create NPC identity",
+            "Authentik accepted the NPC identity mutation but its managed marker could not be confirmed.",
+          );
+        } finally {
+          freshNpcIdentities.delete(userPk);
+        }
       });
     },
 
@@ -786,13 +813,16 @@ export function createAuthentikAdminClient(
     },
 
     /**
-     * Marks a FRESHLY created account as a managed NPC. It refuses if the user
-     * already carries any attribute, so this can never be pointed at an existing
-     * player (who would carry mt_email), and it verifies the marker came back
-     * present rather than trusting the mutation's status code.
+     * Marks only the exact account this client has just created and verified.
+     * Recheck its identity and empty attributes before writing, then verify the
+     * same identity and marker rather than trusting the mutation's status code.
      */
-    markNewManagedNpc(userPk, signal) {
+    async markNewManagedNpc(userPk, signal) {
       const pk = positiveInteger(userPk, "User id");
+      const created = freshNpcIdentities.get(pk);
+      if (!created) {
+        throw new AuthentikAdminError("mark managed NPC", "No verified fresh NPC creation.");
+      }
       return authorized(signal, async () => {
         const currentValue = await request(
           "mark managed NPC",
@@ -804,10 +834,13 @@ export function createAuthentikAdminClient(
           throw new AuthentikAdminError("decode", "Authentik returned an invalid user.");
         }
         const current = parseUser(currentValue);
-        if (current.pk !== pk || Object.keys(userAttributes(currentValue)).length !== 0) {
+        if (
+          !sameNpcIdentity(current, created) ||
+          Object.keys(userAttributes(currentValue)).length !== 0
+        ) {
           throw new AuthentikAdminError(
             "mark managed NPC",
-            "The new managed NPC acquired attributes before its marker could be set.",
+            "The new managed NPC changed before its marker could be set.",
           );
         }
         const updated = parseMutationUser(
@@ -825,7 +858,7 @@ export function createAuthentikAdminClient(
             200,
           ),
         );
-        if (updated.pk !== pk || updated.managedNpcMarker !== "present") {
+        if (!sameNpcIdentity(updated, created) || updated.managedNpcMarker !== "present") {
           throw new AuthentikAdminError(
             "mark managed NPC",
             "Authentik accepted the NPC marker mutation but did not return the marked user.",
@@ -865,6 +898,7 @@ export function createAuthentikAdminClient(
       }
     },
   };
+  return client;
 }
 
 export function isProtectedAuthentikUser(user: AuthentikUser): boolean {

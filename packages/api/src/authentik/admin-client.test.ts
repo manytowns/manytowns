@@ -61,6 +61,17 @@ function npcServiceAccountUser(overrides: Record<string, unknown> = {}): Record<
   };
 }
 
+function npcCreationReceipt(): Response {
+  return response(
+    JSON.stringify({
+      username: "npc-market-crier",
+      token: "one-time-key-not-for-output",
+      user_uid: "npc-authentik-uid",
+      user_pk: 72,
+    }),
+  );
+}
+
 describe("Authentik 2026.5 admin client contracts", () => {
   it("decodes user and source-connection fixtures without treating user type as provenance", async () => {
     const fetchImpl = vi
@@ -229,7 +240,7 @@ describe("Authentik 2026.5 admin client contracts", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
-  it("creates exactly one non-expiring NPC service account token and returns only the verified user", async () => {
+  it("creates exactly one non-expiring NPC service account and returns only the verified marked user (HTTP fixture)", async () => {
     const oneTimePassword = "one-time-app-password-never-returned";
     const fetchImpl = vi
       .fn<typeof fetch>()
@@ -244,7 +255,11 @@ describe("Authentik 2026.5 admin client contracts", () => {
           }),
         ),
       )
-      .mockResolvedValueOnce(response(JSON.stringify(npcServiceAccountUser())));
+      .mockResolvedValueOnce(response(JSON.stringify(npcServiceAccountUser())))
+      .mockResolvedValueOnce(response(JSON.stringify(npcServiceAccountUser())))
+      .mockResolvedValueOnce(
+        response(JSON.stringify(npcServiceAccountUser({ attributes: { manytowns_npc: true } }))),
+      );
     const client = createAuthentikAdminClient({
       apiUrl: "https://auth.example.test",
       apiToken: "token",
@@ -259,11 +274,14 @@ describe("Authentik 2026.5 admin client contracts", () => {
       username: "npc-market-crier",
       type: "service_account",
       path: "goauthentik.io/service-accounts",
+      managedNpcMarker: "present",
     });
     expect(JSON.stringify(created)).not.toContain(oneTimePassword);
     expect(fetchImpl.mock.calls.map(([url]) => String(url))).toEqual([
       "https://auth.example.test/api/v3/core/users/me/",
       "https://auth.example.test/api/v3/core/users/service_account/",
+      "https://auth.example.test/api/v3/core/users/72/",
+      "https://auth.example.test/api/v3/core/users/72/",
       "https://auth.example.test/api/v3/core/users/72/",
     ]);
     expect(fetchImpl.mock.calls[1]?.[1]).toMatchObject({
@@ -274,6 +292,127 @@ describe("Authentik 2026.5 admin client contracts", () => {
         expiring: false,
       }),
     });
+    expect(fetchImpl.mock.calls[4]?.[1]).toMatchObject({
+      method: "PATCH",
+      body: JSON.stringify({ attributes: { manytowns_npc: true } }),
+    });
+    // A receipt is usable only within its creation, never to mark an old account later.
+    await expect(client.markNewManagedNpc(72)).rejects.toThrow("fresh NPC creation");
+    expect(fetchImpl).toHaveBeenCalledTimes(5);
+  });
+
+  it.each([
+    { pk: 73 },
+    { uid: "another-subject" },
+    { uuid: "another-uuid" },
+    { username: "npc-another" },
+    { name: "Another account" },
+    { email: "person@example.com" },
+    { type: "internal" },
+    { path: "users" },
+    { is_active: false },
+    { is_superuser: true },
+  ])("rejects identity drift before and after marking (HTTP fixture: %j)", async (drift) => {
+    for (const phase of ["before", "after"]) {
+      const fetchImpl = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(serviceAccountResponse())
+        .mockResolvedValueOnce(npcCreationReceipt())
+        .mockResolvedValueOnce(response(JSON.stringify(npcServiceAccountUser())))
+        .mockResolvedValueOnce(
+          response(JSON.stringify(npcServiceAccountUser(phase === "before" ? drift : {}))),
+        )
+        .mockResolvedValueOnce(
+          response(
+            JSON.stringify(
+              npcServiceAccountUser({
+                attributes: { manytowns_npc: true },
+                ...(phase === "after" ? drift : {}),
+              }),
+            ),
+          ),
+        );
+      const client = createAuthentikAdminClient({
+        apiUrl: "https://auth.example.test",
+        apiToken: "token",
+        fetchImpl,
+      });
+      await expect(
+        client.createNpcIdentity({ username: "npc-market-crier" }),
+      ).rejects.toMatchObject({ operation: "create NPC identity", statusCode: null });
+      expect(fetchImpl.mock.calls.filter(([, init]) => init?.method === "PATCH")).toHaveLength(
+        phase === "before" ? 0 : 1,
+      );
+      await expect(client.markNewManagedNpc(72)).rejects.toThrow("fresh NPC creation");
+      expect(fetchImpl.mock.calls.some(([, init]) => init?.method === "DELETE")).toBe(false);
+    }
+  });
+
+  it.each([{ mt_email: "person@example.com" }, { manytowns_npc: true }, { manytowns_npc: "true" }])(
+    "refuses attributes acquired before marking (HTTP fixture: %j)",
+    async (attributes) => {
+      const fetchImpl = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(serviceAccountResponse())
+        .mockResolvedValueOnce(npcCreationReceipt())
+        .mockResolvedValueOnce(response(JSON.stringify(npcServiceAccountUser())))
+        .mockResolvedValueOnce(response(JSON.stringify(npcServiceAccountUser({ attributes }))));
+      const client = createAuthentikAdminClient({
+        apiUrl: "https://auth.example.test",
+        apiToken: "token",
+        fetchImpl,
+      });
+      await expect(
+        client.createNpcIdentity({ username: "npc-market-crier" }),
+      ).rejects.toMatchObject({ operation: "create NPC identity", statusCode: null });
+      expect(fetchImpl).toHaveBeenCalledTimes(4);
+    },
+  );
+
+  it.each(["denied", "timeout", "gateway", "network", "json", "absent", "invalid"])(
+    "keeps marker failure commit-ambiguous and consumes marking authority (HTTP fixture: %s)",
+    async (failure) => {
+      const fetchImpl = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(serviceAccountResponse())
+        .mockResolvedValueOnce(npcCreationReceipt())
+        .mockResolvedValueOnce(response(JSON.stringify(npcServiceAccountUser())))
+        .mockResolvedValueOnce(response(JSON.stringify(npcServiceAccountUser())))
+        .mockImplementationOnce(async () => {
+          if (failure === "network") throw new Error("injected network failure");
+          if (failure === "json") return response("invalid JSON");
+          if (["denied", "timeout", "gateway"].includes(failure))
+            return response("{}", failure === "denied" ? 403 : failure === "timeout" ? 408 : 503);
+          return response(
+            JSON.stringify(
+              npcServiceAccountUser({
+                attributes: failure === "absent" ? {} : { manytowns_npc: "true" },
+              }),
+            ),
+          );
+        });
+      const client = createAuthentikAdminClient({
+        apiUrl: "https://auth.example.test",
+        apiToken: "token",
+        fetchImpl,
+      });
+      await expect(
+        client.createNpcIdentity({ username: "npc-market-crier" }),
+      ).rejects.toMatchObject({ operation: "create NPC identity", statusCode: null });
+      await expect(client.markNewManagedNpc(72)).rejects.toThrow("fresh NPC creation");
+      expect(fetchImpl).toHaveBeenCalledTimes(5);
+    },
+  );
+
+  it("never marks an arbitrary pre-existing account (HTTP fixture)", async () => {
+    const fetchImpl = vi.fn<typeof fetch>();
+    const client = createAuthentikAdminClient({
+      apiUrl: "https://auth.example.test",
+      apiToken: "token",
+      fetchImpl,
+    });
+    await expect(client.markNewManagedNpc(72)).rejects.toThrow("fresh NPC creation");
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("treats malformed NPC creation receipts and user drift as ambiguous without exposing the key", async () => {
