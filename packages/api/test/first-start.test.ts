@@ -5,17 +5,18 @@ import { schema } from "@manytowns/db";
 import { REPO_ROOT } from "@manytowns/wa-maps/src/env.ts";
 import { firstStart, type FirstStart } from "../src/first-start/first-start.ts";
 import { unzipFiles } from "@manytowns/wa-maps/src/unzip.ts";
-import { STARTER_TOWN_SLUG, starterTownPlan } from "../src/map-templates/starter-town.ts";
+import { blankPlan } from "@manytowns/wa-maps/src/plan/edit.ts";
 import type { NpcRuntimeIdentityAdmin } from "../src/routes/manager/npc-runtimes.ts";
 import { config, db, startApiHarness, stopApiHarness } from "./support/api-harness.ts";
 
 beforeAll(() => startApiHarness());
 afterAll(stopApiHarness);
 
-const path = `built/${STARTER_TOWN_SLUG}/${STARTER_TOWN_SLUG}.wam`;
+const slug = "first-map";
+const path = `built/${slug}/${slug}.wam`;
 const build = vi.fn(async () => ({
   buildId: "2026-01-01T00-00-00-000Z",
-  rooms: [{ path, name: "Starter Town", description: "" }],
+  rooms: [{ path, name: "First map", description: "" }],
   doors: [],
 }));
 /** The sign-in server, as far as making an NPC goes. */
@@ -69,9 +70,9 @@ it("makes the town and somebody in it, and only once", async () => {
     config,
     db,
     town: {
-      slug: STARTER_TOWN_SLUG,
-      plan: starterTownPlan(),
-      greeter: { name: "Robin", x: 28, y: 19, lines: ["Hello.", "Welcome."], look: ROBIN },
+      slug,
+      plan: blankPlan("First map", 30, 20),
+      greeter: { name: "Robin", x: 6, y: 6, lines: ["Hello.", "Welcome."], look: ROBIN },
     },
     pictures,
     say: (line) => said.push(line),
@@ -95,7 +96,7 @@ it("makes the town and somebody in it, and only once", async () => {
   expect(await db.select().from(schema.npcRuntimes)).toHaveLength(1);
   expect(said.slice(-3)).toEqual([
     "The map pictures are there.",
-    "Starter Town is built.",
+    "First map is built.",
     "Somebody is in town to talk to.",
   ]);
 });

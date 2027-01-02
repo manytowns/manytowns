@@ -22,13 +22,11 @@ import {
 import { pageFiles } from "../../map-builder/page-files.ts";
 import { createSheetReader } from "../../map-builder/released-art.ts";
 import { buildMapInWorker } from "../../map-builder/run-build.ts";
-import { starterStreetPlan, withWayOut } from "../../map-templates/starter-street.ts";
-import { STARTER_TOWN_SLUG, starterTownPlan } from "../../map-templates/starter-town.ts";
+import { withWayOut } from "../../map-templates/with-way-out.ts";
 import { withReleaseStaffMutation } from "../../release-freeze.ts";
 import {
   renderMapBuilder,
   renderMapsPage,
-  startOf,
   type MapsPageOptions,
   type NewMapPrefill,
 } from "./map-plans-page.ts";
@@ -42,14 +40,6 @@ import { parseSoundRecordings } from "@manytowns/wa-maps/src/plan/sounds.ts";
 import type { SoundscapeRules } from "../../game/soundscape.ts";
 import { mapSoundProblem, soundBindings } from "../../map-sounds.ts";
 
-/** Offered after the game's own. Nothing of anybody's is in it: a town to change into one's own. */
-const STARTER_TOWN: OurMap = {
-  slug: STARTER_TOWN_SLUG,
-  label: "Open the starter town as a map",
-  plan: starterTownPlan,
-};
-/** Where the starter town's road meets the edge, for a copy that joins another map. */
-const STARTER_TOWN_EXIT = { x: 1, y: 17, w: 1, h: 2 };
 const MAX_PLAN_BYTES = 4 * 1024 * 1024;
 const NOTICES: Record<string, string> = {
   deleted: "The map was thrown away.",
@@ -108,7 +98,7 @@ export function registerMapPlansRoutes(
   config: ApiConfig,
   service: MapPlansService,
   taxonomy: PropPresentationTaxonomy,
-  { offered, inEveryRoom, placedProps, withRooms, town }: MapAnswers,
+  { offered, templates, inEveryRoom, placedProps, withRooms, town }: MapAnswers,
   /** Doors may lead to these too. */
   otherWorlds: () => Promise<readonly { address: string; name: string }[]> = async () => [],
   /** What staff turned off, renamed or moved on the pages for props and materials. */
@@ -121,7 +111,7 @@ export function registerMapPlansRoutes(
   soundscape?: SoundscapeRules["soundscape"],
 ): void {
   /** Each is offered until it has been opened once. */
-  const ours: readonly OurMap[] = [...offered, STARTER_TOWN];
+  const ours: readonly OurMap[] = offered;
   const readSheet = createSheetReader(config);
   const building = new Set<string>();
   const buildTarget: BuildTarget = {
@@ -132,7 +122,10 @@ export function registerMapPlansRoutes(
     appExternalUrl: config.appExternalUrl,
   };
 
-  const sendList = async (reply: FastifyReply, options: Omit<MapsPageOptions, "ours"> = {}) => {
+  const sendList = async (
+    reply: FastifyReply,
+    options: Omit<MapsPageOptions, "ours" | "templates"> = {},
+  ) => {
     const rows = await service.list();
     return reply.type("text/html").send(
       managerLayout(
@@ -140,6 +133,7 @@ export function registerMapPlansRoutes(
         "Maps",
         renderMapsPage(rows, {
           ...options,
+          templates,
           ours: ours.filter((map) => !rows.some(({ slug }) => slug === map.slug)),
         }),
         { current: "maps" },
@@ -165,6 +159,9 @@ export function registerMapPlansRoutes(
     // Where a new way is wanted, once the map it starts from is open.
     const leadTo = formValue(body["leadTo"]);
     const picked = ours.find((map) => map.slug === formValue(body["start"]));
+    if (formValue(body["start"]) && !picked) {
+      return sendList(reply.code(400), { error: "That map is not offered by this game." });
+    }
     if (picked) {
       plan = await picked.plan({
         road: wayOutTo(town),
@@ -174,8 +171,12 @@ export function registerMapPlansRoutes(
     } else {
       const name = (formValue(body["name"]) ?? "").trim();
       const [width, height] = [formValue(body["width"]) ?? "", formValue(body["height"]) ?? ""];
-      const start = startOf(formValue(body["base"]));
+      const start = formValue(body["base"]) ?? "empty";
       prefill = { name, width, height, start };
+      const template = templates.find(({ id }) => id === start);
+      if (start !== "empty" && !template) {
+        return sendList(reply.code(400), { prefill, error: "Choose a map to start with." });
+      }
       const fits = (value: string) => {
         const tiles = Number(value);
         return Number.isInteger(tiles) && tiles >= MAP_SIZE.min && tiles <= MAP_SIZE.max;
@@ -191,12 +192,9 @@ export function registerMapPlansRoutes(
       }
       const hasTown = (await service.rooms()).some(({ path }) => path === town);
       const road = hasTown ? wayOutTo(town) : undefined;
-      plan =
-        start === "street"
-          ? starterStreetPlan(name, road)
-          : start === "town"
-            ? { ...withWayOut(starterTownPlan(), road, STARTER_TOWN_EXIT), name }
-            : withWayOut(blankPlan(name, Number(width), Number(height)), road);
+      plan = template
+        ? { ...(await template.plan({ name, road })), name }
+        : withWayOut(blankPlan(name, Number(width), Number(height)), road);
       slug = slugFor(name);
       if (slug === townSlug()) {
         return sendList(reply.code(409), {

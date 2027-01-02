@@ -27,7 +27,8 @@ Everything is in tiles, x to the right and y down.
 - `spawn` is where people arrive. `areas` are the places where something happens.
 - `rooms` are the insides, each with its own walls, floor, door, tables and pieces.
 
-`packages/api/src/map-templates/starter-town.ts` is a whole town written this way.
+Anytown owns the starter plans. A game can offer its plans and repeatable editor templates through
+the [typed map contract](a-game.md#maps-and-editor-templates).
 
 ### Homes and shops
 

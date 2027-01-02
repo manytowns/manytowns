@@ -5,24 +5,14 @@ import type { ApiConfig } from "../../config.ts";
 import { WORLD_TIME_ZONE } from "../../../../spatial-bot/src/npc-schedule.ts";
 import { esc } from "../_layout.ts";
 import type { MapPlanRow } from "./map-plans.ts";
+import type { MapTemplate } from "../../game/maps.ts";
 import { openingAsks } from "./map-rooms.ts";
-
-/** What a new map can begin as. */
-const STARTS = [
-  { value: "street", name: "A small street", about: "A road, three houses and trees" },
-  { value: "town", name: "A copy of the starter town", about: "Six buildings with rooms inside" },
-  { value: "empty", name: "Empty ground", about: "Nothing but grass" },
-] as const;
-export type MapStart = (typeof STARTS)[number]["value"];
-/** The start a form names. One without a choice, from before there was one, is empty ground. */
-export const startOf = (value: string | undefined): MapStart =>
-  STARTS.find((start) => start.value === value)?.value ?? "empty";
 
 export interface NewMapPrefill {
   name?: string;
   width?: string;
   height?: string;
-  start?: MapStart;
+  start?: string;
 }
 
 export interface MapsPageOptions {
@@ -31,6 +21,7 @@ export interface MapsPageOptions {
   prefill?: NewMapPrefill;
   /** Maps we drew that nobody has opened here yet. */
   ours: readonly { slug: string; label: string }[];
+  templates?: readonly Pick<MapTemplate, "id" | "name" | "about">[];
 }
 
 const when = new Intl.DateTimeFormat("en-US", {
@@ -104,6 +95,11 @@ function actions(row: MapPlanRow): string {
 
 export function renderMapsPage(rows: readonly MapPlanRow[], options: MapsPageOptions): string {
   const { prefill = {} } = options;
+  const templates = options.templates ?? [];
+  const starts = [...templates, { id: "empty", name: "Empty ground", about: "Nothing but grass" }];
+  const selected = starts.some(({ id }) => id === prefill.start)
+    ? prefill.start
+    : (templates[0]?.id ?? "empty");
   const size = (name: "width" | "height", label: string, value: string) =>
     `<label class="field map-size"><span class="flabel">${label}</span><input type="number" name="${name}" min="${MAP_SIZE.min}" max="${MAP_SIZE.max}" value="${esc(prefill[name] ?? value)}" required></label>`;
   const table = rows.length
@@ -124,16 +120,18 @@ export function renderMapsPage(rows: readonly MapPlanRow[], options: MapsPageOpt
   <p class="dim">Draw a whole map here: ground, trees, buildings, walls, and ways in and out. A map saves by itself, which changes nothing in the game. A map put in the game is for staff only until you open it to players.</p>
   ${table}
   <div class="section-head"><h2>New map</h2></div>
-  <style>.map-start label{display:block;padding:.35rem 0}form:has([value="street"]:checked,[value="town"]:checked) .map-size{display:none}</style>
+  <style>.map-start label{display:block;padding:.35rem 0}form:has([name="base"][data-template]:checked) .map-size{display:none}</style>
   <form method="post" action="/manager/maps" class="fields local-character-form">
     <label class="field"><span class="flabel">Name</span><input name="name" value="${esc(prefill.name ?? "")}" maxlength="60" required></label>
-    <fieldset class="field map-start" style="border:0;padding:0;margin:0"><legend class="flabel">Start with</legend>${STARTS.map(
-      ({ value, name, about }) =>
-        `<label><input type="radio" name="base" value="${value}"${value === (prefill.start ?? "street") ? " checked" : ""}> ${name}. <span class="dim">${about}.</span></label>`,
-    ).join("")}</fieldset>
+    <fieldset class="field map-start" style="border:0;padding:0;margin:0"><legend class="flabel">Start with</legend>${starts
+      .map(
+        ({ id, name, about }) =>
+          `<label><input type="radio" name="base" value="${esc(id)}"${id !== "empty" ? " data-template" : ""}${id === selected ? " checked" : ""}> ${esc(name)}. <span class="dim">${esc(about)}.</span></label>`,
+      )
+      .join("")}</fieldset>
     ${size("width", "Tiles across", "80")}
     ${size("height", "Tiles down", "60")}
-    <p class="dim map-size">A person stands on one tile. The starter town is 54 by 38, and a large town about 120 by 88.</p>
+    <p class="dim map-size">A person stands on one tile. Choose how much ground you need.</p>
     <div class="actions"><button class="btn-primary" type="submit">Start the map</button></div>
   </form>
   ${options.ours.length ? `<div class="section-head"><h2>Maps that came with the game</h2><p>Open one to change it. Players see nothing of it until you put it in the game.</p></div>` : ""}

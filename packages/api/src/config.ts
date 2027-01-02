@@ -456,7 +456,7 @@ export function loadConfig(
     authentikPublicUrl: env.AUTHENTIK_PUBLIC_URL
       ? publicAuthentikOrigin(env.AUTHENTIK_PUBLIC_URL)
       : undefined,
-    startRoomUrl: env.START_ROOM_URL ?? "/~/built/starter-town/starter-town.wam",
+    startRoomUrl: env.START_ROOM_URL ?? "/~/built/town/town.wam",
     brandName: "Manytowns",
     brandTagline: env.BRAND_TAGLINE ?? "Character Hub",
     showPoweredBy: loadShowPoweredBy(env),

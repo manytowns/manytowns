@@ -10,7 +10,7 @@ import { loadWorldPropManifest } from "../../src/asset-registry/prop-manifest.ts
 import { loadPropPresentationTaxonomy } from "../../src/asset-registry/prop-taxonomy.ts";
 import { READY_SHAPES, readyBuilding } from "@manytowns/wa-maps/src/plan/ready-shapes.ts";
 import { builtMapPath } from "@manytowns/wa-maps/src/plan/bundle.ts";
-import { STARTER_TOWN_SLUG } from "../../src/map-templates/starter-town.ts";
+import { withWayOut } from "../../src/map-templates/with-way-out.ts";
 import { mapAnswers } from "../../src/game/maps.ts";
 import { loadMapMakerChoices } from "../../src/routes/manager/map-maker-choices.ts";
 import type { MapPageConfig } from "../../src/routes/manager/map-plans-page.ts";
@@ -31,8 +31,24 @@ export function registerMapMakerCases() {
       new URL("prop-presentation-taxonomy.json", made),
     );
     const maps = {
-      ...mapAnswers(undefined, { town: builtMapPath(STARTER_TOWN_SLUG) }),
+      ...mapAnswers(undefined, { town: builtMapPath("town") }),
+      templates: [
+        {
+          id: "small",
+          name: "Small ground",
+          about: "A small test plan",
+          plan: ({ name, road }: { name: string; road?: string }) =>
+            withWayOut(blankPlan(name, 24, 20), road),
+        },
+        {
+          id: "wide",
+          name: "Wide ground",
+          about: "A wider test plan",
+          plan: async ({ name }: { name: string }) => blankPlan(name, 32, 20),
+        },
+      ],
       offered: [
+        { slug: "town", label: "Open town", plan: () => blankPlan("Town", 30, 20) },
         { slug: "mill", label: "Open the mill as a map", plan: () => blankPlan("Mill", 30, 20) },
       ],
     };
@@ -129,16 +145,16 @@ export function registerMapMakerCases() {
       return JSON.parse(/id="map-config">(.*?)<\/script>/su.exec(body)![1]!) as MapPageConfig;
     }
 
-    it("starts a map as a street, a copy of the starter town, or empty ground", async () => {
-      const street = await open((await start({ name: "Harbor", base: "street" })).at);
-      expect(street.plan).toMatchObject({ name: "Harbor", width: 40 });
-      expect(street.plan.areas.at(-1)?.exit?.url).toContain(maps.town);
+    it("starts maps from game templates or empty ground", async () => {
+      const small = await open((await start({ name: "Field", base: "small" })).at);
+      expect(small.plan).toMatchObject({ name: "Field", width: 24 });
+      expect(small.plan.areas.at(-1)?.exit?.url).toContain(maps.town);
 
-      const copy = await open((await start({ name: "Second town", base: "town" })).at);
-      expect(copy.plan).toMatchObject({ name: "Second town", width: 54 });
+      const wide = await open((await start({ name: "Wide field", base: "wide" })).at);
+      expect(wide.plan).toMatchObject({ name: "Wide field", width: 32, areas: [] });
 
       const size = { width: "30", height: "20" };
-      const empty = await open((await start({ name: "Field", base: "empty", ...size })).at);
+      const empty = await open((await start({ name: "Ground", base: "empty", ...size })).at);
       expect(empty.plan).toMatchObject({ width: 30, buildings: [] });
       // As a form from before there was a choice.
       const before = await open((await start({ name: "Meadow", ...size })).at);
@@ -249,12 +265,10 @@ export function registerMapMakerCases() {
     });
 
     it("leads from the town to a new map, and knows when it does", async () => {
-      const { at } = await start({ name: "Pier", base: "street" });
+      const { at } = await start({ name: "Pier", base: "small" });
       const pier = await open(at);
       expect(pier.firstSteps).toBeTruthy();
-      const way = pier.fromMaps!.find(
-        (source) => "start" in source && source.start === STARTER_TOWN_SLUG,
-      ) as {
+      const way = pier.fromMaps!.find((source) => "start" in source && source.start === "town") as {
         leads: boolean;
         start: string;
         leadTo: string;
@@ -283,8 +297,8 @@ export function registerMapMakerCases() {
     });
 
     it("draws a way from any other map and recognizes ways outdoors or inside rooms", async () => {
-      const destination = await open((await start({ name: "Garden", base: "street" })).at);
-      const source = await open((await start({ name: "Market", base: "street" })).at);
+      const destination = await open((await start({ name: "Garden", base: "small" })).at);
+      const source = await open((await start({ name: "Market", base: "small" })).at);
       const page = await open(`/maps/${destination.id}`);
       const way = page.fromMaps!.find((other) => other.name === "Market")!;
       expect(way).toEqual({
@@ -318,7 +332,7 @@ export function registerMapMakerCases() {
     });
 
     it("offers an unopened game map once, then offers its saved copy", async () => {
-      const target = await open((await start({ name: "Orchard", base: "street" })).at);
+      const target = await open((await start({ name: "Orchard", base: "small" })).at);
       const way = target.fromMaps!.find((source) => source.name === "Mill")!;
       expect(way).toEqual({ name: "Mill", leads: false, start: "mill", leadTo: target.id });
       if (!("start" in way)) throw new Error("Expected an unopened source map");
@@ -344,7 +358,7 @@ export function registerMapMakerCases() {
       };
       const kept = await post("/maps/shapes", { name: " Watchtower ", building, pieces: [] });
       expect(kept).toMatchObject({ status: 200, name: "Watchtower", pieces: [] });
-      const { at } = await start({ name: "With a tower", base: "street" });
+      const { at } = await start({ name: "With a tower", base: "small" });
       expect((await open(at)).shapes).toMatchObject([
         { id: kept.id, name: "Watchtower", building: { width: building.width } },
       ]);
@@ -368,7 +382,7 @@ export function registerMapMakerCases() {
     });
 
     it("leaves out what staff turned off, and calls things what they call them", async () => {
-      const { at } = await start({ name: "Shelves", base: "street" });
+      const { at } = await start({ name: "Shelves", base: "small" });
       const before = await open(at);
       const [off, renamed, retired] = taxonomy.items.filter(({ manifestKey }) =>
         before.shelves.some(({ pieces }) => pieces.includes(manifestKey.split(":").at(-1)!)),

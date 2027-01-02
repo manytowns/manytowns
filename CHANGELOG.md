@@ -6,6 +6,10 @@ What changed for people who play or run a game, newest first.
 
 ### Changed
 
+- **Town plans belong to the game.** The engine no longer supplies a starter town or street. Games
+  that imported those factories must keep their plans locally and set their arrival address.
+  `maps.templates` supplies repeatable editor starts; without it the editor offers empty ground.
+  Saved maps and their rooms stay as they are. See [the game map contract](docs/a-game.md#maps-and-editor-templates).
 - **To update:** the database stays as it is, and no map has to be built again. A game with Anytown's `start.sh` and
   `docker-compose.blank.yml`, or with the light world, has nothing to do for sign-in.
 - **A game that leaves `docker-compose.blank.yml` out** makes its sign-in containers anew, so that they read the new list

@@ -7,7 +7,7 @@ it. Fonts and icons are in `THIRD-PARTY-NOTICES.txt`.
 
 ## Maps and props
 
-The map maker is built with these sets, and the starter town draws on them. We changed colors, cut
+The map maker is built with these sets. Games can draw on them too. We changed colors, cut
 pieces out and joined them. Our changed versions of CC BY-SA art, and pictures of the map, are
 shared under CC BY-SA 4.0.
 
@@ -68,7 +68,7 @@ rearranged them. The artists named here made them.
 
 The names are everybody in the credits file that comes with each set, with the artists of the older sets
 it was made from. Those files say who made which part. A site's map build puts them out beside the art
-(`packages/wa-maps/src/attribution.ts`), and the starter town's are in `assets/map-sheets/credits`. Keep
+(`packages/wa-maps/src/attribution.ts`); the shared map sheets' are in `assets/map-sheets/credits`. Keep
 them there.
 
 `packages/api/src/routes/manager/material-swatches.generated.ts` also holds a picture of these roofs,

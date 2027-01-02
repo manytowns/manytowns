@@ -545,7 +545,7 @@ describe("map manager routes", () => {
       ...staff,
       method: "POST",
       url: "/manager/maps",
-      payload: { name: "Saved twice", base: "street" },
+      payload: { name: "Saved twice", base: "empty", width: "30", height: "20" },
     });
     const url = String(started.headers.location);
     const page = await app.inject({ ...staff, method: "GET", url });

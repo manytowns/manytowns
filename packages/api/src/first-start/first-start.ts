@@ -23,7 +23,7 @@ import {
 import { createNpcScenarioAdminService } from "../routes/manager/npc-scenarios.ts";
 
 export interface FirstTown {
-  /** Its address, such as "starter-town". */
+  /** Its address, such as "town". */
   slug: string;
   plan: MapPlan;
   greeter?: Greeter;
