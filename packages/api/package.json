@@ -14,7 +14,9 @@
     "room-manifest:activate": "tsx src/registry/manifest-activation-cli.ts",
     "gen:material-swatches": "tsx ../wa-maps/tools/generate-material-swatches.ts",
     "check:material-swatches": "tsx ../wa-maps/tools/generate-material-swatches.ts --check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "start:coordinator": "tsx src/coordinator/main.ts",
+    "db:start:coordinator": "tsx src/coordinator/start-database.ts"
   },
   "dependencies": {
     "@manytowns/db": "workspace:*",

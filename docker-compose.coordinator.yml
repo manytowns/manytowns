@@ -1,0 +1,84 @@
+# Standalone file, never an overlay on the town stack. This host keeps only a
+# directory. Existing HTTPS/Authentik ingress forwards to the loopback binding.
+services:
+  coordinator-db:
+    image: postgres:17-alpine
+    labels:
+      ao.session: ${AO_SESSION_ID:-}
+    environment:
+      POSTGRES_DB: coordinator
+      POSTGRES_USER: coordinator_owner
+      POSTGRES_PASSWORD: ${COORDINATOR_DB_PASSWORD:?set the coordinator migration-owner password}
+    volumes:
+      - coordinator-db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U coordinator_owner -d coordinator]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [data]
+    restart: unless-stopped
+
+  coordinator-init:
+    image: ${COORDINATOR_IMAGE:-manytowns-coordinator:local}
+    build:
+      context: .
+      dockerfile: packages/api/coordinator.Dockerfile
+    labels:
+      ao.session: ${AO_SESSION_ID:-}
+    environment:
+      DATABASE_URL: postgres://coordinator_owner:${COORDINATOR_DB_PASSWORD}@coordinator-db:5432/coordinator
+      PLATFORM_API_DB_PASSWORD: ${COORDINATOR_API_DB_PASSWORD:?set a distinct runtime database password}
+    command:
+      [
+        sh,
+        -c,
+        "pnpm --filter @manytowns/api db:start:coordinator && pnpm --filter @manytowns/db db:configure-runtime-roles",
+      ]
+    depends_on:
+      coordinator-db:
+        condition: service_healthy
+    networks: [data]
+    restart: "no"
+
+  coordinator:
+    image: ${COORDINATOR_IMAGE:-manytowns-coordinator:local}
+    labels:
+      ao.session: ${AO_SESSION_ID:-}
+    init: true
+    environment:
+      DATABASE_URL: postgres://manytowns_api_login:${COORDINATOR_API_DB_PASSWORD}@coordinator-db:5432/coordinator
+      COORDINATOR_PUBLIC_URL: ${COORDINATOR_PUBLIC_URL:?set the public coordinator origin}
+      PROXY_ASSERTION_TOKEN: ${PROXY_ASSERTION_TOKEN:?set the trusted ingress assertion}
+      PLATFORM_ADMIN_EMAILS: ${PLATFORM_ADMIN_EMAILS:-}
+      BRAND_NAME: ${BRAND_NAME:-Manytowns}
+    ports:
+      - 127.0.0.1:${COORDINATOR_PORT:-3100}:3000
+    depends_on:
+      coordinator-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          'fetch("http://127.0.0.1:3000/healthz").then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [edge, data]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+networks:
+  edge:
+  data:
+    internal: true
+
+volumes:
+  coordinator-db:

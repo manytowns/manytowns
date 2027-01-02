@@ -200,6 +200,8 @@ page at `/about` still names it.
 
 ## Other worlds
 
+To host the directory without running a playable town, see [A directory without a town](coordinator.md).
+
 A player can walk from your world into one that somebody else hosts, and back. Each side decides for itself, on
 **Other worlds** on the staff pages:
 
