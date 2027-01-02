@@ -6,12 +6,11 @@
  */
 import type { FastifyInstance } from "fastify";
 import { asc, schema, sql, type Db } from "@manytowns/db";
-import type { ApiConfig } from "../config.ts";
 import type { Found, WorldListKeeper } from "../crossing/listed.ts";
 import { sendFile, type Kind } from "../setting-files.ts";
 import { readSettingPageProfile } from "../setting-page-profile.ts";
 import { esc } from "./_layout.ts";
-import { sendPublicPage } from "./public-page.ts";
+import { sendPublicPage, type DirectoryConfig } from "./public-page.ts";
 import { settingPage } from "./setting-page.ts";
 import { settingAppearance, settingFonts, settingNotice } from "./setting-presentation.ts";
 
@@ -142,7 +141,7 @@ const settingCard = (setting: Setting): string => {
 
 export function registerWorldListRoutes(
   app: FastifyInstance,
-  config: ApiConfig,
+  config: DirectoryConfig,
   db: Db,
   keeper: WorldListKeeper,
 ): void {

@@ -4,7 +4,6 @@
  */
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { eq, schema, type Db } from "@manytowns/db";
-import type { ApiConfig } from "../../config.ts";
 import {
   QUIET_MS,
   type ListedWorld,
@@ -30,8 +29,7 @@ import {
 import { esc } from "../_layout.ts";
 import { listSettings, LOCK_WORDS, type Setting } from "../world-lists.ts";
 import { isSetting } from "../world.ts";
-import { managerActor } from "./npc-runtimes-routes.ts";
-import { managerLayout, managerPageMessage } from "./pages.ts";
+import { managerLayout, managerPageMessage, type ManagerPageConfig } from "./pages.ts";
 
 const BASE = "/manager/world-list";
 const STANDINGS: readonly { standing: Standing; label: string }[] = [
@@ -224,7 +222,7 @@ const worldRow = (world: ListedWorld, hasSetting: boolean, now: number): string 
 
 export function registerWorldListManagerRoutes(
   app: FastifyInstance,
-  config: ApiConfig,
+  config: ManagerPageConfig,
   db: Db,
   keeper: WorldListKeeper,
 ): void {
@@ -240,7 +238,7 @@ export function registerWorldListManagerRoutes(
     const now = Date.now();
     const asked = settings.find((one) => one.setting === (said.typed?.changes ?? said.change));
     const typed = said.typed ?? (asked ? typedOf(asked) : NEW);
-    const body = `<p><a class="mini-link" href="/manager/other-worlds">← Other worlds</a></p>
+    const body = `<p><a class="mini-link" href="${config.coordinationOnly ? "/manager/" : "/manager/other-worlds"}">← Other worlds</a></p>
     ${said.notice ? `<p class="ok-note">${esc(said.notice)}</p>` : ""}
     ${said.error ? `<p class="err-note" role="alert">${esc(said.error)}</p>` : ""}
     <div class="section-head"><h2>${setting ? `Worlds in ${esc(setting)}` : "Worlds without a setting"}</h2>
@@ -288,7 +286,7 @@ export function registerWorldListManagerRoutes(
   const go = (reply: FastifyReply, done: string) =>
     reply.header("Cache-Control", "no-store").code(303).redirect(`${BASE}?done=${done}`);
   const log = (request: FastifyRequest, about: object, what: string) =>
-    request.log.info({ actorPlayerId: managerActor(request).id, ...about }, what);
+    request.log.info({ actorPlayerId: request.staffPlayer!.id, ...about }, what);
 
   app.get<{ Querystring: { done?: string; change?: string } }>(
     "/world-list",
