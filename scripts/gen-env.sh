@@ -83,8 +83,8 @@ AUTHENTIK_EMAIL__FROM=
 # ── The game (rpgjs/) ──
 # Seals the cookie that says who signed in.
 PLAY_SECRET_KEY=$(rand 48)
-# Entry room.
-START_ROOM_URL=/~/built/starter-town/starter-town.wam
+# The game supplies its entry room. The engine has no town of its own.
+START_ROOM_URL=
 MAP_STORAGE_AUTHENTICATION_TOKEN=$(rand 40)
 REGISTRY_ACTIVATION_TOKEN=$(rand 48)
 ASSET_POLICY_INTERNAL_TOKEN=$(rand 48)

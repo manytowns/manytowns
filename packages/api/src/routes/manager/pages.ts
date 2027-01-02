@@ -2,8 +2,12 @@ import { existsSync } from "node:fs";
 
 import type { ApiConfig } from "../../config.ts";
 import type { ManifestActivationResult } from "../../registry/manifest-activation.ts";
-import { esc, layout, type LayoutOptions } from "../_layout.ts";
+import { esc, layout, type LayoutOptions, type PageConfig } from "../_layout.ts";
 import type { ManagerHub, ManagerRoom, ManagerWorld } from "./registry.ts";
+
+export type ManagerPageConfig = PageConfig &
+  Pick<ApiConfig, "setting" | "worldLists"> &
+  Partial<Pick<ApiConfig, "releaseFlags">>;
 
 export type ManagerSection =
   | "rooms"
@@ -188,7 +192,7 @@ export function renderManagerNav(current?: ManagerSection, showSettingInquiries 
  * BEFORE staff draft a change, not after they hit submit. Sync flag-file
  * stat: the flags dir is a read-only bind mount whose only writer is the
  * deploy pipeline, and a missing file is the normal (unfrozen) state. */
-export function renderFreezeBanner(config: ApiConfig): string {
+export function renderFreezeBanner(config: ManagerPageConfig): string {
   // Partial configs (render harness, page-contract tests) carry no
   // releaseFlags section; absent config reads as "not frozen", matching the
   // documented missing-file semantics of the flags directory.
@@ -198,7 +202,7 @@ export function renderFreezeBanner(config: ApiConfig): string {
 }
 
 export function managerLayout(
-  config: ApiConfig,
+  config: ManagerPageConfig,
   title: string,
   body: string,
   options: ManagerLayoutOptions = {},
@@ -207,7 +211,7 @@ export function managerLayout(
   return layout(
     config,
     title,
-    `${renderFreezeBanner(config)}${sectionNav ? renderManagerNav(current, !config.setting && config.worldLists?.keepsList === true) : ""}${body}`,
+    `${renderFreezeBanner(config)}${config.coordinationOnly ? '<nav aria-label="Manage"><a href="/manager/world-list">Directory</a> · <a href="/manager/setting-inquiries">Setting inquiries</a></nav>' : sectionNav ? renderManagerNav(current, !config.setting && config.worldLists?.keepsList === true) : ""}${body}`,
     {
       ...layoutOptions,
       width: "admin",
@@ -505,12 +509,12 @@ export function renderManifestReport(r: ManifestActivationResult): string {
   ${orphans}`;
 }
 
-export function pageMessage(config: ApiConfig, title: string, message: string): string {
+export function pageMessage(config: ManagerPageConfig, title: string, message: string): string {
   return layout(config, title, `<p class="notes">${esc(message)}</p>`);
 }
 
 export function managerPageMessage(
-  config: ApiConfig,
+  config: ManagerPageConfig,
   title: string,
   message: string,
   current: ManagerSection,

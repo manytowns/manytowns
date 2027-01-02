@@ -6,12 +6,11 @@
  */
 import type { FastifyInstance } from "fastify";
 import { asc, schema, sql, type Db } from "@manytowns/db";
-import type { ApiConfig } from "../config.ts";
 import type { Found, WorldListKeeper } from "../crossing/listed.ts";
 import { sendFile, type Kind } from "../setting-files.ts";
 import { readSettingPageProfile } from "../setting-page-profile.ts";
 import { esc } from "./_layout.ts";
-import { sendPublicPage } from "./public-page.ts";
+import { sendPublicPage, type DirectoryConfig } from "./public-page.ts";
 import { settingPage } from "./setting-page.ts";
 import { settingAppearance, settingFonts, settingNotice } from "./setting-presentation.ts";
 
@@ -74,13 +73,13 @@ const SETTINGS_STYLE = `<style>
   .setting h3.words{flex:1 1 0;font:400 clamp(2rem,7cqw,3.4rem)/1 var(--font-display);color:var(--do-amber)}
   .setting h3 img{display:block;image-rendering:auto;width:100%;height:auto;max-height:14rem;object-fit:contain;object-position:left}
   .setting h3 a{display:block;color:inherit}
-  .sign{position:relative;flex:0 1 19rem;box-sizing:border-box;padding:1.75rem 1.75rem 1.5rem;text-align:center;font-size:1.0625rem;line-height:1.35;
+  .sign{position:relative;flex:0 1 19rem;min-width:0;box-sizing:border-box;padding:1.75rem 1.75rem 1.5rem;text-align:center;font-size:1.0625rem;line-height:1.35;
     background:color-mix(in srgb,var(--do-black) 90%,transparent);border:1px solid var(--do-line);border-radius:8px}
   .sign p{margin:0 0 .5rem;text-wrap:balance;overflow-wrap:anywhere}
   .sign p+p{font-size:.875rem}
   .sign .coming{display:inline-block;margin-top:.35rem;font-size:1.25rem;line-height:1;color:var(--do-amber)}
   .sign .stamp{padding:.5rem .7rem .3rem;text-transform:uppercase;letter-spacing:.06em;border:3px double currentColor;rotate:-3deg}
-  .sign .site{margin:.9rem 0 0;font-size:.875rem}
+  .sign .site{margin:.9rem 0 0;font-size:.875rem;overflow-wrap:break-word}
   .sign .btn{margin:.35rem 0 .75rem}
   .sign.own{color:var(--ink);background:none;border:0 solid transparent;border-radius:0;border-image:var(--panel) 33.3334% fill/32px/0 stretch}
   .sign.own .coming{color:var(--mark)}
@@ -95,6 +94,10 @@ const SETTINGS_STYLE = `<style>
   /* The panel covers the middle here, so the picture moves over: its middle shows beside the panel. */
   @container setting (min-width:640px) and (max-width:899px){
     .setting:not(.plain){background-position:0 0,63% 50%,63% 50%}
+  }
+  /* Keep a supplied foreground beside the panel on wider cards too. */
+  @container setting (min-width:900px){
+    .setting.layered{background-position:0 0,63% 50%,63% 50%}
   }
   @container setting (max-width:639px){
     .setting{flex-direction:column;gap:0;min-height:0;padding:1rem 1rem 2.5rem;
@@ -115,7 +118,7 @@ const SETTINGS_STYLE = `<style>
  */
 const settingCard = (setting: Setting): string => {
   const { name, about, site, siteWords, notice, look } = setting;
-  const { home, scene, logo, panel, post, style, fontName } = settingAppearance(setting);
+  const { home, scene, front, logo, panel, post, style, fontName } = settingAppearance(setting);
   const detail = `/settings/${setting.setting}`;
   const font = fontName ? ` style="font-family:'${fontName}',var(--font-body)"` : "";
   const sign = `<div class="sign${panel ? " own" : ""}${panel && post ? " posts" : ""}"${look.isFontForMark ? "" : font}>
@@ -132,17 +135,17 @@ const settingCard = (setting: Setting): string => {
       }${
         // It names the website, so that nobody takes it for a way into the game.
         site && siteWords
-          ? `<p class="site"><a href="${esc(site)}" rel="noopener">${esc(siteWords)}</a><br>${esc(new URL(site).host.replace(/^www\./u, ""))}</p>`
+          ? `<p class="site"><a href="${esc(site)}" rel="noopener">${esc(siteWords)}</a><br>${esc(new URL(site).host.replace(/^www\./u, "")).replace(/\.(?=[^.]+\.)/gu, ".<wbr>")}</p>`
           : ""
       }</div>`;
-  return `<li><section id="setting-${esc(setting.setting)}" class="setting${scene ? "" : " plain"}" style="${style}">
+  return `<li><section id="setting-${esc(setting.setting)}" class="setting${scene ? "" : " plain"}${front ? " layered" : ""}" style="${style}">
     ${logo ? `<h3><a href="${detail}"><img src="${esc(logo)}" alt="${esc(name)}" width="352"></a></h3>` : `<h3 class="words"><a href="${detail}">${esc(name)}</a></h3>`}
     ${sign}</section>${settingNotice(notice, name)}</li>`;
 };
 
 export function registerWorldListRoutes(
   app: FastifyInstance,
-  config: ApiConfig,
+  config: DirectoryConfig,
   db: Db,
   keeper: WorldListKeeper,
 ): void {

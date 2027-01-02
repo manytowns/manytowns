@@ -167,6 +167,8 @@ What changed for people who play or run a game, newest first.
 
 ### Fixed
 
+- On small screens, the look editor keeps section and action names readable, with buttons easier to tap on phones.
+- Unsaved home names and shop offers survive changes to access, signs and keys. Saving one field keeps other drafts.
 - A look guide with a `defaultTint` and no `allowedTints` starts people with that skin. They got "amber".
 
 - In a fresh copy, `regen-assets.py` stopped halfway for a missing file. It now stops at once and names the command to run

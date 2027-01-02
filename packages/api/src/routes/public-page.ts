@@ -5,7 +5,10 @@
 import type { FastifyReply } from "fastify";
 import type { ApiConfig } from "../config.ts";
 import { THEME_URL } from "../theme.ts";
-import { esc, layout } from "./_layout.ts";
+import { esc, layout, type PageConfig } from "./_layout.ts";
+
+export type DirectoryConfig = PageConfig &
+  Pick<ApiConfig, "appExternalUrl" | "setting" | "worldLists" | "hasAboutPage">;
 
 type PublicPath = "/about" | "/settings" | "/worlds";
 
@@ -89,7 +92,7 @@ const WITH_ADDRESSES = ["<!--email_off-->", "<!--/email_off-->"] as const;
 /** Between two parts of a page. */
 export const SEAM = `<div class="seam"></div>`;
 
-export function sendPublicPage(reply: FastifyReply, config: ApiConfig, page: PublicPage) {
+export function sendPublicPage(reply: FastifyReply, config: DirectoryConfig, page: PublicPage) {
   const {
     path,
     title,
