@@ -1,13 +1,13 @@
-import type { BuildingRecord } from "../../packs/building-bands.ts";
-import { PACK_LPCT_ROOFS, PACK_LPCT_VICTORIAN } from "../../packs/lpc-imported.ts";
-import { LPCR_TERRAIN_COLOR, PACK_LPCR_TERRAIN } from "../../packs/lpc-revised.ts";
-import { LPCR_ROOFING_PACKS } from "../../packs/lpcr-roofing.ts";
-import { applyBuildingRecords } from "../builder/apply-building-record.ts";
-import { RoomBuilder } from "../builder.ts";
-import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../synthetic-pack.ts";
-import type { TmjMap } from "../tmj.ts";
-import type { WamEntityCollection, WamFile } from "../wam.ts";
-import { areaProps, buildWam } from "../wam.ts";
+import type { BuildingRecord } from "../../../../packs/building-bands.ts";
+import { PACK_LPCT_ROOFS, PACK_LPCT_VICTORIAN } from "../../../../packs/lpc-imported.ts";
+import { LPCR_TERRAIN_COLOR, PACK_LPCR_TERRAIN } from "../../../../packs/lpc-revised.ts";
+import { LPCR_ROOFING_PACKS } from "../../../../packs/lpcr-roofing.ts";
+import { applyBuildingRecords } from "../../../../src/builder/apply-building-record.ts";
+import { RoomBuilder } from "../../../../src/builder.ts";
+import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../../../../src/synthetic-pack.ts";
+import type { TmjMap } from "../../../../src/tmj.ts";
+import type { WamEntityCollection, WamFile } from "../../../../src/wam.ts";
+import { areaProps, buildWam } from "../../../../src/wam.ts";
 
 // A 3x2 grid of claimable building plots. Each plot's top-left tile +
 // its size; sand-floored on a dirt aisle so plots read clearly.

@@ -23,8 +23,8 @@ import {
 import { cellKey } from "../../src/interiors/lpc-wall-plan.ts";
 import { lpcWallMaterialById } from "../../src/interiors/lpc-wall-materials.ts";
 import { stampLpcRoom, type LpcRoomShell } from "../../src/interiors/lpc-wall-paint.ts";
-import { shelterV2CandidatePropPacksV1 } from "../../src/lowering/shelter-v2-candidate-compatibility.ts";
-import { createShelterV2CandidateRoomSpecV1 } from "../../src/spec/current-shelter-v2-candidate.ts";
+import { shelterV2CandidatePropPacksV1 } from "../../test/fixtures/shelter/source/shelter-v2-candidate-compatibility.ts";
+import { createShelterV2CandidateRoomSpecV1 } from "../../test/fixtures/shelter/source/current-shelter-v2-candidate.ts";
 import type { MapIRV1 } from "../../src/spec/map-ir.ts";
 import { materializeRoomSpecV1 } from "../../src/spec/materialize-room-spec.ts";
 import { RECT_ROOM_SHELL_PREFAB_V1 } from "../../src/spec/rect-room-shell-prefab.ts";

@@ -1,5 +1,5 @@
-import { cellMaskFromPoints, type CellMaskFrameV1 } from "./cell-mask.ts";
-import { parseRoomSpecV1, type RoomSpecV1 } from "./room-spec.ts";
+import { cellMaskFromPoints, type CellMaskFrameV1 } from "../../../../src/spec/cell-mask.ts";
+import { parseRoomSpecV1, type RoomSpecV1 } from "../../../../src/spec/room-spec.ts";
 
 export const SHELTER_ROOM_ID = "interiors/shelter" as const;
 export const SHELTER_WAM_PATH = "maps/interiors/shelter.wam" as const;

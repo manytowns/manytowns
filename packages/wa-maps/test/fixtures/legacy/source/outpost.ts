@@ -3,20 +3,20 @@ import {
   LPCU_PROP_PREFABS,
   PACK_LPCT_ROOFS,
   PACK_LPCU_PROPS,
-} from "../../packs/lpc-imported.ts";
+} from "../../../../packs/lpc-imported.ts";
 import {
   LPCR_BUILDING_KIT,
   LPCR_TERRAIN_COLOR,
   LPCR_WALL,
   PACK_LPCR_BUILDINGS,
   PACK_LPCR_TERRAIN,
-} from "../../packs/lpc-revised.ts";
-import { PROP_PACKS, PROPS } from "../../packs/prop-prefabs.ts";
-import { RoomBuilder } from "../builder.ts";
-import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../synthetic-pack.ts";
-import type { TmjMap } from "../tmj.ts";
-import type { WamEntityCollection, WamFile } from "../wam.ts";
-import { areaProps, buildWam } from "../wam.ts";
+} from "../../../../packs/lpc-revised.ts";
+import { PROP_PACKS, PROPS } from "../../../../packs/prop-prefabs.ts";
+import { RoomBuilder } from "../../../../src/builder.ts";
+import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../../../../src/synthetic-pack.ts";
+import type { TmjMap } from "../../../../src/tmj.ts";
+import type { WamEntityCollection, WamFile } from "../../../../src/wam.ts";
+import { areaProps, buildWam } from "../../../../src/wam.ts";
 
 /**
  * Scrap-yard outpost — the proof map, all LPC

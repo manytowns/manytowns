@@ -10,10 +10,7 @@ import type { processAtlases } from "./process-atlases.ts";
 import { AUTHOR_TILE_PX, WORLD_DOWNSCALE, WORLD_TILE_PX } from "./tile-size.ts";
 import { buildAntechamber, type AntechamberModule } from "./rooms/antechamber.ts";
 import { buildBlockout, type BlockoutSpec } from "./rooms/blockout.ts";
-import { buildHub } from "./rooms/hub.ts";
-import { buildOutpost } from "./rooms/outpost.ts";
 import type { BuildingRecord } from "../packs/building-bands.ts";
-import { buildBuildSandbox } from "./rooms/sandbox.ts";
 import { compileMap } from "./plan/compile-map.ts";
 import { townSlug, type MapPlan } from "./plan/map-plan.ts";
 import { buildHall, hallBays } from "./rooms/zoo/hall.ts";
@@ -102,9 +99,9 @@ export type GalleryLegend = Record<string, { n: number; id: string; proves: stri
  * Assemble every emitted room into `rooms[]`, validating each (assertRoomValid)
  * as it is built. Pure: builds tmj/wam OBJECTS, does no fs (the caller writes
  * dist/ and the zoo legend from the returned data) and does NOT run
- * assertExitsResolve (the caller does, once the set is complete). `legacy`
- * gates the hand-authored hub/outpost/primitive-gallery rooms; `blockoutSpec`,
- * when the caller loaded one, adds the walkable AI-concept blockout. Returns
+ * assertExitsResolve (the caller does, once the set is complete). The game owns
+ * all playable plans and receives the former `legacy` opt-in. Diagnostic rooms
+ * and a supplied blockout are emitted only with explicit `diagnostics`. Returns
  * the rooms, the module lobby (its door sensors feed the lobby script), and the
  * gallery legend.
  */
@@ -163,6 +160,8 @@ export function buildAllRooms(opts: {
   /** The lobby's doors and the rooms behind them (module-doors.ts). */
   modules: readonly AntechamberModule[];
   legacy: boolean;
+  /** Explicit development/test run. Never inferred from a game or local files. */
+  diagnostics?: boolean;
   blockoutSpec?: BlockoutSpec;
   /** Constructor building records by room path. The deploy
    * path loads these from the DB; a build with none is byte-identical. */
@@ -176,18 +175,18 @@ export function buildAllRooms(opts: {
   lobby: ReturnType<typeof buildModuleLobby>;
   galleryLegend: GalleryLegend;
 } {
-  const { playBaseUrl, mapsBaseUrl, viewerUrl, modules, legacy, blockoutSpec } = opts;
+  const { playBaseUrl, mapsBaseUrl, viewerUrl, modules, legacy, blockoutSpec, diagnostics = false } = opts;
   if (opts.game) useGameRooms(opts.game.inEveryRoom);
   const roomBuildings = opts.roomBuildings ?? {};
   const entityCollections = currentEntityCollections(playBaseUrl, mapsBaseUrl);
   const rooms: RoomOut[] = [];
 
-  {
+  if (diagnostics) {
     const { tmj, wam } = buildTestRoom(viewerUrl, entityCollections);
     assertRoomValid("test/generator-test", tmj, wam);
     rooms.push({ path: "test/generator-test", tmj, wam });
   }
-  {
+  if (diagnostics) {
     const { tmj, wam } = buildSpatialBotTestRoom({
       backUrl: "../lobby/module-lobby.wam",
       entityCollections,
@@ -196,36 +195,8 @@ export function buildAllRooms(opts: {
     rooms.push({ path: SPATIAL_BOT_TEST_ROOM_PATH, tmj, wam });
   }
 
-  // The player-building sandbox: six claimable personal-area plots on
-  // the full prop palette. Always shipped; overlay_policy=merge preserves claims
-  // and furnishings across releases. The map-storage fork makes per-plot editing grief-safe.
-  {
-    const { tmj, wam } = buildBuildSandbox({
-      lobbyUrl: "../lobby/module-lobby.wam",
-      entityCollections,
-      ...(roomBuildings["sandbox/build-sandbox"]
-        ? { buildings: roomBuildings["sandbox/build-sandbox"] }
-        : {}),
-    });
-    assertRoomValid("sandbox/build-sandbox", tmj, wam);
-    rooms.push({ path: "sandbox/build-sandbox", tmj, wam });
-  }
-
-  // Legacy hand-authored outdoor rooms (hub, outpost) are OFF by default since
-  // the placement lints: they predate the depth/conflict rules.
-  // Set BUILD_LEGACY_ROOMS=1 to include them. The zoo + galleries are the surface.
-  if (legacy) {
-    const hub = buildHub({
-      viewerUrl,
-      lobbyUrl: "../lobby/module-lobby.wam",
-      entityCollections,
-    });
-    assertRoomValid("hub/settlement", hub.tmj, hub.wam);
-    rooms.push({ path: "hub/settlement", tmj: hub.tmj, wam: hub.wam });
-  }
-
   // Optional walkable AI-concept blockout (tools/image-blockout.py output).
-  if (blockoutSpec) {
+  if (diagnostics && blockoutSpec) {
     const blockout = buildBlockout(blockoutSpec, {
       hubUrl: "../lobby/module-lobby.wam",
       entityCollections,
@@ -234,14 +205,6 @@ export function buildAllRooms(opts: {
     rooms.push({ path: "demo/blockout", tmj: blockout.tmj, wam: blockout.wam });
   }
 
-  if (legacy) {
-    const outpost = buildOutpost({
-      hubUrl: "../hub/settlement.wam",
-      entityCollections,
-    });
-    assertRoomValid("demo/outpost", outpost.tmj, outpost.wam);
-    rooms.push({ path: "demo/outpost", tmj: outpost.tmj, wam: outpost.wam });
-  }
   const addRoom = ({ path, tmj, wam }: RoomOut) => {
     assertRoomValid(path, tmj as TmjMap, wam as WamFile);
     rooms.push({ path, tmj, wam });
@@ -250,10 +213,10 @@ export function buildAllRooms(opts: {
     ? compileMap(opts.town, { slug: townSlug(), entityCollections })
     : opts.game?.town({ entityCollections, buildings: roomBuildings[townSlug()] ?? [] });
   town?.forEach(addRoom);
-  opts.game?.rooms({ entityCollections }).forEach(addRoom);
+  opts.game?.rooms({ entityCollections, viewerUrl, roomBuildings, legacy }).forEach(addRoom);
   // The Test Gallery: a zoo LOBBY with a door per hall, and one walkable
   // room per hall of composition cases (bays); assertions live in the tests.
-  {
+  if (diagnostics) {
     const zl = buildZooLobby({
       backUrl: "../lobby/module-lobby.wam",
       entityCollections,
@@ -262,7 +225,7 @@ export function buildAllRooms(opts: {
     rooms.push({ path: "zoo/lobby", tmj: zl.tmj, wam: zl.wam });
   }
   const galleryLegend: GalleryLegend = {};
-  for (const hall of halls()) {
+  for (const hall of diagnostics ? halls() : []) {
     const room = buildHall(hall, {
       lobbyUrl: "./lobby.wam",
       entityCollections,
@@ -283,14 +246,16 @@ export function buildAllRooms(opts: {
   // rooms behind its doors. Its own way out leads to town, as does the Lounge's.
   const townUrl = `../${townSlug()}.wam`;
   const lobby = buildModuleLobby(modules, { townUrl, entityCollections });
-  assertRoomValid("lobby/module-lobby", lobby.tmj, lobby.wam);
-  rooms.push({ path: "lobby/module-lobby", tmj: lobby.tmj, wam: lobby.wam });
+  const hasTown = (town?.length ?? 0) > 0 || diagnostics;
+  if (hasTown) {
+    assertRoomValid("lobby/module-lobby", lobby.tmj, lobby.wam);
+    rooms.push({ path: "lobby/module-lobby", tmj: lobby.tmj, wam: lobby.wam });
+    const lounge = buildLounge({ townUrl, entityCollections });
+    assertRoomValid("lobby/lounge", lounge.tmj, lounge.wam);
+    rooms.push({ path: "lobby/lounge", tmj: lounge.tmj, wam: lounge.wam });
+  }
 
-  const lounge = buildLounge({ townUrl, entityCollections });
-  assertRoomValid("lobby/lounge", lounge.tmj, lounge.wam);
-  rooms.push({ path: "lobby/lounge", tmj: lounge.tmj, wam: lounge.wam });
-
-  for (const module of modules) {
+  for (const module of hasTown ? modules : []) {
     const path = slugToDistPath(module.slug);
     const depth = path.split("/").length - 1;
     const lobbyUrl = `${"../".repeat(depth)}lobby/module-lobby.wam`;

@@ -16,6 +16,11 @@ describe("town life with no game", () => {
   beforeAll(() => startApiHarness(NO_GAME), 60_000);
   afterAll(stopApiHarness);
 
+  it("starts without installing a playable plan or a greeter", async () => {
+    expect(await db.select().from(schema.mapPlans)).toEqual([]);
+    expect(await db.select().from(schema.npcRuntimes)).toEqual([]);
+  });
+
   async function person(name: string, over: object = {}) {
     const email = `${name.toLowerCase()}@example.test`;
     const [player] = await db

@@ -3,8 +3,8 @@ import {
   LPCU_PROP_PREFABS,
   PACK_LPCT_BRICKS,
   PACK_LPCU_PROPS,
-} from "../../packs/lpc-imported.ts";
-import { LPC_CHAINLINK, LPC_CHAINLINK_V, PACK_LPC_FENCE } from "../../packs/lpc-streets.ts";
+} from "../../../../packs/lpc-imported.ts";
+import { LPC_CHAINLINK, LPC_CHAINLINK_V, PACK_LPC_FENCE } from "../../../../packs/lpc-streets.ts";
 import {
   LPCR_BUILDING_KIT,
   LPCR_ROOF,
@@ -12,13 +12,13 @@ import {
   LPCR_WALL,
   PACK_LPCR_BUILDINGS,
   PACK_LPCR_TERRAIN,
-} from "../../packs/lpc-revised.ts";
-import { PROP_PACKS, PROPS } from "../../packs/prop-prefabs.ts";
-import { RoomBuilder } from "../builder.ts";
-import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../synthetic-pack.ts";
-import type { TmjMap } from "../tmj.ts";
-import type { WamEntityCollection, WamFile } from "../wam.ts";
-import { areaProps, buildWam } from "../wam.ts";
+} from "../../../../packs/lpc-revised.ts";
+import { PROP_PACKS, PROPS } from "../../../../packs/prop-prefabs.ts";
+import { RoomBuilder } from "../../../../src/builder.ts";
+import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../../../../src/synthetic-pack.ts";
+import type { TmjMap } from "../../../../src/tmj.ts";
+import type { WamEntityCollection, WamFile } from "../../../../src/wam.ts";
+import { areaProps, buildWam } from "../../../../src/wam.ts";
 
 /**
  * Settlement hub v4. Functional program and

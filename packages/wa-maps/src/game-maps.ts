@@ -27,7 +27,15 @@ export interface GameMaps {
     buildings: readonly BuildingRecord[];
   }): RoomOut[];
   /** Its rooms that are there whatever town is built. */
-  rooms(options: { entityCollections: readonly WamEntityCollection[] }): RoomOut[];
+  rooms(options: {
+    entityCollections: readonly WamEntityCollection[];
+    /** The engine's character page URL, for optional game-owned legacy facilities. */
+    viewerUrl: string;
+    /** Saved constructor placements keyed by path without "maps/" or ".wam". Never discarded. */
+    roomBuildings: Readonly<Record<string, readonly BuildingRecord[]>>;
+    /** The caller's former legacy-room opt-in. The game decides what it means. */
+    legacy: boolean;
+  }): RoomOut[];
   /** What it puts in every room: buttons, pages, zones and scripts. */
   inEveryRoom: GameRooms;
   /** Hand-placed props that cast shadows (light/placed-props.ts). */

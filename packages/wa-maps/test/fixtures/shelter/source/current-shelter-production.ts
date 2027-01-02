@@ -4,13 +4,12 @@ import {
   SHELTER_V3_CANDIDATE_WAM_PATH,
 } from "./current-shelter-v3-production-candidate.ts";
 import { SHELTER_ROOM_ID, SHELTER_WAM_PATH } from "./current-shelter.ts";
-import { parseRoomSpecV1, type RoomSpecV1 } from "./room-spec.ts";
+import { parseRoomSpecV1, type RoomSpecV1 } from "../../../../src/spec/room-spec.ts";
 
 export const SHELTER_PRODUCTION_DISPLAY_NAME = "Shelter" as const;
 export const SHELTER_PRODUCTION_TMJ_DESCRIPTION =
   "A four-room survivor shelter with semantic furnishing and circulation." as const;
-export const SHELTER_PRODUCTION_WAM_DESCRIPTION =
-  "A four-room survivor shelter." as const;
+export const SHELTER_PRODUCTION_WAM_DESCRIPTION = "A four-room survivor shelter." as const;
 
 const CANDIDATE_FRAME_ID = `room/${SHELTER_V3_CANDIDATE_ROOM_ID}`;
 const PRODUCTION_FRAME_ID = `room/${SHELTER_ROOM_ID}`;
@@ -44,8 +43,7 @@ export const SHELTER_PRODUCTION_IDENTITY_REWRITES_V1 = [
   },
   {
     path: "metadata.tmj.description",
-    candidate:
-      "A review-only four-room survivor shelter with semantic furnishing and circulation.",
+    candidate: "A review-only four-room survivor shelter with semantic furnishing and circulation.",
     production: SHELTER_PRODUCTION_TMJ_DESCRIPTION,
   },
   {
@@ -75,12 +73,7 @@ export const SHELTER_PRODUCTION_IDENTITY_REWRITES_V1 = [
   },
 ] as const satisfies readonly ShelterProductionIdentityRewriteV1[];
 
-function rewriteExact(
-  value: string,
-  expected: string,
-  replacement: string,
-  path: string,
-): string {
+function rewriteExact(value: string, expected: string, replacement: string, path: string): string {
   if (value !== expected) {
     throw new TypeError(
       `Shelter production promotion expected ${path} to be ${JSON.stringify(
@@ -99,9 +92,7 @@ function assertNoExactCandidateIdentity(
   if (typeof value === "string") {
     if (forbidden.has(value)) {
       throw new TypeError(
-        `Shelter production promotion left candidate identity at ${path}: ${JSON.stringify(
-          value,
-        )}`,
+        `Shelter production promotion left candidate identity at ${path}: ${JSON.stringify(value)}`,
       );
     }
     return;
@@ -126,12 +117,7 @@ function assertNoExactCandidateIdentity(
 export function createCurrentShelterProductionRoomSpecDraftV1(): RoomSpecV1 {
   const spec = structuredClone(createShelterV3ProductionCandidateRoomSpecV1());
 
-  spec.id = rewriteExact(
-    spec.id,
-    SHELTER_V3_CANDIDATE_ROOM_ID,
-    SHELTER_ROOM_ID,
-    "id",
-  );
+  spec.id = rewriteExact(spec.id, SHELTER_V3_CANDIDATE_ROOM_ID, SHELTER_ROOM_ID, "id");
   spec.wamPath = rewriteExact(
     spec.wamPath,
     SHELTER_V3_CANDIDATE_WAM_PATH,

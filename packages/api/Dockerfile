@@ -80,6 +80,10 @@ COPY ${THEME} /theme
 RUN chmod -R a+rX packages/theme /theme
 ENV THEME_DIR=/theme
 
+# Resolve production game and engine imports before this image can run database startup.
+# This builds in memory and never executes the game's entrypoint.
+RUN pnpm --filter ./packages/api exec tsx src/check-game-source.ts "/app/games/${GAME}"
+
 ENV NODE_ENV=production
 EXPOSE 3000
 ENV GAME=${GAME}

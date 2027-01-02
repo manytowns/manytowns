@@ -8,6 +8,14 @@ const BASE_ENV = {
 } as NodeJS.ProcessEnv;
 
 describe("internal secret configuration", () => {
+  it("uses a neutral arrival address and preserves a game's explicit address", () => {
+    expect(loadConfig(BASE_ENV).startRoomUrl).toBe("/~/built/town/town.wam");
+    const startRoomUrl = "/~/built/first-map/first-map.wam";
+    expect(loadConfig({ ...BASE_ENV, START_ROOM_URL: startRoomUrl }).startRoomUrl).toBe(
+      startRoomUrl,
+    );
+  });
+
   it("pins public product identity despite retired host branding variables", () => {
     expect(
       loadConfig({

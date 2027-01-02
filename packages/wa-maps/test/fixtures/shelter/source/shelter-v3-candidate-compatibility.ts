@@ -1,12 +1,19 @@
-import { PACK_LPCT_BRICKS, PACK_LPCT_WALLS, importedColors } from "../../packs/lpc-imported.ts";
-import { PROP_PACKS } from "../../packs/prop-prefabs.ts";
-import { PROMOTED_PROP_PREFAB_SHEETS } from "../../packs/prop-prefabs.promoted.generated.ts";
-import { lpcCompositeBindingFor, lpcWallMaterialById } from "../interiors/lpc-wall-materials.ts";
-import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../synthetic-pack.ts";
+import {
+  PACK_LPCT_BRICKS,
+  PACK_LPCT_WALLS,
+  importedColors,
+} from "../../../../packs/lpc-imported.ts";
+import { PROP_PACKS } from "../../../../packs/prop-prefabs.ts";
+import { PROMOTED_PROP_PREFAB_SHEETS } from "../../../../packs/prop-prefabs.promoted.generated.ts";
+import {
+  lpcCompositeBindingFor,
+  lpcWallMaterialById,
+} from "../../../../src/interiors/lpc-wall-materials.ts";
+import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../../../../src/synthetic-pack.ts";
 import type {
   BackendMaterialBindingV1,
   RoomBuilderCompatibilityProfileV1,
-} from "./room-builder-map-ir.ts";
+} from "../../../../src/lowering/room-builder-map-ir.ts";
 
 const INTERIOR_PACK_NAMES = new Set(
   Object.values(PROMOTED_PROP_PREFAB_SHEETS).map((sheet) => sheet.packName),

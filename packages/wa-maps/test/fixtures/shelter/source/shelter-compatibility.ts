@@ -1,8 +1,8 @@
-import { importedColors, PACK_LPCT_BRICKS } from "../../packs/lpc-imported.ts";
-import { PACK_LPCR_BRICK_EDGING } from "../../packs/lpc-revised.ts";
-import { brickEdgingKit } from "../rooms/wall-kits.ts";
-import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../synthetic-pack.ts";
-import type { RoomBuilderCompatibilityProfileV1 } from "./room-builder-map-ir.ts";
+import { importedColors, PACK_LPCT_BRICKS } from "../../../../packs/lpc-imported.ts";
+import { PACK_LPCR_BRICK_EDGING } from "../../../../packs/lpc-revised.ts";
+import { brickEdgingKit } from "../../../../src/rooms/wall-kits.ts";
+import { COLLIDER_TILE, MARKER_TILE, SYNTHETIC_PACK } from "../../../../src/synthetic-pack.ts";
+import type { RoomBuilderCompatibilityProfileV1 } from "../../../../src/lowering/room-builder-map-ir.ts";
 
 /**
  * Resolve the exact legacy Shelter backend profile without allowing missing

@@ -1,6 +1,6 @@
-import { cellMaskFromPoints, type CellMaskFrameV1 } from "./cell-mask.ts";
-import { parseRoomSpecV1, type RoomSpecV1 } from "./room-spec.ts";
-import type { TilePointV1 } from "./schema-types.ts";
+import { cellMaskFromPoints, type CellMaskFrameV1 } from "../../../../src/spec/cell-mask.ts";
+import { parseRoomSpecV1, type RoomSpecV1 } from "../../../../src/spec/room-spec.ts";
+import type { TilePointV1 } from "../../../../src/spec/schema-types.ts";
 
 export const SHELTER_V2_CANDIDATE_ROOM_ID = "validation/shadow-shelter-v2" as const;
 export const SHELTER_V2_CANDIDATE_WAM_PATH = "maps/validation/shadow-shelter-v2.wam" as const;

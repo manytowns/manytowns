@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { PACK_LPCT_BRICKS } from "../packs/lpc-imported.ts";
 import { PACK_LPCR_BRICK_EDGING } from "../packs/lpc-revised.ts";
 import { rewritePackGeometry } from "../src/build-lib.ts";
-import { buildShelter } from "../src/rooms/shelter.ts";
+import { buildShelter } from "./fixtures/shelter/source/shelter.ts";
 import type { CompilerFingerprintV1 } from "../src/spec/compiler-fingerprint.ts";
 import type { JsonGoldenArtifactV1, WamCompatibilityProfileV1 } from "../src/spec/schema-types.ts";
 import type { TmjMap, TmjObjectLayer, TmjTileLayer } from "../src/tmj.ts";

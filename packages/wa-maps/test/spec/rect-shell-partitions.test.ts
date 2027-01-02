@@ -3,7 +3,7 @@ import { INTERIOR_CURATION } from "../../packs/interior-curation.ts";
 import { PACK_LPCT_WALLS } from "../../packs/lpc-imported.ts";
 import { resolveLpcWallBank } from "../../src/interiors/lpc-wall-bank.ts";
 import { lowerMapIrToTiled } from "../../src/lowering/room-builder-map-ir.ts";
-import { shelterV2CandidateCompatibilityProfileV1 } from "../../src/lowering/shelter-v2-candidate-compatibility.ts";
+import { shelterV2CandidateCompatibilityProfileV1 } from "../fixtures/shelter/source/shelter-v2-candidate-compatibility.ts";
 import {
   cellMaskCellCount,
   cellMaskContains,
@@ -14,7 +14,7 @@ import {
   type CellMaskFrameV1,
   type TilePointV1,
 } from "../../src/spec/cell-mask.ts";
-import { createShelterV2CandidateRoomSpecV1 } from "../../src/spec/current-shelter-v2-candidate.ts";
+import { createShelterV2CandidateRoomSpecV1 } from "../fixtures/shelter/source/current-shelter-v2-candidate.ts";
 import { semanticSchemaErrors } from "../../src/spec/json-schema.ts";
 import { materializeRoomSpecV1 } from "../../src/spec/materialize-room-spec.ts";
 import { RECT_ROOM_SHELL_PREFAB_V1 } from "../../src/spec/rect-room-shell-prefab.ts";

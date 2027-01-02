@@ -57,6 +57,81 @@ Give the engine the words, not only the facts: it doesn't know what your things 
 has contests, for example, `contests` in `town.ts` tells the engine who is in one, and `says` is what
 others in the room read over their names. How a contest goes is up to your game.
 
+### Maps and editor templates
+
+The engine supplies map builders and empty ground. A game owns its playable plans, room names,
+descriptions, placed objects, exits and first arrival address. Starting the API without a game does
+not install a town or a greeter. Set `START_ROOM_URL` to the game's published arrival room; the neutral
+API fallback `/~/built/town/town.wam` is an address only, not a map the engine creates.
+
+`maps` can supply two separate lists:
+
+- `offered: readonly OurMap[]` contains named maps that staff may open once under their fixed `slug`.
+- `templates?: readonly MapTemplate[]` contains starting plans that staff may copy repeatedly under
+  new names. Leaving it out, or giving `[]`, offers only empty ground. The first template is selected
+  on a fresh form; empty ground is always available.
+
+`TownMaps` and `MapTemplate` are exported from `@manytowns/api/src/game/maps.ts`. `OurMap` stays in
+`@manytowns/wa-maps/src/game-maps.ts`. For example, inside `Game.open`:
+
+```ts
+maps: {
+  offered: [],
+  inEveryRoom,
+  templates: [{
+    id: "field",
+    name: "A field",
+    about: "Open ground to build on",
+    plan: ({ name, road }) => {
+      // Use blankPlan and the other typed builders from wa-maps/src/plan.
+      // The game decides where an exit to road belongs, if it wants one.
+      return blankPlan(name, 30, 20);
+    },
+  }],
+},
+```
+
+A template has `id`, `name`, `about` and
+`plan(from: { name: string; road?: string }): MapPlan | Promise<MapPlan>`. Its id is a stable lowercase
+slug beginning with a letter, with letters, digits and dashes after it. Ids must be unique; `empty` is
+reserved. The engine rejects invalid ids at startup. Labels and descriptions are plain text.
+
+The factory returns a fresh plan on each call. The engine keeps the name staff entered and derives a
+new slug from it. `road` is a way out to the game's town, and is absent until that town has a registered
+room. A template decides whether and where to use it. The engine does not add exits, buildings or rooms
+to a supplied template. An unknown or removed template id is rejected; it never creates a different
+map by accident. An older form without a template choice still creates empty ground at the given size.
+
+Existing saved maps keep their complete plans, built versions and previous versions. Removing a
+template does not remove a saved map. Keep `maps.withRooms` when older saved plans need the game's
+adapter for rooms that were not yet embedded. `maps.inEveryRoom` and `maps.placedProps` keep their
+existing build contracts.
+
+The optional `firstStart` helper in `packages/api/src/first-start/first-start.ts` accepts a game-owned
+`FirstTown` (`slug`, `plan`, optional `greeter`). The game calls it explicitly; the API does not seed
+one by itself. Anytown owns the starter town and street, their interiors, object placements,
+descriptions and copy exits. [The content inventory](engine-content.md) records the extraction boundary.
+
+Only a newly created first map gets a setup receipt, recorded atomically with that map in the existing
+staff audit log. A pending fresh setup can retry after a failed build or confirmed sign-in rejection.
+An ambiguous identity creation stays blocked by the existing account safeguards. A completed
+setup, or an older saved map without a receipt, never adds a missing or retired greeter on restart.
+Concurrent starts for the same map are serialized. Existing people and identity markers are unchanged.
+
+The API image statically resolves each game's production sources and its workspace packages during
+the build. Missing imports, including removed engine-owned templates, fail there before database
+startup. The check never runs the game's entrypoint. Copy those templates into the game and update
+their imports before building an upgraded image.
+
+For a whole compiler build, `GameMaps.rooms` receives the existing `entityCollections`, plus `viewerUrl`,
+`roomBuildings` (saved constructor records keyed without `maps/` and `.wam`) and the caller's
+`legacy` choice. A game that keeps optional legacy rooms consumes those records in its own builders
+and retains the old paths and claim areas. The engine no longer creates the concrete sandbox,
+settlement, outpost or authored Shelter rooms. It keeps historical recipes only as isolated test
+oracles. Generic module/lobby/lounge facilities remain, and diagnostic maps require the explicit
+development call `main(game, { diagnostics: true })`. A normal build emits no proof or gallery maps;
+without a supplied town or rooms it emits no room maps at all.
+
 ### The navigation map
 
 The Map button works without a game answer or a map rebuild. Its default is a schematic of the same
