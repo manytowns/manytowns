@@ -5,11 +5,35 @@ import { afterEach, expect, it } from "vitest";
 import { checkGameSource } from "../src/check-game-source.ts";
 
 const temporary: string[] = [];
-async function game(source: string) {
+async function game(source?: string) {
   const directory = await mkdtemp(join(tmpdir(), "game-source-"));
   temporary.push(directory);
-  await mkdir(join(directory, "src"));
-  await writeFile(join(directory, "src/main.ts"), source);
+  if (source !== undefined) {
+    await mkdir(join(directory, "src"));
+    await writeFile(join(directory, "src/main.ts"), source);
+  }
+  return directory;
+}
+
+async function workspaceGame(source: string) {
+  const directory = await game();
+  await writeFile(
+    join(directory, "package.json"),
+    JSON.stringify({
+      private: true,
+      scripts: { start: "pnpm --filter @game/api start" },
+      dependencies: { "@game/api": "workspace:*" },
+    }),
+  );
+  await mkdir(join(directory, "api/src"), { recursive: true });
+  await writeFile(
+    join(directory, "api/package.json"),
+    JSON.stringify({
+      name: "@game/api",
+      scripts: { start: "tsx src/server.ts" },
+    }),
+  );
+  await writeFile(join(directory, "api/src/server.ts"), source);
   return directory;
 }
 afterEach(async () => {
@@ -46,4 +70,32 @@ it("checks a game's workspace packages too", async () => {
   await writeFile(join(directory, "maps/package.json"), '{"name":"@game/maps"}');
   await writeFile(join(directory, "maps/src/main.ts"), 'export { map } from "./missing.ts";');
   await expect(checkGameSource(directory)).rejects.toThrow("Could not resolve");
+});
+
+it("allows startup entirely in workspace packages without running it", async () => {
+  const directory = await workspaceGame(
+    'import { n } from "./settings.ts"; throw new Error(`startup ran ${n}`);',
+  );
+  await writeFile(join(directory, "api/src/settings.ts"), "export const n = 1;");
+  await expect(checkGameSource(directory)).resolves.toBeUndefined();
+});
+
+it("still checks imports when all sources are in workspace packages", async () => {
+  const directory = await workspaceGame('export { game } from "./missing.ts";');
+  await expect(checkGameSource(directory)).rejects.toThrow("Could not resolve");
+});
+
+it("rejects a game with no source roots", async () => {
+  await expect(checkGameSource(await game())).rejects.toThrow(
+    "The game has no production source to check.",
+  );
+});
+
+it("rejects workspace packages containing only declarations", async () => {
+  const directory = await workspaceGame("export const game = {};");
+  await rm(join(directory, "api/src/server.ts"));
+  await writeFile(join(directory, "api/src/types.d.ts"), "export declare const game: unknown;");
+  await expect(checkGameSource(directory)).rejects.toThrow(
+    "The game has no production source to check.",
+  );
 });

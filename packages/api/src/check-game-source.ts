@@ -41,8 +41,11 @@ const installedPackages: Plugin = {
 
 export async function checkGameSource(directory: string): Promise<void> {
   const game = resolve(directory);
-  const roots = [join(game, "src")];
-  for (const entry of await readdir(game, { withFileTypes: true })) {
+  const entries = await readdir(game, { withFileTypes: true });
+  const roots = entries.some((entry) => entry.isDirectory() && entry.name === "src")
+    ? [join(game, "src")]
+    : [];
+  for (const entry of entries) {
     if (entry.isDirectory() && entry.name !== "node_modules") {
       // A game's workspace packages may have their own production sources.
       const children = await readdir(join(game, entry.name));
