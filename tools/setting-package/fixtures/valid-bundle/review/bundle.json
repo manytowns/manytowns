@@ -1,0 +1,10 @@
+{
+  "format": "setting-package-bundle-review@1",
+  "entry": "server/game.mjs",
+  "reviewedHostImports": ["node:buffer"],
+  "bundledDependencies": [],
+  "unresolved": [],
+  "dynamicImports": false,
+  "nativeAddons": false,
+  "note": "Test evidence declaration only; this is not an audit of a real package."
+}
