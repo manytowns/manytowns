@@ -103,3 +103,29 @@ through the setting keeper, local character/paper/room isolation, rejection of c
 and restart/upgrade retention. Run the same checks with current `main` merged into a temporary
 integration checkout. Report those refs and actual results; the contract suite alone does not prove
 the paired game works.
+
+The repeatable process harness is `packages/api/tools/verify-hosting.ts`. Build the play runtime with
+`(cd rpgjs && npm run build)`, then give it three **different disposable loopback Postgres clusters**
+and two independently configured local copies of a game. Each game's settings must name
+`http://directory.localhost:33160` as its coordinator. Install each engine checkout's dependencies and
+generate its ignored avatar catalog first. For example:
+
+```bash
+HOSTING_DIRECTORY_DATABASE_URL=postgres://platform:test@localhost:5540/platform \
+HOSTING_TOWN_A_DATABASE_URL=postgres://platform:test@localhost:5541/platform \
+HOSTING_TOWN_B_DATABASE_URL=postgres://platform:test@localhost:5542/platform \
+HOSTING_DIRECTORY_PORT=33160 \
+HOSTING_GAME_A=/tmp/engine/games/town-one/src/game.ts \
+HOSTING_GAME_B=/tmp/engine/games/town-two/src/game.ts \
+HOSTING_INITIAL_ENGINE_ROOT=/tmp/previous-engine \
+HOSTING_UPGRADE_ENGINE_ROOT=/tmp/engine \
+HOSTING_PLAY_RUNTIME=/tmp/engine/rpgjs/dist/server/node.js \
+pnpm --filter @manytowns/api exec tsx tools/verify-hosting.ts
+```
+
+It creates only a new `manytowns_hosting_probe` database in each cluster and refuses to overwrite an
+existing one. It removes those databases and stops its own processes when done. The process-local
+`.localhost` aliases resolve to loopback; authentication and discovery validation run unchanged.
+The isolated test uses the repository's synthetic prop/appearance manifests, direct asserted staff
+requests on private loopback API ports, and real HTTP discovery through a local ingress. It does not
+test public TLS, a real identity provider, avatar rendering, map publication or a browser playthrough.
