@@ -214,6 +214,76 @@ describe("a setting's organizer page", () => {
     expect(body).toContain("/settings/mill-valley/license-1767225600000.txt");
   });
 
+  it("keeps a separately credited foreground over the same wide artwork on every screen", async () => {
+    const notice = "Background by millers.\n[People credits](https://art.example.com/people.txt).";
+    const { body } = await read(setting({ has: new Set(["banner", "front"]), notice }));
+    const scene = /<div class="setting-art-scene">([\s\S]*?)<\/div>/u.exec(body)?.[1];
+    expect(scene).toContain('src="/settings/mill-valley/banner-1767225600000.webp"');
+    expect(scene).toContain('alt="Artwork for The mill valley"');
+    expect(scene).toContain('<picture class="setting-art-front" aria-hidden="true">');
+    expect(scene).toContain('src="/settings/mill-valley/front-1767225600000.webp" alt=""');
+    expect(scene).not.toContain("<source");
+    expect(body).toContain("Background by millers.");
+    expect(body).toContain(
+      '<a href="https://art.example.com/people.txt" rel="noopener">People credits</a>.',
+    );
+  });
+
+  it("switches both separate artwork layers to their matching phone versions", async () => {
+    const { body } = await read(
+      setting({ has: new Set(["banner", "front", "phone", "phone-front"]) }),
+    );
+    const scene = /<div class="setting-art-scene">([\s\S]*?)<\/div>/u.exec(body)?.[1];
+    expect(scene).toContain(
+      '<source media="(max-width:600px)" srcset="/settings/mill-valley/phone-1767225600000.webp">',
+    );
+    expect(scene).toContain('src="/settings/mill-valley/banner-1767225600000.webp"');
+    expect(scene).toContain(
+      '<picture class="setting-art-front" aria-hidden="true"><source media="(max-width:600px)" srcset="/settings/mill-valley/phone-front-1767225600000.webp">',
+    );
+    expect(scene).toContain('src="/settings/mill-valley/front-1767225600000.webp" alt=""');
+  });
+
+  it("keeps a wide foreground away from an authored phone image without its own foreground", async () => {
+    const { body } = await read(setting({ has: new Set(["banner", "front", "phone"]) }));
+    const foreground =
+      /<picture class="setting-art-front wide-only" aria-hidden="true">([\s\S]*?)<\/picture>/u.exec(
+        body,
+      )?.[1];
+    expect(foreground).toContain('src="/settings/mill-valley/front-1767225600000.webp" alt=""');
+    expect(foreground).not.toContain("<source");
+    expect(body).not.toContain("/settings/mill-valley/phone-front-");
+  });
+
+  it("shows a phone foreground only beside its authored phone background", async () => {
+    const { body } = await read(setting({ has: new Set(["banner", "phone", "phone-front"]) }));
+    const foreground =
+      /<picture class="setting-art-front phone-only" aria-hidden="true">([\s\S]*?)<\/picture>/u.exec(
+        body,
+      )?.[1];
+    expect(foreground).toContain(
+      'src="/settings/mill-valley/phone-front-1767225600000.webp" alt=""',
+    );
+    expect(body).not.toContain('src="/settings/mill-valley/front-');
+  });
+
+  it.each([
+    { has: new Set(["banner", "phone"] as const) },
+    { home: null, has: new Set(["front", "phone", "phone-front"] as const) },
+  ])("keeps a page without a usable foreground and its credits intact", async (change) => {
+    const { body } = await read(setting(change));
+    expect(body).not.toContain('<picture class="setting-art-front');
+    expect(body).toContain("Example art notice");
+    expect(body).toContain('href="https://mill.example/art"');
+    expect(body).toContain('href="#organizers"');
+    if (change.home === null) {
+      expect(body).toContain("Your group brings the people.");
+      expect(body).not.toContain('class="setting-art-scene"');
+    } else {
+      expect(body).toContain('src="/settings/mill-valley/banner-1767225600000.webp"');
+    }
+  });
+
   it("keeps a mark-only font out of the heading while retaining its license", () => {
     const fonts = new Set(["font", "license"] as const);
     const heading = settingPage(setting({ has: fonts }));
